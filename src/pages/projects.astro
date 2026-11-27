@@ -1,0 +1,137 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ProjectCard from '../components/ProjectCard.astro';
+import { CATEGORY_LIST, SITE } from '../config/site';
+import {
+  formatDateCN,
+  getEnrichedCuratedProjects,
+  getOriginalPublicRepos,
+} from '../lib/github';
+
+const curatedProjects = await getEnrichedCuratedProjects();
+const otherPublicRepos = await getOriginalPublicRepos();
+---
+
+<BaseLayout
+  title="项目作品集"
+  description="snow930 精选开源项目与实践案例汇总，涵盖 X99 魔改 BIOS、TVBoxNG、AI MCP 与效率插件。"
+>
+  <div class="mx-auto max-w-6xl px-4 py-10 sm:px-6 sm:py-14 space-y-12" data-pagefind-body>
+    <header class="space-y-4 border-b border-[var(--border-subtle)] pb-8">
+      <p class="font-mono text-xs uppercase tracking-wider text-[var(--accent-cyan)]">
+        Projects & Case Studies
+      </p>
+      <h1 class="text-3xl sm:text-4xl font-extrabold tracking-tight text-[var(--text-primary)]">
+        项目作品集
+      </h1>
+      <p class="max-w-3xl text-base text-[var(--text-secondary)] leading-relaxed">
+        公开项目的 Stars、语言与最近更新时间由 GitHub Actions 在构建期自动从 GitHub API 同步；私有维护项目（如
+        TVBoxNG）在此提供图文案例与文档入口，源码保持私有隔离。
+      </p>
+
+      <div class="flex flex-wrap items-center gap-2 pt-2" role="tablist" aria-label="按技术分区筛选项目">
+        <button
+          type="button"
+          data-filter-btn="all"
+          class="filter-btn rounded-lg border border-[var(--accent-cyan)]/40 bg-[var(--accent-cyan-soft)] px-3 py-1.5 text-xs font-semibold text-[var(--accent-cyan)] cursor-pointer"
+        >
+          全部项目 ({curatedProjects.length})
+        </button>
+        {
+          CATEGORY_LIST.map((cat) => {
+            const count = curatedProjects.filter((p) => p.category === cat.id).length;
+            return (
+              <button
+                type="button"
+                data-filter-btn={cat.id}
+                class="filter-btn rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-3 py-1.5 text-xs font-medium text-[var(--text-secondary)] hover:text-[var(--text-primary)] cursor-pointer"
+              >
+                {cat.shortName} ({count})
+              </button>
+            );
+          })
+        }
+      </div>
+    </header>
+
+    <section class="grid grid-cols-1 gap-5 md:grid-cols-2">
+      {curatedProjects.map((project) => <ProjectCard project={project} showHighlights />)}
+    </section>
+
+    {
+      otherPublicRepos.length > 0 && (
+        <section class="space-y-5 border-t border-[var(--border-subtle)] pt-10">
+          <div class="flex flex-wrap items-end justify-between gap-4">
+            <div>
+              <h2 class="text-xl font-bold text-[var(--text-primary)]">其他公开原创仓库</h2>
+              <p class="mt-1 text-sm text-[var(--text-secondary)]">
+                自动从 <code>github.com/{SITE.githubUser}</code> 拉取的非 Fork 公开仓库
+              </p>
+            </div>
+            <a
+              href={`${SITE.githubProfileUrl}?tab=repositories`}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="text-xs font-medium text-[var(--accent-cyan)] hover:underline underline-offset-4"
+            >
+              在 GitHub 查看全部 ↗
+            </a>
+          </div>
+
+          <div class="grid grid-cols-1 gap-3.5 sm:grid-cols-2 lg:grid-cols-3">
+            {otherPublicRepos.map((repo) => (
+              <a
+                href={repo.html_url}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="surface-card surface-card-interactive flex flex-col justify-between rounded-xl p-4 gap-3"
+              >
+                <div class="space-y-1.5">
+                  <div class="flex items-center justify-between gap-2">
+                    <h3 class="font-mono text-sm font-semibold text-[var(--text-primary)] truncate">
+                      {repo.name}
+                    </h3>
+                    <span class="font-mono text-xs text-[var(--text-muted)]">★ {repo.stargazers_count}</span>
+                  </div>
+                  <p class="text-xs text-[var(--text-secondary)] line-clamp-2 leading-relaxed">
+                    {repo.description || '开源实验与工具代码仓库'}
+                  </p>
+                </div>
+                <div class="flex items-center justify-between font-mono text-[11px] text-[var(--text-muted)]">
+                  <span>{repo.language || 'Misc'}</span>
+                  <span>{formatDateCN(repo.pushed_at)}</span>
+                </div>
+              </a>
+            ))}
+          </div>
+        </section>
+      )
+    }
+  </div>
+</BaseLayout>
+
+<script is:inline>
+  (function () {
+    const buttons = Array.from(document.querySelectorAll('[data-filter-btn]'));
+    const cards = Array.from(document.querySelectorAll('[data-project-card]'));
+
+    function applyFilter(cat) {
+      buttons.forEach((btn) => {
+        const active = btn.getAttribute('data-filter-btn') === cat;
+        btn.className = active
+          ? 'filter-btn rounded-lg border border-[var(--accent-cyan)]/40 bg-[var(--accent-cyan-soft)] px-3 py-1.5 text-xs font-semibold text-[var(--accent-cyan)] cursor-pointer'
+          : 'filter-btn rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-3 py-1.5 text-xs font-medium text-[var(--text-secondary)] hover:text-[var(--text-primary)] cursor-pointer';
+      });
+      cards.forEach((card) => {
+        const match = cat === 'all' || card.getAttribute('data-category') === cat;
+        card.classList.toggle('hidden', !match);
+      });
+    }
+
+    buttons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        applyFilter(btn.getAttribute('data-filter-btn') || 'all');
+      });
+    });
+  })();
+</script>

@@ -1,0 +1,151 @@
+---
+import { getCollection, render, type CollectionEntry } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import CategoryBadge from '../../components/CategoryBadge.astro';
+import Comments from '../../components/Comments.astro';
+import { formatDateCN } from '../../lib/github';
+
+export async function getStaticPaths() {
+  const posts = (await getCollection('blog', ({ data }) => !data.draft)).sort(
+    (a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf()
+  );
+
+  return posts.map((post, index) => ({
+    params: { slug: post.id },
+    props: {
+      post,
+      prevPost: posts[index + 1] ?? null,
+      nextPost: posts[index - 1] ?? null,
+    },
+  }));
+}
+
+interface Props {
+  post: CollectionEntry<'blog'>;
+  prevPost: CollectionEntry<'blog'> | null;
+  nextPost: CollectionEntry<'blog'> | null;
+}
+
+const { post, prevPost, nextPost } = Astro.props;
+const { Content, headings } = await render(post);
+const tocHeadings = headings.filter((h) => h.depth >= 2 && h.depth <= 3);
+
+const rawLength = (post.body ?? '').replace(/\s+/g, '').length;
+const readingMinutes = Math.max(1, Math.round(rawLength / 420));
+---
+
+<BaseLayout title={post.data.title} description={post.data.description}>
+  <div class="mx-auto max-w-6xl px-4 py-10 sm:px-6 sm:py-14">
+    <div class="mb-6">
+      <a
+        href="/blog/"
+        class="inline-flex items-center gap-1.5 text-xs font-medium text-[var(--text-muted)] hover:text-[var(--accent-cyan)] transition-colors"
+      >
+        ← 返回技术专栏
+      </a>
+    </div>
+
+    <div class="grid grid-cols-1 gap-10 lg:grid-cols-12">
+      <article class="lg:col-span-9 min-w-0" data-pagefind-body>
+        <header class="space-y-4 border-b border-[var(--border-subtle)] pb-7">
+          <div class="flex flex-wrap items-center gap-2.5 text-xs text-[var(--text-muted)]">
+            <CategoryBadge categoryId={post.data.category} />
+            <span class="font-mono">发布于 {formatDateCN(post.data.pubDate)}</span>
+            {
+              post.data.updatedDate && (
+                <span class="font-mono">· 更新于 {formatDateCN(post.data.updatedDate)}</span>
+              )
+            }
+            <span class="font-mono">· 预计阅读 {readingMinutes} 分钟</span>
+          </div>
+
+          <h1
+            class="text-2xl sm:text-3xl lg:text-4xl font-extrabold tracking-tight text-[var(--text-primary)] leading-tight"
+          >
+            {post.data.title}
+          </h1>
+
+          <p class="text-base text-[var(--text-secondary)] leading-relaxed">
+            {post.data.description}
+          </p>
+
+          {
+            post.data.tags.length > 0 && (
+              <div class="flex flex-wrap items-center gap-1.5 pt-1">
+                {post.data.tags.map((tag) => (
+                  <span class="rounded bg-[var(--bg-elevated)] px-2 py-0.5 font-mono text-xs text-[var(--text-muted)]">
+                    #{tag}
+                  </span>
+                ))}
+              </div>
+            )
+          }
+        </header>
+
+        <div class="prose prose-slate dark:prose-invert portal-prose max-w-none pt-8">
+          <Content />
+        </div>
+
+        {(prevPost || nextPost) && (
+          <nav
+            class="mt-12 grid grid-cols-1 gap-4 border-t border-[var(--border-subtle)] pt-8 sm:grid-cols-2"
+            aria-label="上下篇导航"
+          >
+            <div>
+              {prevPost && (
+                <a
+                  href={`/blog/${prevPost.id}/`}
+                  class="surface-card surface-card-interactive block rounded-xl p-4"
+                >
+                  <div class="font-mono text-xs text-[var(--text-muted)]">← 上一篇</div>
+                  <div class="mt-1 text-sm font-semibold text-[var(--text-primary)] line-clamp-2">
+                    {prevPost.data.title}
+                  </div>
+                </a>
+              )}
+            </div>
+            <div>
+              {nextPost && (
+                <a
+                  href={`/blog/${nextPost.id}/`}
+                  class="surface-card surface-card-interactive block rounded-xl p-4 sm:text-right"
+                >
+                  <div class="font-mono text-xs text-[var(--text-muted)]">下一篇 →</div>
+                  <div class="mt-1 text-sm font-semibold text-[var(--text-primary)] line-clamp-2">
+                    {nextPost.data.title}
+                  </div>
+                </a>
+              )}
+            </div>
+          </nav>
+        )}
+
+        <Comments topicTitle={post.data.title} path={`/blog/${post.id}/`} />
+      </article>
+
+      {
+        tocHeadings.length > 0 && (
+          <aside class="hidden lg:block lg:col-span-3">
+            <div class="sticky top-24 surface-card rounded-xl p-4 space-y-3">
+              <div class="font-mono text-xs font-semibold uppercase tracking-wider text-[var(--text-muted)]">
+                文章目录
+              </div>
+              <ul class="space-y-2 text-xs">
+                {tocHeadings.map((h) => (
+                  <li class:list={[h.depth === 3 && 'pl-3']}>
+                    <a
+                      href={`#${h.slug}`}
+                      class="block text-[var(--text-secondary)] hover:text-[var(--accent-cyan)] transition-colors leading-snug"
+                    >
+                      {h.text}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </aside>
+        )
+      }
+    </div>
+  </div>
+</BaseLayout>

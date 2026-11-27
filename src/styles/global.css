@@ -1,0 +1,212 @@
+@import "tailwindcss";
+@plugin "@tailwindcss/typography";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  --bg-canvas: #f8fafc;
+  --bg-surface: #ffffff;
+  --bg-elevated: #f1f5f9;
+  --border-subtle: #e2e8f0;
+  --border-strong: #cbd5e1;
+  --text-primary: #0f172a;
+  --text-secondary: #475569;
+  --text-muted: #64748b;
+  --accent-cyan: #0284c7;
+  --accent-cyan-soft: rgba(2, 132, 199, 0.1);
+  --accent-amber: #d97706;
+  --accent-amber-soft: rgba(217, 119, 6, 0.12);
+  --accent-emerald: #059669;
+  --accent-emerald-soft: rgba(5, 150, 105, 0.1);
+
+  /* Pagefind UI light tokens */
+  --pagefind-ui-scale: 0.9;
+  --pagefind-ui-primary: #0284c7;
+  --pagefind-ui-text: #0f172a;
+  --pagefind-ui-background: #ffffff;
+  --pagefind-ui-border: #e2e8f0;
+  --pagefind-ui-tag: #f1f5f9;
+  --pagefind-ui-border-width: 1px;
+  --pagefind-ui-border-radius: 10px;
+}
+
+.dark {
+  --bg-canvas: #0b0f16;
+  --bg-surface: #121823;
+  --bg-elevated: #1a2232;
+  --border-subtle: #222d40;
+  --border-strong: #32415a;
+  --text-primary: #edf2f7;
+  --text-secondary: #9aa7bc;
+  --text-muted: #6e7d95;
+  --accent-cyan: #38bdf8;
+  --accent-cyan-soft: rgba(56, 189, 248, 0.12);
+  --accent-amber: #f59e0b;
+  --accent-amber-soft: rgba(245, 158, 11, 0.13);
+  --accent-emerald: #34d399;
+  --accent-emerald-soft: rgba(52, 211, 153, 0.12);
+
+  /* Pagefind UI dark tokens */
+  --pagefind-ui-primary: #38bdf8;
+  --pagefind-ui-text: #edf2f7;
+  --pagefind-ui-background: #121823;
+  --pagefind-ui-border: #222d40;
+  --pagefind-ui-tag: #1a2232;
+}
+
+@layer base {
+  html {
+    background-color: var(--bg-canvas);
+    color: var(--text-primary);
+    font-family:
+      "Plus Jakarta Sans",
+      "PingFang SC",
+      "Hiragino Sans GB",
+      "Microsoft YaHei",
+      system-ui,
+      -apple-system,
+      sans-serif;
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  code,
+  pre,
+  kbd,
+  .font-mono {
+    font-family:
+      "JetBrains Mono",
+      ui-monospace,
+      SFMono-Regular,
+      Menlo,
+      Monaco,
+      Consolas,
+      monospace;
+  }
+
+  ::selection {
+    background-color: var(--accent-cyan-soft);
+    color: var(--accent-cyan);
+  }
+}
+
+.surface-card {
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  transition: border-color 180ms ease, transform 180ms ease, background-color 180ms ease;
+}
+
+.surface-card-interactive:hover {
+  border-color: var(--border-strong);
+  transform: translateY(-2px);
+}
+
+.surface-elevated {
+  background-color: var(--bg-elevated);
+  border: 1px solid var(--border-subtle);
+}
+
+/* Shiki dual-theme support */
+.astro-code {
+  border-radius: 10px;
+  border: 1px solid var(--border-subtle);
+  padding: 1rem 1.25rem;
+  font-size: 0.875rem;
+  line-height: 1.7;
+  overflow-x: auto;
+}
+
+html.dark .astro-code,
+html.dark .astro-code span {
+  color: var(--shiki-dark) !important;
+  background-color: #0e141f !important;
+}
+
+/* Markdown prose polish */
+.portal-prose {
+  color: var(--text-primary);
+}
+
+.portal-prose :where(h2, h3, h4) {
+  color: var(--text-primary);
+  scroll-margin-top: 5.5rem;
+  letter-spacing: -0.015em;
+}
+
+.portal-prose :where(p, li) {
+  color: var(--text-secondary);
+  line-height: 1.85;
+}
+
+.portal-prose :where(strong) {
+  color: var(--text-primary);
+}
+
+.portal-prose :where(a) {
+  color: var(--accent-cyan);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  text-decoration-color: rgba(56, 189, 248, 0.4);
+}
+
+.portal-prose :where(a):hover {
+  text-decoration-color: var(--accent-cyan);
+}
+
+.portal-prose :where(blockquote) {
+  border-left: 3px solid var(--accent-amber);
+  background-color: var(--bg-elevated);
+  border-radius: 0 8px 8px 0;
+  padding: 0.75rem 1.1rem;
+  color: var(--text-secondary);
+  font-style: normal;
+}
+
+.portal-prose :where(code):not(:where(pre *)) {
+  background-color: var(--bg-elevated);
+  border: 1px solid var(--border-subtle);
+  color: var(--text-primary);
+  padding: 0.12rem 0.38rem;
+  border-radius: 5px;
+  font-size: 0.86em;
+  font-weight: 500;
+}
+
+.portal-prose :where(code):not(:where(pre *))::before,
+.portal-prose :where(code):not(:where(pre *))::after {
+  content: none;
+}
+
+.portal-prose :where(table) {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.92rem;
+}
+
+.portal-prose :where(th) {
+  background-color: var(--bg-elevated);
+  color: var(--text-primary);
+  border: 1px solid var(--border-subtle);
+  padding: 0.6rem 0.85rem;
+  text-align: left;
+}
+
+.portal-prose :where(td) {
+  border: 1px solid var(--border-subtle);
+  padding: 0.6rem 0.85rem;
+  color: var(--text-secondary);
+}
+
+/* Waline theme alignment */
+.dark #waline-root {
+  --waline-theme-color: #38bdf8;
+  --waline-active-color: #7dd3fc;
+  --waline-bg-color: #121823;
+  --waline-bg-color-light: #1a2232;
+  --waline-bg-color-hover: #222d40;
+  --waline-border-color: #222d40;
+  --waline-color: #edf2f7;
+  --waline-info-color: #9aa7bc;
+  --waline-info-bg-color: #1a2232;
+}

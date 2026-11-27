@@ -1,0 +1,32 @@
+---
+import { getCategory, type CategoryId } from '../config/site';
+
+interface Props {
+  categoryId: CategoryId | string;
+  compact?: boolean;
+}
+
+const { categoryId, compact = false } = Astro.props;
+const cat = getCategory(categoryId);
+
+const accentStyles: Record<string, string> = {
+  amber:
+    'bg-[var(--accent-amber-soft)] text-[var(--accent-amber)] border-[var(--accent-amber)]/25',
+  cyan: 'bg-[var(--accent-cyan-soft)] text-[var(--accent-cyan)] border-[var(--accent-cyan)]/25',
+  emerald:
+    'bg-[var(--accent-emerald-soft)] text-[var(--accent-emerald)] border-[var(--accent-emerald)]/25',
+  sky: 'bg-[var(--accent-cyan-soft)] text-[var(--accent-cyan)] border-[var(--accent-cyan)]/20',
+  slate:
+    'bg-[var(--bg-elevated)] text-[var(--text-secondary)] border-[var(--border-subtle)]',
+};
+---
+
+<span
+  class:list={[
+    'inline-flex items-center rounded-md border font-medium whitespace-nowrap',
+    compact ? 'px-2 py-0.5 text-[11px]' : 'px-2.5 py-0.5 text-xs',
+    accentStyles[cat.accent] ?? accentStyles.slate,
+  ]}
+>
+  {compact ? cat.shortName : cat.name}
+</span>

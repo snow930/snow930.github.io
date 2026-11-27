@@ -1,0 +1,23 @@
+---
+title: "MoeKoeMusic 一键下载插件开发笔记：流式下载、多音质与歌词封面同步"
+description: "分享开源音乐客户端插件 MoeKoeMusic-music-download-plugin 的实现细节：无 Content-Length 分块流式进度提示、多档音质面板与 .lrc 歌词封面同步落盘。"
+pubDate: 2026-11-22
+category: "plugins"
+tags: ["MoeKoeMusic", "Electron", "插件开发", "JavaScript"]
+featured: false
+---
+
+使用开源酷狗第三方客户端 **MoeKoeMusic**（Electron + Vue）听歌时，如果遇到喜欢的无损或 Hi-Res 曲目想顺手保存到本地收藏，原生播放栏并没有一键下载入口。
+
+于是我写了 **[MoeKoeMusic-music-download-plugin](https://github.com/snow930/MoeKoeMusic-music-download-plugin)**，直接把下载能力无缝集成到了播放控制栏中。
+
+## 插件解决的核心体验细节
+
+1. **原生感入口融入**：下载按钮与播放栏音量、播放列表控件同级排布，不破坏原客户端简洁界面。
+2. **全量音质自动探测与记忆**：点击后弹出音质选择面板，动态列出当前曲目实际可用的音质档位（标准 / 高品 / FLAC / Hi-Res / 全景声 / 超清 / 母带），并自动记住用户上次偏好。
+3. **兼容无 `Content-Length` 的分块流式进度**：部分音频直链采用分块传输响应，不返回总字节数。插件采用流式写入并实时计算已下载字节数与即时网速，同时支持随时取消下载，避免进度条假死。
+4. **曲目元数据一站式落盘**：下载音频的同时，可勾选同步保存同名 `.lrc` 歌词与高清专辑封面图，方便本地音乐播放器（如 foobar2000 / MusicBee / 车载 U 盘）直接识别展示。
+
+## 后续迭代方向
+
+如果你在使用插件的过程中遇到新的客户端版本适配问题，或者有批量下载、命名模板等需求，欢迎直接到 [插件仓库 Issue](https://github.com/snow930/MoeKoeMusic-music-download-plugin/issues) 或本站评论区留言交流。

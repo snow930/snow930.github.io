@@ -1,0 +1,142 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { SITE } from '../config/site';
+
+const milestones = [
+  {
+    period: '2026',
+    title: '搭建 GitHub 双入口个人技术门户 & 硬件/AI 插件矩阵',
+    desc: '开源华南 X99-TF V3.0/V6.0 双语定制 BIOS、MoeKoeMusic 下载插件、reasonix-vision-multi MCP 与 DSH/ZCode 性能指标插件套件，并上线本门户与同好社区。',
+  },
+  {
+    period: '2020–2025',
+    title: '影音生态、本地大模型与效率工具深度探索',
+    desc: '持续折腾桌面/大屏影音播放（TVBoxNG 等）、本地 LLM 推理观测与跨平台效率脚本，沉淀大量实战工程经验。',
+  },
+  {
+    period: '2016–2019',
+    title: '入驻 GitHub，开启开源与逆向折腾之路',
+    desc: '2016 年 11 月注册 snow930 账号，从网络工具、音频解码与协议分析起步，逐步养成用代码和开源仓库记录解决问题的习惯。',
+  },
+];
+
+const techGroups = [
+  {
+    label: '主力语言',
+    items: ['JavaScript / TypeScript', 'Python', 'Kotlin', 'Shell / Batch'],
+  },
+  {
+    label: 'AI 与工具生态',
+    items: ['Model Context Protocol (MCP)', 'DSH / ZCode 插件', 'llama.cpp / Local LLM', 'Node.js'],
+  },
+  {
+    label: '硬件与底层折腾',
+    items: ['AMI UEFI / BIOS Mod', 'X99-TF 鸡血与独立调压', 'Resizable BAR', 'SPI 固件备份与校验'],
+  },
+  {
+    label: '门户与工程化',
+    items: ['Astro + Tailwind CSS', 'GitHub Actions & Pages', 'Pagefind 全文检索', 'Waline + Discussions'],
+  },
+];
+---
+
+<BaseLayout
+  title="关于我"
+  description="了解 snow930 的技术背景、2016–2026 折腾历程、常用技术栈以及同好交流方式。"
+>
+  <div class="mx-auto max-w-4xl px-4 py-10 sm:px-6 sm:py-14 space-y-12" data-pagefind-body>
+    <header class="space-y-4 border-b border-[var(--border-subtle)] pb-8">
+      <p class="font-mono text-xs uppercase tracking-wider text-[var(--accent-cyan)]">
+        About snow930
+      </p>
+      <h1 class="text-3xl sm:text-4xl font-extrabold tracking-tight text-[var(--text-primary)]">
+        关于 snow930
+      </h1>
+      <p class="text-base text-[var(--text-secondary)] leading-relaxed">
+        一名保持好奇心的长期折腾者。既喜欢钻进主板底层研究 BIOS 微码、电压偏移与 ReBAR 移植，也热衷写顺手的 AI MCP 工具、性能观测插件与影音扩展。建这个站点的初衷很简单：<strong class="text-[var(--text-primary)]">把零散的折腾成果系统沉淀下来，也给同样爱折腾的朋友留一个可以交流与分享资料的地方。</strong>
+      </p>
+    </header>
+
+    <!-- Timeline -->
+    <section class="space-y-5">
+      <h2 class="text-xl font-bold tracking-tight text-[var(--text-primary)]">十年折腾时间轴</h2>
+      <div class="space-y-4">
+        {
+          milestones.map((item) => (
+            <div class="surface-card rounded-xl p-5 sm:p-6 flex flex-col gap-2 sm:flex-row sm:gap-6">
+              <div class="w-28 shrink-0 font-mono text-sm font-semibold text-[var(--accent-amber)]">
+                {item.period}
+              </div>
+              <div class="space-y-1.5">
+                <h3 class="text-base font-bold text-[var(--text-primary)]">{item.title}</h3>
+                <p class="text-sm leading-relaxed text-[var(--text-secondary)]">{item.desc}</p>
+              </div>
+            </div>
+          ))
+        }
+      </div>
+    </section>
+
+    <!-- Tech Stack -->
+    <section class="space-y-5">
+      <h2 class="text-xl font-bold tracking-tight text-[var(--text-primary)]">常用技术与工具栈</h2>
+      <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
+        {
+          techGroups.map((group) => (
+            <div class="surface-card rounded-xl p-5 space-y-3">
+              <h3 class="font-mono text-xs font-semibold uppercase tracking-wider text-[var(--text-muted)]">
+                {group.label}
+              </h3>
+              <div class="flex flex-wrap gap-2">
+                {group.items.map((item) => (
+                  <span class="rounded-md border border-[var(--border-subtle)] bg-[var(--bg-elevated)] px-2.5 py-1 font-mono text-xs text-[var(--text-primary)]">
+                    {item}
+                  </span>
+                ))}
+              </div>
+            </div>
+          ))
+        }
+      </div>
+    </section>
+
+    <!-- Architecture & Contact -->
+    <section class="surface-card rounded-xl p-6 space-y-4">
+      <h2 class="text-lg font-bold text-[var(--text-primary)]">联系与门户架构</h2>
+      <p class="text-sm leading-relaxed text-[var(--text-secondary)]">
+        本站完全基于 GitHub 免费生态运行：源码与文章托管在
+        <a
+          href={`https://github.com/${SITE.portalRepo}`}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="text-[var(--accent-cyan)] underline underline-offset-4"
+        >
+          {SITE.portalRepo}
+        </a>
+        ，通过 GitHub Actions 自动构建并部署到 GitHub Pages，同时每日自动拉取公开项目元数据、同步最新 Discussions 并将 RSS 回流至 GitHub 个人主页。
+      </p>
+      <div class="flex flex-wrap items-center gap-3 pt-1">
+        <a
+          href={SITE.githubProfileUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="inline-flex items-center gap-1.5 rounded-lg bg-[var(--accent-cyan)] px-4 py-2 text-xs font-semibold text-slate-950 hover:opacity-90 transition-opacity"
+        >
+          GitHub: @{SITE.githubUser} ↗
+        </a>
+        <a
+          href="/community/"
+          class="inline-flex items-center gap-1.5 rounded-lg border border-[var(--border-strong)] bg-[var(--bg-elevated)] px-4 py-2 text-xs font-medium text-[var(--text-primary)] hover:border-[var(--accent-amber)]/50 transition-colors"
+        >
+          前往同好社区留言 →
+        </a>
+        <a
+          href="/rss.xml"
+          class="inline-flex items-center gap-1.5 rounded-lg border border-[var(--border-subtle)] px-4 py-2 text-xs font-medium text-[var(--text-secondary)] hover:text-[var(--text-primary)] transition-colors"
+        >
+          RSS 订阅源
+        </a>
+      </div>
+    </section>
+  </div>
+</BaseLayout>

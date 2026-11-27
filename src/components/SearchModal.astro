@@ -1,0 +1,116 @@
+---
+// Pagefind 静态中文全文检索弹窗组件（支持 Ctrl/Cmd + K 唤起）
+---
+
+<div
+  id="search-modal"
+  class="fixed inset-0 z-50 hidden items-start justify-center bg-black/65 px-4 pt-[12vh] backdrop-blur-xs"
+  role="dialog"
+  aria-modal="true"
+  aria-labelledby="search-modal-title"
+>
+  <div
+    class="w-full max-w-2xl overflow-hidden rounded-xl border border-[var(--border-strong)] bg-[var(--bg-surface)] shadow-2xl"
+  >
+    <div class="flex items-center justify-between border-b border-[var(--border-subtle)] px-4 py-3">
+      <h2 id="search-modal-title" class="text-sm font-semibold text-[var(--text-primary)]">
+        站内全文检索（Pagefind 中文索引）
+      </h2>
+      <button
+        id="close-search-btn"
+        type="button"
+        class="rounded-md border border-[var(--border-subtle)] px-2 py-0.5 font-mono text-xs text-[var(--text-muted)] hover:text-[var(--text-primary)] cursor-pointer"
+      >
+        ESC
+      </button>
+    </div>
+    <div class="max-h-[68vh] overflow-y-auto p-4">
+      <div id="pagefind-search-container"></div>
+      <p id="pagefind-dev-hint" class="hidden text-xs text-[var(--text-muted)] leading-relaxed">
+        当前环境未检测到 Pagefind 静态索引（开发模式 <code>astro dev</code> 下不生成索引）。请运行
+        <code>npm run build && npm run preview</code> 或部署至 GitHub Pages 后即可体验完整中文全文搜索。
+      </p>
+    </div>
+  </div>
+</div>
+
+<script is:inline>
+  (function () {
+    const modal = document.getElementById('search-modal');
+    const closeBtn = document.getElementById('close-search-btn');
+    const devHint = document.getElementById('pagefind-dev-hint');
+    let initialized = false;
+
+    async function initPagefind() {
+      if (initialized) return;
+      initialized = true;
+      try {
+        const css = document.createElement('link');
+        css.rel = 'stylesheet';
+        css.href = '/pagefind/pagefind-ui.css';
+        document.head.appendChild(css);
+
+        await new Promise((resolve, reject) => {
+          const script = document.createElement('script');
+          script.src = '/pagefind/pagefind-ui.js';
+          script.onload = resolve;
+          script.onerror = reject;
+          document.head.appendChild(script);
+        });
+
+        if (window.PagefindUI) {
+          new window.PagefindUI({
+            element: '#pagefind-search-container',
+            showSubResults: true,
+            showImages: false,
+            translations: {
+              placeholder: '搜索 X99 BIOS、TVBoxNG、MCP、插件或文章关键词...',
+              zero_results: '未找到与 “[SEARCH_TERM]” 相关的内容',
+              many_results: '找到 [COUNT] 条与 “[SEARCH_TERM]” 相关的结果',
+              one_result: '找到 1 条与 “[SEARCH_TERM]” 相关的结果',
+              load_more: '加载更多结果',
+              clear_search: '清空',
+            },
+          });
+        }
+      } catch {
+        devHint?.classList.remove('hidden');
+      }
+    }
+
+    function openSearch() {
+      if (!modal) return;
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      initPagefind().then(() => {
+        setTimeout(() => {
+          const input = modal.querySelector('input');
+          if (input) input.focus();
+        }, 60);
+      });
+    }
+
+    function closeSearch() {
+      if (!modal) return;
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    window.addEventListener('open-portal-search', openSearch);
+    document.getElementById('open-search-btn')?.addEventListener('click', openSearch);
+    closeBtn?.addEventListener('click', closeSearch);
+    modal?.addEventListener('click', (e) => {
+      if (e.target === modal) closeSearch();
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
+        e.preventDefault();
+        if (modal?.classList.contains('hidden')) openSearch();
+        else closeSearch();
+      } else if (e.key === 'Escape') {
+        closeSearch();
+      }
+    });
+  })();
+</script>

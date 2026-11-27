@@ -1,0 +1,40 @@
+---
+title: "打造高可用多后端视觉 MCP 服务：reasonix-vision-multi 设计笔记"
+description: "复盘 reasonix-vision-multi MCP Server 的架构设计：如何用一个 analyze_image 工具封装多模型后端、实现 401/403/429 自动故障切换与状态持久化。"
+pubDate: 2026-11-24
+category: "ai-mcp"
+tags: ["MCP", "AI Agent", "Node.js", "高可用"]
+featured: true
+---
+
+在日常使用各类 AI 编码客户端（如 Reasonix、Claude Code 等）时，经常会遇到主力文本模型不具备视觉能力，或者单一视觉 API 遭遇限流（`429`）、配额耗尽、鉴权异常（`401` / `403`）导致工作流中断的痛点。
+
+为了彻底解决这个问题，我开发并开源了 **[reasonix-vision-multi](https://github.com/snow930/reasonix-vision-multi)** —— 一个基于标准 `stdio` 传输、面向多模型与多供应商的视觉识图 MCP Server。
+
+## 核心设计原则
+
+### 1. 工具面收敛，对 Agent 友好
+对外只暴露精简清晰的工具接口（核心为 `analyze_image`），避免把一堆重复的供应商工具塞进上下文浪费 Token：
+
+- 支持传入本地图片绝对路径或 `http(s)` 图片链接
+- 支持按需通过 `provider` / `model` 参数临时覆盖后端
+- 显式声明 `annotations.readOnlyHint: true`，确保在只读 Plan 模式或受限子代理中也能安全调用
+
+### 2. 自动故障切换（Failover）+ 状态持久化
+当未手动指定 `provider` 时，如果当前默认后端连续失败达到阈值（默认 `1` 次），服务会自动按优先级依次探测备用后端：
+
+1. 一旦某个备用后端成功返回识图结果，立刻将其记录为新的活跃后端
+2. 将当前健康后端写入状态文件（如 `<REASONIX_HOME>/mcp-state/vision-multi-state.json`）
+3. 下次重启 MCP 进程后依然沿用健康后端，避免每次都重复撞墙等待超时
+
+### 3. 密钥零硬编码
+所有 API Key 严格经由环境变量注入，仓库代码与示例配置中绝不出现任何真实凭证，方便直接开源复用。
+
+## 相关生态工具
+
+如果你也在折腾 Agent 工程与本地大模型（如 `llama-server`），还可以顺手看看我维护的几款配套性能与自动化插件：
+
+- [dsh-turn-metrics](https://github.com/snow930/dsh-turn-metrics) & [zcode-turn-metrics](https://github.com/snow930/zcode-turn-metrics)：实时统计每轮会话的 TTFT、Prefill、Decode 吞吐与推测解码草稿接受率
+- [dsh-team-auto-router](https://github.com/snow930/dsh-team-auto-router)：基于六道启发式门控的复杂任务自动建队路由插件
+
+欢迎在评论区或社区交流你的 MCP 开发踩坑经验！

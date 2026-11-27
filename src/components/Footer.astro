@@ -1,0 +1,44 @@
+---
+import { SITE } from '../config/site';
+
+const year = new Date().getFullYear();
+---
+
+<footer class="mt-20 border-t border-[var(--border-subtle)] bg-[var(--bg-surface)]/50">
+  <div class="mx-auto max-w-6xl px-4 py-10 sm:px-6">
+    <div class="flex flex-col gap-6 sm:flex-row sm:items-center sm:justify-between">
+      <div class="space-y-1.5">
+        <div class="flex items-center gap-2 font-mono text-sm font-semibold text-[var(--text-primary)]">
+          <span>{SITE.brand}</span>
+          <span class="text-[var(--text-muted)]">·</span>
+          <span class="text-[var(--text-secondary)] font-normal">个人技术门户与同好交流站</span>
+        </div>
+        <p class="text-xs text-[var(--text-muted)]">
+          基于 Astro 构建并托管于 GitHub Pages · 评论与附件交流由 Waline 与 GitHub Discussions 协同驱动
+        </p>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-x-5 gap-y-2 text-xs text-[var(--text-secondary)]">
+        <a href="/rss.xml" class="hover:text-[var(--accent-cyan)] transition-colors">RSS 订阅</a>
+        <a href="/sitemap-index.xml" class="hover:text-[var(--accent-cyan)] transition-colors">站点地图</a>
+        <a
+          href={SITE.discussionsUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="hover:text-[var(--accent-cyan)] transition-colors"
+        >
+          GitHub Discussions
+        </a>
+        <a
+          href={SITE.githubProfileUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="hover:text-[var(--accent-cyan)] transition-colors"
+        >
+          GitHub 主页
+        </a>
+        <span class="font-mono text-[var(--text-muted)]">© 2016–{year} {SITE.brand}</span>
+      </div>
+    </div>
+  </div>
+</footer>

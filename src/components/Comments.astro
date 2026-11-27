@@ -1,0 +1,102 @@
+---
+import { SITE } from '../config/site';
+
+interface Props {
+  topicTitle?: string;
+  path?: string;
+}
+
+const { topicTitle = '站内交流讨论', path = Astro.url.pathname } = Astro.props;
+const serverUrl = SITE.walineServerUrl.trim();
+const encodedTitle = encodeURIComponent(`[讨论] ${topicTitle}`);
+const newThreadHref = `${SITE.newDiscussionUrl}?title=${encodedTitle}`;
+---
+
+<section class="mt-14 space-y-5 border-t border-[var(--border-subtle)] pt-10" aria-label="评论与同好交流">
+  <div class="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
+    <div>
+      <h2 class="text-xl font-bold tracking-tight text-[var(--text-primary)]">同好评论与经验交流</h2>
+      <p class="mt-1 text-sm text-[var(--text-secondary)]">
+        支持 Markdown 排版与截图交流；如需分享 BIOS 压缩包、跑分日志等大附件，可一键前往 GitHub Discussions 拖拽上传。
+      </p>
+    </div>
+    <a
+      href={newThreadHref}
+      target="_blank"
+      rel="noopener noreferrer"
+      class="inline-flex shrink-0 items-center gap-1.5 rounded-lg border border-[var(--accent-amber)]/35 bg-[var(--accent-amber-soft)] px-3.5 py-2 text-xs font-semibold text-[var(--accent-amber)] hover:opacity-90 transition-opacity"
+    >
+      上传 .zip / 日志附件并开帖 ↗
+    </a>
+  </div>
+
+  {
+    serverUrl ? (
+      <div class="surface-card rounded-xl p-4 sm:p-6">
+        <div
+          id="waline-root"
+          data-server-url={serverUrl}
+          data-path={path}
+        />
+      </div>
+    ) : (
+      <div class="surface-card rounded-xl p-6 space-y-4">
+        <div class="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+          <div class="space-y-1.5">
+            <h3 class="text-base font-semibold text-[var(--text-primary)]">
+              前往 GitHub Discussions 参与本页讨论
+            </h3>
+            <p class="text-sm text-[var(--text-secondary)] leading-relaxed">
+              可直接拖拽上传高清截图（PNG / JPG / WebP）与附件（<code>.zip</code> / <code>.log</code> / <code>.txt</code> / <code>.pdf</code>），例如 X99 跑分图、BIOS 备份配置或 TVBoxNG 报错日志。
+            </p>
+          </div>
+          <a
+            href={newThreadHref}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex shrink-0 items-center justify-center rounded-lg bg-[var(--accent-cyan)] px-4 py-2.5 text-sm font-semibold text-slate-950 hover:opacity-90 transition-opacity"
+          >
+            打开讨论区 ↗
+          </a>
+        </div>
+
+        <p class="border-t border-[var(--border-subtle)] pt-3 text-xs text-[var(--text-muted)]">
+          站长提示：本站已内置 Waline 免登录评论与传图组件。部署好免费 Waline 服务端后，只需在 GitHub 仓库
+          <code>Settings → Secrets and variables → Actions → Variables</code> 中添加
+          <code>PUBLIC_WALINE_SERVER_URL</code>，下次构建即自动启用站内免登录评论框。
+        </p>
+      </div>
+    )
+  }
+</section>
+
+{
+  serverUrl && (
+    <script>
+      import { init } from '@waline/client';
+      import '@waline/client/style';
+
+      const el = document.getElementById('waline-root');
+      if (el) {
+        const serverURL = el.dataset.serverUrl;
+        const path = el.dataset.path;
+        if (serverURL) {
+          init({
+            el: '#waline-root',
+            serverURL,
+            path,
+            lang: 'zh-CN',
+            dark: 'html.dark',
+            pageview: true,
+            reaction: true,
+            search: false,
+            imageUploader: true,
+            locale: {
+              placeholder: '欢迎交流经验、提问或直接粘贴/拖拽上传截图（支持 Markdown）...',
+            },
+          });
+        }
+      }
+    </script>
+  )
+}

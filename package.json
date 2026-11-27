@@ -1,0 +1,27 @@
+{
+  "name": "snow930.github.io",
+  "version": "1.0.0",
+  "description": "snow930 个人技术门户与同好交流站",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build && pagefind --site dist",
+    "preview": "astro preview",
+    "astro": "astro"
+  },
+  "dependencies": {
+    "@astrojs/mdx": "^8.1.6",
+    "@astrojs/rss": "^4.0.19",
+    "@astrojs/sitemap": "^3.7.6",
+    "@tailwindcss/typography": "^0.5.20",
+    "@tailwindcss/vite": "^4.3.5",
+    "@waline/client": "^3.16.2",
+    "astro": "^7.4.13",
+    "tailwindcss": "^4.3.5"
+  },
+  "devDependencies": {
+    "pagefind": "^1.6.0",
+    "typescript": "^7.0.2"
+  }
+}

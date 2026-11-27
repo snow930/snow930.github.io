@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://snow930.github.io/sitemap-index.xml

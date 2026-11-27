@@ -1,0 +1,216 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ProjectCard from '../components/ProjectCard.astro';
+import PostCard from '../components/PostCard.astro';
+import { CATEGORY_LIST, SITE } from '../config/site';
+import { getEnrichedCuratedProjects } from '../lib/github';
+
+const allPosts = (await getCollection('blog', ({ data }) => !data.draft)).sort(
+  (a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf()
+);
+const latestPosts = allPosts.slice(0, 4);
+
+const curatedProjects = await getEnrichedCuratedProjects();
+const featuredProjects = curatedProjects.filter((p) => p.featured).slice(0, 4);
+
+const postCountByCategory = allPosts.reduce<Record<string, number>>((acc, post) => {
+  acc[post.data.category] = (acc[post.data.category] ?? 0) + 1;
+  return acc;
+}, {});
+---
+
+<BaseLayout title={SITE.title} description={SITE.description}>
+  <div class="mx-auto max-w-6xl px-4 py-10 sm:px-6 sm:py-14 space-y-16">
+    <!-- Hero + Bento Summary -->
+    <section class="grid grid-cols-1 gap-5 lg:grid-cols-12">
+      <div
+        class="surface-card rounded-2xl p-7 sm:p-9 lg:col-span-8 flex flex-col justify-between gap-7"
+      >
+        <div class="space-y-4">
+          <p class="font-mono text-xs uppercase tracking-wider text-[var(--accent-cyan)]">
+            snow930 / Personal Tech Hub
+          </p>
+          <h1
+            class="text-3xl sm:text-4xl lg:text-[2.6rem] font-extrabold tracking-tight text-[var(--text-primary)] leading-[1.18]"
+          >
+            硬件底层、AI 工具与影音插件的个人技术门户
+          </h1>
+          <p class="max-w-2xl text-base leading-relaxed text-[var(--text-secondary)]">
+            这里是 <strong class="font-semibold text-[var(--text-primary)]">snow930</strong> 的开源作品集、实战笔记与同好交流阵地。聚焦
+            <span class="text-[var(--text-primary)]">华南 X99-TF 魔改 BIOS</span>、
+            <span class="text-[var(--text-primary)]">TVBoxNG</span>、
+            <span class="text-[var(--text-primary)]">MCP / Agent 性能插件</span> 与桌面效率工具，欢迎各位玩家来此交流经验、晒图或分享配置附件。
+          </p>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-3">
+          <a
+            href="/projects/"
+            class="inline-flex items-center gap-2 rounded-lg bg-[var(--accent-cyan)] px-4 py-2.5 text-sm font-semibold text-slate-950 hover:opacity-90 transition-opacity"
+          >
+            浏览项目作品集 →
+          </a>
+          <a
+            href="/community/"
+            class="inline-flex items-center gap-2 rounded-lg border border-[var(--border-strong)] bg-[var(--bg-elevated)] px-4 py-2.5 text-sm font-semibold text-[var(--text-primary)] hover:border-[var(--accent-amber)]/60 transition-colors"
+          >
+            进入同好交流社区
+          </a>
+          <a
+            href={SITE.githubProfileUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex items-center gap-1.5 px-3 py-2.5 text-sm font-medium text-[var(--text-secondary)] hover:text-[var(--text-primary)] transition-colors"
+          >
+            GitHub 主页 ↗
+          </a>
+        </div>
+      </div>
+
+      <div class="lg:col-span-4 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 gap-5">
+        <div class="surface-card rounded-2xl p-6 flex flex-col justify-between gap-4">
+          <div class="space-y-1.5">
+            <p class="font-mono text-xs text-[var(--accent-amber)]">同好交流 · 热点入口</p>
+            <h2 class="text-lg font-bold text-[var(--text-primary)]">X99 & TVBoxNG 玩家交流区</h2>
+            <p class="text-sm text-[var(--text-secondary)] leading-relaxed">
+              支持站内免登录留言晒图，也支持通过 GitHub Discussions 上传 <code>.zip</code> 固件配置、跑分截图与排查日志。
+            </p>
+          </div>
+          <div class="flex items-center gap-3 pt-1">
+            <a
+              href="/community/"
+              class="text-xs font-semibold text-[var(--accent-amber)] hover:underline underline-offset-4"
+            >
+              进入社区主页 →
+            </a>
+            <a
+              href={SITE.newDiscussionUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="text-xs font-medium text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
+            >
+              直接发帖传附件 ↗
+            </a>
+          </div>
+        </div>
+
+        <div class="surface-card rounded-2xl p-6 grid grid-cols-3 gap-3 text-center">
+          <div class="space-y-1">
+            <div class="font-mono text-2xl font-bold text-[var(--text-primary)]">
+              {curatedProjects.length}
+            </div>
+            <div class="text-xs text-[var(--text-muted)]">精选项目</div>
+          </div>
+          <div class="space-y-1 border-x border-[var(--border-subtle)]">
+            <div class="font-mono text-2xl font-bold text-[var(--text-primary)]">
+              {allPosts.length}
+            </div>
+            <div class="text-xs text-[var(--text-muted)]">实战文章</div>
+          </div>
+          <div class="space-y-1">
+            <div class="font-mono text-2xl font-bold text-[var(--text-primary)]">5</div>
+            <div class="text-xs text-[var(--text-muted)]">技术专区</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5 Pillars Bento Navigation -->
+    <section class="space-y-5">
+      <div class="flex items-end justify-between gap-4">
+        <div>
+          <h2 class="text-xl sm:text-2xl font-bold tracking-tight text-[var(--text-primary)]">
+            核心折腾分区
+          </h2>
+          <p class="mt-1 text-sm text-[var(--text-secondary)]">
+            按主题快速定位文章、项目与同好讨论方向
+          </p>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-5">
+        {
+          CATEGORY_LIST.map((cat) => (
+            <a
+              href={`/blog/?category=${cat.id}`}
+              class="surface-card surface-card-interactive flex flex-col justify-between rounded-xl p-4 gap-3"
+            >
+              <div class="space-y-1.5">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="text-sm font-bold text-[var(--text-primary)]">{cat.name}</span>
+                  <span class="font-mono text-[11px] text-[var(--text-muted)]">
+                    {postCountByCategory[cat.id] ?? 0} 篇
+                  </span>
+                </div>
+                <p class="text-xs leading-relaxed text-[var(--text-secondary)] line-clamp-3">
+                  {cat.description}
+                </p>
+              </div>
+              <span class="font-mono text-[11px] text-[var(--accent-cyan)]">查看分区 →</span>
+            </a>
+          ))
+        }
+      </div>
+    </section>
+
+    <!-- Featured Projects -->
+    <section class="space-y-5">
+      <div class="flex items-end justify-between gap-4">
+        <div>
+          <h2 class="text-xl sm:text-2xl font-bold tracking-tight text-[var(--text-primary)]">
+            精选项目作品集
+          </h2>
+          <p class="mt-1 text-sm text-[var(--text-secondary)]">
+            构建期自动同步 GitHub 实时元数据，同时收录重点非公开项目实践案例
+          </p>
+        </div>
+        <a
+          href="/projects/"
+          class="shrink-0 text-sm font-medium text-[var(--accent-cyan)] hover:underline underline-offset-4"
+        >
+          全部项目 →
+        </a>
+      </div>
+
+      <div class="grid grid-cols-1 gap-5 md:grid-cols-2">
+        {featuredProjects.map((project) => <ProjectCard project={project} />)}
+      </div>
+    </section>
+
+    <!-- Latest Articles -->
+    <section class="space-y-5">
+      <div class="flex items-end justify-between gap-4">
+        <div>
+          <h2 class="text-xl sm:text-2xl font-bold tracking-tight text-[var(--text-primary)]">
+            最新实战文章
+          </h2>
+          <p class="mt-1 text-sm text-[var(--text-secondary)]">
+            支持站内全文检索（Ctrl + K）与 RSS 自动回流至 GitHub 个人主页
+          </p>
+        </div>
+        <a
+          href="/blog/"
+          class="shrink-0 text-sm font-medium text-[var(--accent-cyan)] hover:underline underline-offset-4"
+        >
+          进入专栏 →
+        </a>
+      </div>
+
+      <div class="grid grid-cols-1 gap-4 md:grid-cols-2">
+        {
+          latestPosts.map((post) => (
+            <PostCard
+              slug={post.id}
+              title={post.data.title}
+              description={post.data.description}
+              pubDate={post.data.pubDate}
+              category={post.data.category}
+              tags={post.data.tags}
+            />
+          ))
+        }
+      </div>
+    </section>
+  </div>
+</BaseLayout>
