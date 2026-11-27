@@ -9,7 +9,7 @@ interface Props {
 const { topicTitle = '站内交流讨论', path = Astro.url.pathname } = Astro.props;
 const serverUrl = SITE.walineServerUrl.trim();
 const encodedTitle = encodeURIComponent(`[讨论] ${topicTitle}`);
-const newThreadHref = `${SITE.newDiscussionUrl}?title=${encodedTitle}`;
+const newThreadHref = `${SITE.newDiscussionUrl}&title=${encodedTitle}`;
 ---
 
 <section class="mt-14 space-y-5 border-t border-[var(--border-subtle)] pt-10" aria-label="评论与同好交流">
