@@ -8,7 +8,7 @@ const blog = defineCollection({
     description: z.string(),
     pubDate: z.coerce.date(),
     updatedDate: z.coerce.date().optional(),
-    category: z.enum(['x99', 'tvboxng', 'ai-mcp', 'plugins', 'notes']),
+    category: z.enum(['x99', 'tvboxng', 'local-llm', 'plugins', 'notes']),
     tags: z.array(z.string()).default([]),
     featured: z.boolean().default(false),
     draft: z.boolean().default(false),

@@ -1,4 +1,4 @@
-export type CategoryId = 'x99' | 'tvboxng' | 'ai-mcp' | 'plugins' | 'notes';
+export type CategoryId = 'x99' | 'tvboxng' | 'local-llm' | 'plugins' | 'notes';
 
 export interface CategoryMeta {
   id: CategoryId;
@@ -13,7 +13,7 @@ export const SITE = {
   brand: 'snow930',
   title: 'snow930 · 个人技术门户',
   description:
-    'snow930 的个人技术门户与同好交流平台：聚焦 X99 硬件与 BIOS 定制、TVBoxNG、AI / MCP 工具与效率插件开发。',
+    'snow930 的个人技术门户与同好交流平台：聚焦 X99 硬件与 BIOS 定制、TVBoxNG、本地大模型实测与效率插件开发。',
   url: 'https://snow930.github.io',
   githubUser: 'snow930',
   portalRepo: 'snow930/snow930.github.io',
@@ -52,13 +52,13 @@ export const CATEGORIES: Record<CategoryId, CategoryMeta> = {
     accent: 'cyan',
     discussionHint: '设备适配反馈、界面与播放器参数调优、使用心得交流',
   },
-  'ai-mcp': {
-    id: 'ai-mcp',
-    name: 'AI / MCP 与工具',
-    shortName: 'AI / MCP',
-    description: 'Model Context Protocol 多后端视觉服务、Agent 路由与本地 LLM 推理性能观测插件。',
+  'local-llm': {
+    id: 'local-llm',
+    name: '本地部署交流',
+    shortName: '本地部署交流',
+    description: '本地大模型部署与实测交流：X99 + AMD ROCm 异构双卡推理评测、Strata / llama-server 调优与推理性能观测工具。',
     accent: 'emerald',
-    discussionHint: 'MCP Server 开发、DSH/ZCode 插件配置、本地 llama-server 调优讨论',
+    discussionHint: '本地大模型部署经验、X99 / ROCm / Strata / llama.cpp 实测数据、参数与日志交流',
   },
   plugins: {
     id: 'plugins',

@@ -21,12 +21,12 @@ export const CURATED_PROJECTS: CuratedProject[] = [
   {
     id: 'x99-tf-bios',
     name: 'X99-TF-Bilingual-Modded-BIOS',
-    title: '华南金牌 X99-TF 双语魔改 BIOS 套件',
+    title: '华南金牌 X99 系列双语魔改 BIOS 套件',
     category: 'x99',
     summary:
-      '基于 V3.0 与 V6.0 两代官方基底深度定制的 X99-TF 固件套件：整合中英双语菜单、全动态鸡血、IA/CLR 独立电压调节与原生 PciBus ReBAR 跨代移植。',
+      '基于 V3.0 与 V6.0 两代官方基底深度定制的 X99-TF 固件套件（同时拓展支持 X99-XD3 / X99-T / 火神革命 X99）：整合中英双语菜单、全动态鸡血、IA/CLR 独立电压调节与原生 PciBus ReBAR 跨代移植。',
     highlights: [
-      '提供 V3.0 稳定版与 V6.0 原生 ReBAR 移植版双路线',
+      '提供 X99-TF V3.0 稳定版、V6.0 原生 ReBAR 移植版及多款 X99 衍生板型支持',
       '保留 E5 v4 微码，新增 TPM2 / SmartFan IV / S5 定时开机等特性',
       '配套 Windows 下仅刷 8 MB BIOS 区的安全升级与无损回退脚本',
     ],
@@ -36,6 +36,26 @@ export const CURATED_PROJECTS: CuratedProject[] = [
     featured: true,
     fallbackLanguage: 'Batchfile / UEFI',
     tags: ['X99-TF', 'BIOS Mod', 'Resizable BAR', '全动态鸡血'],
+  },
+  {
+    id: 'qwen38-x99-benchmark',
+    name: 'qwen3.8-flash-next-test',
+    title: 'X99 + AMD 异构双卡本地大模型评测与动效实测',
+    category: 'local-llm',
+    summary:
+      '在华南 X99-TF + E5-2666 v3 + DDR3 四通道平台上，基于 ROCm 10.1.0 + Strata 引擎实测 RX 7900 XT + RX 6800 XT 异构双卡运行 Qwen3.8-Flash-Next (IQ3_XXS)，40k Tokens 长文生成实测突破 80.2 tok/s。',
+    highlights: [
+      '完整记录单卡 vs 双卡、DDR3 1867 vs 1600 MT/s 与硬件级功耗实测对比',
+      '两卡锁定 16,712 个 MoE 专家常驻显存，专家命中率最高达 98.0%',
+      '附带模型单次生成 40k/59k Tokens 的《鹈鹕骑自行车》原生 SVG 动画在线体验',
+    ],
+    repo: 'qwen3.8-flash-next-test',
+    docsUrl: 'https://snow930.github.io/qwen3.8-flash-next-test/dual-gpu-pelican.html',
+    blogSlug: 'x99-dual-gpu-rocm10-llm-benchmark',
+    status: '持续维护',
+    featured: true,
+    fallbackLanguage: 'Python / ROCm',
+    tags: ['本地大模型', 'X99', 'ROCm 10', 'RX 7900 XT'],
   },
   {
     id: 'tvboxng',
@@ -55,25 +75,6 @@ export const CURATED_PROJECTS: CuratedProject[] = [
     featured: true,
     fallbackLanguage: 'Kotlin / Android TV',
     tags: ['TVBoxNG', 'Android TV', '影音折腾'],
-  },
-  {
-    id: 'reasonix-vision-multi',
-    name: 'reasonix-vision-multi',
-    title: 'Vision-Multi 多后端视觉 MCP Server',
-    category: 'ai-mcp',
-    summary:
-      '支持多模型与多 API 供应商的视觉识图 MCP 服务器：单工具 analyze_image 支持手动指定或故障自动回退切换，并持久化可用状态。',
-    highlights: [
-      '兼容 Reasonix、Claude Code 等标准 stdio MCP 客户端',
-      '主后端遇 401/403/429 自动故障切换并持久化后端选择',
-      '严格环境变量密钥管理与只读声明，可直接用于 Plan 模式',
-    ],
-    repo: 'reasonix-vision-multi',
-    blogSlug: 'reasonix-vision-multi-mcp',
-    status: '稳定发布',
-    featured: true,
-    fallbackLanguage: 'JavaScript',
-    tags: ['MCP', 'Vision', 'Node.js', '高可用'],
   },
   {
     id: 'moekoe-music-download',
@@ -98,7 +99,7 @@ export const CURATED_PROJECTS: CuratedProject[] = [
     id: 'dsh-turn-metrics',
     name: 'dsh-turn-metrics',
     title: 'DSH / ZCode 会话性能指标插件套件',
-    category: 'ai-mcp',
+    category: 'local-llm',
     summary:
       '在每轮 AI 会话底部实时统计 TTFT（首字延迟）、Prefill 与 Decode 吞吐，并能自动关联本地 llama-server 硬件级日志与推测解码接受率。',
     highlights: [
@@ -108,15 +109,34 @@ export const CURATED_PROJECTS: CuratedProject[] = [
     ],
     repo: 'dsh-turn-metrics',
     status: '持续维护',
-    featured: true,
+    featured: false,
     fallbackLanguage: 'JavaScript',
-    tags: ['DSH', 'ZCode', 'TTFT', 'llama.cpp'],
+    tags: ['本地大模型', 'TTFT', 'llama.cpp', 'DSH'],
+  },
+  {
+    id: 'reasonix-vision-multi',
+    name: 'reasonix-vision-multi',
+    title: 'Vision-Multi 多后端视觉 MCP Server',
+    category: 'local-llm',
+    summary:
+      '支持多模型与多 API 供应商的视觉识图 MCP 服务器：单工具 analyze_image 支持手动指定或故障自动回退切换，并持久化可用状态。',
+    highlights: [
+      '兼容 Reasonix、Claude Code 等标准 stdio MCP 客户端',
+      '主后端遇 401/403/429 自动故障切换并持久化后端选择',
+      '严格环境变量密钥管理与只读声明，可直接用于 Plan 模式',
+    ],
+    repo: 'reasonix-vision-multi',
+    blogSlug: 'reasonix-vision-multi-mcp',
+    status: '稳定发布',
+    featured: false,
+    fallbackLanguage: 'JavaScript',
+    tags: ['MCP', 'Vision', 'Node.js', '高可用'],
   },
   {
     id: 'dsh-team-auto-router',
     name: 'dsh-team-auto-router',
     title: 'DSH Agent Teams 复杂任务自动路由插件',
-    category: 'ai-mcp',
+    category: 'local-llm',
     summary:
       'DeepSeek Harness 宿主端伴生插件，通过六道轻量启发式门控自动评估任务复杂度，按需提示或自动触发多 Agent 协作建队。',
     highlights: [
@@ -134,7 +154,7 @@ export const CURATED_PROJECTS: CuratedProject[] = [
     id: 'dsh-self-upgrade',
     name: 'dsh-self-upgrade',
     title: 'DSH Web GUI 一键自升级插件',
-    category: 'ai-mcp',
+    category: 'local-llm',
     summary:
       '在 DeepSeek Harness Web 设置页集成系统更新模块，支持版本检测、SSE 实时安装日志流、自动重启与失败无损回滚。',
     highlights: [

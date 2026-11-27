@@ -4,7 +4,7 @@
 
 ## 核心特性
 
-- **5 大核心分区**：`X99 硬件与 BIOS`、`TVBoxNG`、`AI / MCP 与工具`、`效率与影音插件`、`折腾日志与杂谈`
+- **5 大核心分区**：`X99 硬件与 BIOS`、`TVBoxNG`、`本地部署交流`、`效率与影音插件`、`折腾日志与杂谈`
 - **双轨同好交流体验**：
   - **免登录图文评论（Waline）**：游客无需 GitHub 账号即可留言并粘贴/上传截图
   - **长帖与 `.zip`/日志附件（GitHub Discussions）**：支持拖拽上传高清截图与压缩包附件，并在 `/community/` 自动同步最新讨论
@@ -33,7 +33,7 @@ npm run preview  # 预览生产构建（含 Pagefind 搜索）
 title: "文章标题"
 description: "文章摘要（用于列表卡片与 SEO）"
 pubDate: 2026-11-27
-category: "x99" # 可选: x99 | tvboxng | ai-mcp | plugins | notes
+category: "x99" # 可选: x99 | tvboxng | local-llm | plugins | notes
 tags: ["X99-TF", "BIOS"]
 featured: false
 ---
