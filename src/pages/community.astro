@@ -133,7 +133,7 @@ ${board.warning ? `- 注意事项：${board.warning}\n` : ''}
               );
 
               return (
-                <article class="rounded-[var(--radius-control)] border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-4 space-y-3">
+                <article class="flex h-full flex-col gap-3 rounded-[var(--radius-control)] border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-4">
                   <div class="flex items-start justify-between gap-3">
                     <div class="min-w-0">
                       <h3 class="text-sm font-bold text-[var(--text-primary)] leading-snug">
@@ -150,10 +150,10 @@ ${board.warning ? `- 注意事项：${board.warning}\n` : ''}
                   {board.warning && (
                     <p class="text-xs text-[var(--text-secondary)] leading-relaxed">{board.warning}</p>
                   )}
-                  <div class="flex flex-col gap-2">
+                  <div class="mt-auto flex flex-col gap-2 pt-1">
                     <a
                       href={`/boards/${board.slug}/#checkin`}
-                      class="btn-primary inline-flex w-full items-center justify-center px-3 py-2 text-xs font-semibold"
+                      class="btn-secondary inline-flex w-full items-center justify-center px-3 py-2 text-xs font-semibold"
                     >
                       免登录去打卡 →
                     </a>
@@ -161,7 +161,7 @@ ${board.warning ? `- 注意事项：${board.warning}\n` : ''}
                       href={checkInHref}
                       target="_blank"
                       rel="noopener noreferrer"
-                      class="btn-primary inline-flex w-full items-center justify-center px-3 py-2 text-xs font-semibold"
+                      class="btn-secondary inline-flex w-full items-center justify-center px-3 py-2 text-xs font-semibold"
                     >
                       GitHub 打卡 / 传 .zip ↗
                     </a>
