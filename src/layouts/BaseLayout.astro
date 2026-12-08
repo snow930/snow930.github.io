@@ -62,9 +62,11 @@ const canonicalUrl = new URL(canonicalPath, SITE.url).toString();
         function getPref() {
           let stored = null;
           try { stored = localStorage.getItem(storageKey); } catch { /* 存储不可用时使用系统主题 */ }
-          if (stored === 'light') stored = 'snow-lab';
-          if (stored === 'dark') stored = 'obsidian';
-          if (stored === 'snow-lab' || stored === 'obsidian') {
+          if (stored === 'light') {
+            stored = 'snow-lab';
+            try { localStorage.setItem(storageKey, stored); } catch { /* 忽略存储异常 */ }
+          } else if (stored === 'dark') {
+            stored = 'pcb';
             try { localStorage.setItem(storageKey, stored); } catch { /* 忽略存储异常 */ }
           }
           return supported.includes(stored) ? stored : 'system';
@@ -73,7 +75,7 @@ const canonicalUrl = new URL(canonicalPath, SITE.url).toString();
         function resolve(preference) {
           const pref = preference || getPref();
           if (supported.includes(pref) && pref !== 'system') return pref;
-          return media.matches ? 'obsidian' : 'snow-lab';
+          return media.matches ? 'pcb' : 'snow-lab';
         }
 
         function apply(preference) {

@@ -305,8 +305,13 @@ function statusClass(status: string) {
       search?.focus();
     });
 
-    const initialQuery = new URLSearchParams(window.location.search).get('q');
+    const params = new URLSearchParams(window.location.search);
+    const initialQuery = params.get('q');
+    const initialStatus = params.get('status');
     if (search && initialQuery) search.value = initialQuery;
+    if (status && initialStatus && [...status.options].some((opt) => opt.value === initialStatus)) {
+      status.value = initialStatus;
+    }
     filterBoards();
   </script>
 </BaseLayout>
