@@ -337,6 +337,19 @@ const snowModRepoUrl = SITE.snowmodUrl;
         )
       }
 
+      <section class="surface-card p-6 sm:p-8" aria-labelledby="community-title">
+        <div class="grid grid-cols-1 gap-6 md:grid-cols-[1fr_auto] md:items-center">
+          <div>
+            <p class="font-mono text-xs uppercase tracking-[0.16em] text-[var(--accent-primary)]">SnowMod-X99BIOS · Community</p>
+            <h2 id="community-title" class="mt-2 text-xl font-bold text-[var(--text-primary)] sm:text-2xl">固件实测、刷机排障与玩家交流</h2>
+            <p class="mt-3 max-w-2xl text-sm leading-7 text-[var(--text-secondary)]">待实测主板打卡、原厂 BIOS 求适配、站内免登录留言提问与 GitHub Discussions 附件发帖，统一在社区实测页直达。</p>
+          </div>
+          <div class="flex flex-wrap gap-3 md:justify-end">
+            <a href="/community/" class="btn-primary inline-flex items-center justify-center px-5 py-3 text-sm">社区实测与留言板 →</a>
+          </div>
+        </div>
+      </section>
+
       <section aria-labelledby="core-features-title">
         <div class="mb-6 flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
           <div>
@@ -471,21 +484,6 @@ const snowModRepoUrl = SITE.snowmodUrl;
             <div class="grid gap-4">
               {featuredProjects.map((project) => <ProjectCard project={project} />)}
             </div>
-          </div>
-        </div>
-      </section>
-
-      <section class="surface-card p-6 sm:p-8" aria-labelledby="community-title">
-        <div class="grid grid-cols-1 gap-6 md:grid-cols-[1fr_auto] md:items-center">
-          <div>
-            <p class="font-mono text-xs uppercase tracking-[0.16em] text-[var(--accent-primary)]">SnowMod-X99BIOS · Discussions</p>
-            <h2 id="community-title" class="mt-2 text-xl font-bold text-[var(--text-primary)] sm:text-2xl">前往 SnowMod-X99BIOS 讨论区发帖交流</h2>
-            <p class="mt-3 max-w-2xl text-sm leading-7 text-[var(--text-secondary)]">固件实测、刷机排障、配置晒单、求适配与附件上传均可直接前往 SnowMod-X99BIOS Discussions 发帖交流。</p>
-          </div>
-          <div class="flex flex-wrap gap-3 md:justify-end">
-            <a href={SITE.snowmodGeneralDiscussionUrl} target="_blank" rel="noopener noreferrer" class="btn-primary inline-flex items-center justify-center px-5 py-3 text-sm">发帖交流 ↗</a>
-            <a href={SITE.snowmodDiscussionsUrl} target="_blank" rel="noopener noreferrer" class="btn-secondary inline-flex items-center justify-center px-4 py-3 text-sm">进入 X99 讨论区 ↗</a>
-            <a href="/community/" class="btn-secondary inline-flex items-center justify-center px-4 py-3 text-sm">社区实测与留言板 →</a>
           </div>
         </div>
       </section>
