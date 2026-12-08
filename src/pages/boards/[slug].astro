@@ -193,7 +193,7 @@ const releaseUrl = `${SITE.snowmodReleasesUrl}/tag/${encodeURIComponent(board.re
       <div class="space-y-1.5">
         <h2 class="text-lg font-bold text-[var(--text-primary)]">已经在这块主板上点亮？免登录 / GitHub Discussions 一键打卡</h2>
         <p class="text-sm leading-6 text-[var(--text-secondary)]">
-          <strong>提示：</strong>免登录点击「📋 一键填入打卡模板」，在下方评论区填个昵称即可留言并支持 <code>Ctrl+V</code> 粘贴或上传截图；如有 GitHub 账号（或需上传 <code>.zip</code> 备份/日志），点击「GitHub Discussions 一键打卡 ↗」将自动预填完整打卡模板。
+          <strong>提示：</strong>免登录点击「📋 免登录一键打卡」（自动填入模板，下方填昵称即可留言并支持 <code>Ctrl+V</code> 粘贴/上传截图）；如有 GitHub 账号或需上传 <code>.zip</code> 备份/日志，点击「💬 GitHub Discussions 一键打卡 ↗」（自动预填完整模板）。
         </p>
       </div>
       <div class="flex flex-wrap shrink-0 gap-2.5">
@@ -203,10 +203,10 @@ const releaseUrl = `${SITE.snowmodReleasesUrl}/tag/${encodeURIComponent(board.re
           data-template={checkinTemplate}
           class="btn-primary inline-flex items-center justify-center px-4 py-2.5 text-sm font-semibold cursor-pointer"
         >
-          📋 一键填入打卡模板
+          📋 免登录一键打卡
         </button>
-        <a href={discussionUrl.toString()} target="_blank" rel="noopener noreferrer" class="btn-secondary inline-flex items-center justify-center px-4 py-2.5 text-sm font-semibold">
-          GitHub Discussions 一键打卡 ↗
+        <a href={discussionUrl.toString()} target="_blank" rel="noopener noreferrer" class="btn-primary inline-flex items-center justify-center px-4 py-2.5 text-sm font-semibold">
+          💬 GitHub Discussions 一键打卡 ↗
         </a>
       </div>
     </section>
@@ -223,7 +223,7 @@ const releaseUrl = `${SITE.snowmodReleasesUrl}/tag/${encodeURIComponent(board.re
 <script>
   const fillBtn = document.getElementById('fill-checkin-template-btn') as HTMLButtonElement | null;
   if (fillBtn) {
-    const defaultLabel = fillBtn.textContent?.trim() || '📋 一键填入打卡模板';
+    const defaultLabel = fillBtn.textContent?.trim() || '📋 免登录一键打卡';
     fillBtn.addEventListener('click', async () => {
       const template = fillBtn.dataset.template || '';
       const root = document.getElementById('waline-root');
