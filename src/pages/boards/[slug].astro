@@ -168,11 +168,11 @@ const releaseUrl = `${SITE.snowmodReleasesUrl}/tag/${encodeURIComponent(board.re
         </div>
         <div class="surface-card p-5 lg:col-span-2">
           <h3 class="text-sm font-semibold text-[var(--accent-cyan)]">关键魔改亮点</h3>
-          <p class="mt-3 text-sm leading-7 text-[var(--text-secondary)]" set:html={renderTechnicalText(board.highlights || '包含 Snow X99 双语界面、动态睿频调压、隐藏菜单解锁及一键刷写支持；详见上游目录说明。')} />
+          <p class="mt-3 text-sm leading-7 text-[var(--text-secondary)]" set:html={renderTechnicalText(board.highlights || '包含 Snow X99 中英对照与批注界面、动态睿频调压、隐藏菜单解锁及一键刷写支持；详见上游目录说明。')} />
         </div>
       </div>
       <div class="mt-4 rounded-[var(--radius-card)] border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-5 text-sm leading-7 text-[var(--text-secondary)]">
-        <strong class="text-[var(--text-primary)]">关于 <code>_DEF</code> 伴随版：</strong>完整保留双语字库、<code>A134C001</code> / 双路调压、微码精简、ReBAR 与隐藏菜单等全部功能，仅将四重默认存储恢复为原厂默认，便于老显卡和无 GOP 环境先安全亮机。
+        <strong class="text-[var(--text-primary)]">关于 <code>_DEF</code> 伴随版：</strong>完整保留 <code>SimSun 16px</code> 点阵字库、<code>A134C001</code> / 双路调压、微码精简、ReBAR 与隐藏菜单等全部功能，仅将四重默认存储恢复为原厂默认，便于老显卡和无 GOP 环境先安全亮机。
       </div>
     </section>
 
@@ -191,9 +191,9 @@ const releaseUrl = `${SITE.snowmodReleasesUrl}/tag/${encodeURIComponent(board.re
 
     <section id="checkin" class="mt-10 scroll-mt-24 surface-card flex flex-col gap-5 p-5 sm:flex-row sm:items-center sm:justify-between sm:p-6">
       <div class="space-y-1.5">
-        <h2 class="text-lg font-bold text-[var(--text-primary)]">已经在这块主板上点亮？免登录直接打卡</h2>
+        <h2 class="text-lg font-bold text-[var(--text-primary)]">已经在这块主板上点亮？免登录 / GitHub Discussions 一键打卡</h2>
         <p class="text-sm leading-6 text-[var(--text-secondary)]">
-          <strong>无需 GitHub 账号</strong>，在下方评论区填个昵称即可留言，支持 <code>Ctrl+V</code> 粘贴或上传 GPU-Z / 跑分截图；如需上传 <code>.zip</code> 备份或日志，可前往 GitHub Discussions。
+          <strong>提示：</strong>免登录点击「📋 一键填入打卡模板」，在下方评论区填个昵称即可留言并支持 <code>Ctrl+V</code> 粘贴或上传截图；如有 GitHub 账号（或需上传 <code>.zip</code> 备份/日志），点击「GitHub Discussions 一键打卡 ↗」将自动预填完整打卡模板。
         </p>
       </div>
       <div class="flex flex-wrap shrink-0 gap-2.5">
@@ -206,7 +206,7 @@ const releaseUrl = `${SITE.snowmodReleasesUrl}/tag/${encodeURIComponent(board.re
           📋 一键填入打卡模板
         </button>
         <a href={discussionUrl.toString()} target="_blank" rel="noopener noreferrer" class="btn-secondary inline-flex items-center justify-center px-4 py-2.5 text-sm font-semibold">
-          GitHub Discussions 传 .zip ↗
+          GitHub Discussions 一键打卡 ↗
         </a>
       </div>
     </section>
