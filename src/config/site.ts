@@ -25,9 +25,12 @@ export const SITE = {
   discussionsUrl: 'https://github.com/snow930/snow930.github.io/discussions',
   newDiscussionUrl: 'https://github.com/snow930/snow930.github.io/discussions/new?category=general',
   snowmodDiscussionsUrl: 'https://github.com/snow930/SnowMod-X99BIOS/discussions',
-  snowmodCheckInDiscussionUrl: 'https://github.com/snow930/SnowMod-X99BIOS/discussions/new?category=show-and-tell',
-  snowmodRequestDiscussionUrl: 'https://github.com/snow930/SnowMod-X99BIOS/discussions/new?category=ideas',
-  snowmodGeneralDiscussionUrl: 'https://github.com/snow930/SnowMod-X99BIOS/discussions/new?category=general',
+  snowmodCheckInDiscussionUrl:
+    'https://github.com/snow930/SnowMod-X99BIOS/discussions/new?category=%E5%AE%9E%E6%B5%8B%E6%89%93%E5%8D%A1-board-check-in',
+  snowmodRequestDiscussionUrl:
+    'https://github.com/snow930/SnowMod-X99BIOS/discussions/new?category=%E9%80%82%E9%85%8D%E9%9C%80%E6%B1%82-board-requests',
+  snowmodGeneralDiscussionUrl:
+    'https://github.com/snow930/SnowMod-X99BIOS/discussions/new?category=%E7%BB%BC%E5%90%88-general',
   /**
    * 填入部署好的 Waline 服务端地址（例如 https://waline.your-domain.com），
    * 或在 GitHub Repository Variables 中设置 PUBLIC_WALINE_SERVER_URL 即可自动启用免登录图文评论。
@@ -50,7 +53,7 @@ export const CATEGORIES: Record<CategoryId, CategoryMeta> = {
     id: 'x99',
     name: 'X99 硬件与 BIOS',
     shortName: 'X99 / BIOS',
-    description: '华南金牌 X99-TF 双语定制 BIOS、全动态鸡血、IA/CLR 调压与原生 ReBAR 跨代移植实测分享。',
+    description: '华南金牌 X99-TF 中英对照与批注定制 BIOS、全动态鸡血、IA/CLR 调压与原生 ReBAR 跨代移植实测分享。',
     accent: 'amber',
     discussionHint: '晒机配置、跑分截图、刷机经验、BIOS 备份与日志压缩包交流',
   },
