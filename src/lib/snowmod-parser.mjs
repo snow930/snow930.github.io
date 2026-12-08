@@ -125,39 +125,58 @@ export function parseSnowModReadme(markdown) {
   let brandEn = '';
 
   for (const line of tableSection.split(/\r?\n/)) {
-    if (!line.startsWith('|') || /^\|\s*:?-/.test(line) || line.includes('主板型号与说明')) continue;
-    const cells = line.trim().replace(/^\||\|$/g, '').split('|').map((cell) => cell.trim());
-    if (cells.length !== 5 || !cells[1].includes('README.md')) continue;
+    const trimmed = line.trim();
+    if (trimmed.startsWith('#### ')) {
+      const headingMatch = trimmed.match(/^####\s+(.+?)\s+\(([^)]+)\)(?:（\d+）|\s*\(\d+\))?$/);
+      if (headingMatch) {
+        brand = headingMatch[1].trim();
+        brandEn = headingMatch[2].trim();
+      }
+      continue;
+    }
+    if (!trimmed.startsWith('|') || /^\|\s*:?-/.test(trimmed) || trimmed.includes('主板型号与说明')) continue;
+    const cells = trimmed.replace(/^\||\|$/g, '').split('|').map((cell) => cell.trim());
+    if (cells.length < 4) continue;
 
-    if (cells[0]) {
+    const isSplitFormat = cells[0].includes('README.md');
+    const isLegacyFormat = cells.length === 5 && cells[1].includes('README.md');
+    if (!isSplitFormat && !isLegacyFormat) continue;
+
+    if (isLegacyFormat && cells[0]) {
       const brandMatch = cells[0].match(/\*\*([^*]+)\*\*<br>\(([^)]+)\)/i);
       if (!brandMatch) throw new Error(`无法解析品牌：${cells[0]}`);
       brand = brandMatch[1];
       brandEn = brandMatch[2];
     }
+    if (!brand || !brandEn) throw new Error(`缺少所属品牌：${line}`);
 
-    const modelMatch = cells[1].match(/\[\*\*([^*]+)\*\*(?:（([^）]*)）)?\]\(([^/]+)\/README\.md\)/);
+    const modelCell = isSplitFormat ? cells[0] : cells[1];
+    const rebarCell = isSplitFormat ? cells[1] : cells[2];
+    const statusCell = isSplitFormat ? cells[2] : cells[3];
+    const kitCell = isSplitFormat ? cells[3] : cells[4];
+
+    const modelMatch = modelCell.match(/\[\*\*([^*]+)\*\*(?:（([^）]*)）)?\]\(([^/]+)\/README\.md\)/);
     if (!modelMatch) throw new Error(`无法解析主板行：${line}`);
     const [, model, subtitle = '', dir] = modelMatch;
     const detail = detailMap.get(dir);
     if (!detail) throw new Error(`缺少主板详情：${dir}`);
 
-    const kitReference = cells[4].match(/\[刷写套件\]\[([^\]]+)\]/)?.[1];
+    const kitReference = kitCell.match(/\[刷写套件\]\[([^\]]+)\]/)?.[1];
     const kitUrl = kitReference ? references.get(kitReference) : undefined;
     if (!kitUrl) throw new Error(`缺少刷写套件链接：${dir}`);
 
     const rom8mReference = detail.body.match(/8MB 镜像\]\[([^\]]+)\]/)?.[1];
     const rom16mReference = detail.body.match(/16MB 镜像\]\[([^\]]+)\]/)?.[1];
-    const status = cells[3].includes('已实机验证')
+    const status = statusCell.includes('已实机验证')
       ? 'verified'
-      : cells[3].includes('社区已实测')
+      : statusCell.includes('社区已实测')
         ? 'community'
         : 'untested';
     const statusLabel = status === 'verified' ? '已实机验证' : status === 'community' ? '社区已实测' : '未实机测试';
     const only8MB = EIGHT_MB_ONLY_DIRS.has(dir);
-    const rebarType = cells[2].includes('双版') || (cells[2].includes('原生') && cells[2].includes('ReBarDxe'))
+    const rebarType = rebarCell.includes('双版') || (rebarCell.includes('原生') && rebarCell.includes('ReBarDxe'))
       ? '双版'
-      : cells[2].includes('ReBarDxe')
+      : rebarCell.includes('ReBarDxe')
         ? 'ReBarDxe'
         : '原生';
 

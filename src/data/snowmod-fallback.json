@@ -5,7 +5,7 @@
     "brand": "华南金牌",
     "brandEn": "Huananzhi",
     "model": "X99-TF V3.0",
-    "subtitle": "⭐V3R 原生版 · TF V1/V2/V3 推荐",
+    "subtitle": "⭐V3R 原生版 · TF V1/V2/V3 推荐 · 移植 V6.0 原生 ReBAR",
     "fid": "",
     "memoryType": "DDR4",
     "socketType": "单路",
@@ -53,7 +53,7 @@
     "imagesText": "TFZH.ROM / TFZH_8M.bin",
     "baseBios": "官方 TFV30JX.bin（2022-09-16）原代基底；E5 v4 微码保留 0x0B000038",
     "rebarDetail": "ReBarDxe + ReBarState.exe（清 CMOS 后需重新运行工具）",
-    "highlights": "长期稳定验证；B站网友反馈华南 X99-8M 刷入此 BIOS 正常"
+    "highlights": "长期稳定验证；主镜像 TFZH.ROM / TFZH_8M.bin 保留实测经典 A134C001（IA/CLR 双路负压）；B站网友反馈华南 X99-8M 刷入此 BIOS 正常；同目录另附可选 TFZH_V5.ROM / TFZH_V5_8M.bin（A134C001 v5 三路 IA/CLR/SA 负压 + PCU CSR 0x0A0040E8/EC，⚠️ 暂未实机测试）"
   },
   {
     "slug": "huananzhi-x99-t8-v6-0",
@@ -117,7 +117,7 @@
     "brand": "华南金牌",
     "brandEn": "Huananzhi",
     "model": "X99-AD3",
-    "subtitle": "10相供电 V1/V2 通用 / V4.4",
+    "subtitle": "10相供电 V1/V2 通用 / V4.4 · 同源移植 ReBAR",
     "fid": "X9AD3008",
     "memoryType": "DDR3",
     "socketType": "单路",
@@ -137,7 +137,7 @@
     "imagesText": "AD3ZH.ROM / AD3ZH_8M.bin",
     "baseBios": "官网 AD3V44.bin（2023-03-01，$FID = X9AD3008）；清理 0x306F2 rev 0x3D 微码并前移对齐后更新 FIT（保留 MPDT），E5 v4 微码保留 0x0B000038",
     "rebarDetail": "移植同源原生 PciBus（直接绑定至 大于 4G 地址解码 / Above 4G Decoding 单开关联动：BIOS 菜单中“大于 4G 地址解码”下方无独立 ReBAR 选项属正常设计，默认已开启且禁用 CSM，进系统看 GPU-Z 即可验证，免 ReBarState.exe）",
-    "highlights": "全量双语 + SimSun 16px 点阵 0 缺字 + A134C001 v5（IntelSetup=0x17CB，IA/CLR/SA 三路 [-] 负压 + PCU CSR 0x0A0040E8/EC，保留原厂 PpmInitialize）+ 解锁 OverClocking Feature/Page Policy/Memory Training/XE Ratio Limit 及 Memory Timings & Voltage Override + 四重默认值同步调优"
+    "highlights": "全量双语 + SimSun 16px 点阵 0 缺字 + 主镜像保留已实测经典 A134C001（IntelSetup=0x17CB，IA/CLR 双路负压）+ 解锁 OverClocking Feature/Page Policy/Memory Training/XE Ratio Limit 及 Memory Timings & Voltage Override + 四重默认值同步调优；另附可选 AD3ZH_V5.ROM / AD3ZH_V5_8M.bin（v5 IA/CLR/SA 三路负压 + PCU CSR 0x0A0040E8/EC，⚠️ 暂未实机测试）"
   },
   {
     "slug": "huananzhi-x99-ad3-v3-0",
@@ -221,7 +221,7 @@
     "imagesText": "QD4ZH.ROM / QD4ZH_8M.bin（SnowMod-QD4-12，✅ 社区已实测）",
     "baseBios": "官网 X99-QD4V1.022-10-10.rar 内 QD4V10.bin（2022-10-10）；移除 0x306F2 并维护 FIT/MPDT，E5 v4 微码保留 0x0B000038",
     "rebarDetail": "移植同源原生 PciBus（TF V3R 同源；该板原厂 PciBus 与 TF V3.0/PF7 逐字节相同且不含 ExtCap 0x15，故走路径 B），直接绑定至 大于 4G 地址解码 / Above 4G Decoding 单开关联动：BIOS 菜单中“大于 4G 地址解码”下方无独立 ReBAR 选项属正常设计，默认已开启且禁用 CSM，进系统看 GPU-Z 即可验证，免 ReBarState.exe",
-    "highlights": "全量双语 + SimSun 16px 点阵 0 缺字（918 字形）+ A134C001 v5 动态鸡血（IntelSetup=0x17CB，IA/CLR/SA 三路 [-] 负压 + PCU CSR 0x0A0040E8/EC）+ 原厂 PpmInitialize 完整保留（规避 1.2 GHz 锁频）+ 解锁隐藏超频菜单（原厂已开放 0x0081 内存时序，$SPF 零改动）+ 四重默认同步"
+    "highlights": "全量双语 + SimSun 16px 点阵 0 缺字（918 字形）+ 经典 A134C001 动态鸡血/IA·CLR 负压 + 原厂 PpmInitialize 完整保留（规避 1.2 GHz 锁频）+ 解锁隐藏超频菜单（原厂已开放 0x0081 内存时序，$SPF 零改动）+ 四重默认同步"
   },
   {
     "slug": "huananzhi-x99-f8-v5-0",
@@ -341,7 +341,7 @@
     "brand": "精粤",
     "brandEn": "Jingyue",
     "model": "X99M-PLUS D3 V3.1 / V4.0",
-    "subtitle": "X9MP2004",
+    "subtitle": "X9MP2004 · 同源移植 ReBAR",
     "fid": "X9MP2004",
     "memoryType": "DDR3",
     "socketType": "单路",
@@ -369,7 +369,7 @@
     "brand": "精粤",
     "brandEn": "Jingyue",
     "model": "X99M-PLUS D3 V4.1 / V4.2",
-    "subtitle": "X9MP2009",
+    "subtitle": "X9MP2009 · 同源移植 ReBAR",
     "fid": "X9MP2009",
     "memoryType": "DDR3",
     "socketType": "单路",
@@ -389,7 +389,7 @@
     "imagesText": "X99MD3ZH.ROM / X99MD3ZH_8M.bin",
     "baseBios": "官网 2024-07-03 版套件原厂未鸡血 JGINYUE_X99M.bin（$FID = X9MP2009，SMBIOS V4.2）；移除 0x306F2 rev 0x3D 微码并前移对齐后更新 FIT（保留 MPDT），E5 v4 微码保留 0x0B000038",
     "rebarDetail": "移植同源 X9MP2014 原生 PciBus（直接绑定至 大于 4G 地址解码 / Above 4G Decoding 单开关联动：BIOS 菜单中“大于 4G 地址解码”下方无独立 ReBAR 选项属正常设计，默认已开启且禁用 CSM，进系统看 GPU-Z 即可验证，免 ReBarState.exe）",
-    "highlights": "全量双语 + SimSun 16px 点阵 0 缺字 + A134C001 v5（IntelSetup=0x17CB，IA/CLR/SA 三路 [-] 负压 + PCU CSR 0x0A0040E8/EC，保留原厂 PpmInitialize）+ 解锁 OverClocking Feature/Page Policy/Memory Training/XE Ratio Limit 及 Memory Timings & Voltage Override + 四重默认值同步调优"
+    "highlights": "全量双语 + SimSun 16px 点阵 0 缺字 + 主镜像保留已实测经典 A134C001（IntelSetup=0x17CB，IA/CLR 双路负压）+ 解锁 OverClocking Feature/Page Policy/Memory Training/XE Ratio Limit 及 Memory Timings & Voltage Override + 四重默认值同步调优；另附可选 X99MD3ZH_V5.ROM / X99MD3ZH_V5_8M.bin（v5 IA/CLR/SA 三路负压 + PCU CSR 0x0A0040E8/EC，⚠️ 暂未实机测试）"
   },
   {
     "slug": "jingyue-x99-8d3-2-5g",
@@ -445,7 +445,7 @@
     "imagesText": "TID3ZH.ROM / TID3ZH_8M.bin",
     "baseBios": "官网 2025-08-14 版原厂 J99TI302.bin（支持安全启动）；清理 0x306F2 rev 0x43 微码与 FIT[5]，保留 E5 v4 0x406F1 rev 0x0B000036",
     "rebarDetail": "官方原生 PciBus 开箱默认启用（免 ReBarState.exe）",
-    "highlights": "全量双语 + SimSun 16px 点阵 0 缺字 + A134C001 v5（IntelSetup=0x17CA，IA/CLR/SA 三路 [-] 负压 + PCU CSR 0x0A0040E8/EC，保留原厂 PpmInitialize）+ 解锁 OverClocking Feature/Page Policy/Memory Training/XE Ratio Limit 及 Memory Timings & Voltage Override + 四重默认值同步调优"
+    "highlights": "全量双语 + SimSun 16px 点阵 0 缺字 + 主镜像保留已实测经典 A134C001（IntelSetup=0x17CA，IA/CLR 全动态鸡血/负压）+ 解锁 OverClocking Feature/Page Policy/Memory Training/XE Ratio Limit 及 Memory Timings & Voltage Override + 四重默认值同步调优；另附可选 TID3ZH_V5.ROM / TID3ZH_V5_8M.bin（v5 IA/CLR/SA 三路负压 + PCU CSR 0x0A0040E8/EC，⚠️ 暂未实机测试）"
   },
   {
     "slug": "jingyue-x99m-gaming-d3-argb",
@@ -557,7 +557,7 @@
     "imagesText": "XD3ZH.ROM / XD3ZH_8M.bin",
     "baseBios": "汉化底包 X9XD3003_ZH_16M.bin（V2.11）；E5 v4 微码保留 0x0B000038",
     "rebarDetail": "官方原生 PciBus（免工具）",
-    "highlights": "全动态 A134C001 v5（IntelSetup=0x17EC，保留原厂 PpmInitialize）+ IA/CLR/SA 三路独立负压 + PCU CSR 0x0A0040E8/EC + 原生 ReBAR + 解锁隐藏超频/降压与内存菜单"
+    "highlights": "主镜像保留已实测全动态经典 A134C001（IntelSetup=0x17EC）+ IA/CLR 独立调压 + 原生 ReBAR + 解锁隐藏超频/降压与内存菜单；另附可选 XD3ZH_V5.ROM / XD3ZH_V5_8M.bin（v5 IA/CLR/SA 三路负压 + PCU CSR 0x0A0040E8/EC，保留原厂 PpmInitialize，⚠️ 暂未实机测试）"
   },
   {
     "slug": "angxun-x99-2d3-v1-02",
@@ -613,7 +613,7 @@
     "imagesText": "DD31ZH.ROM / DD31ZH_8M.bin",
     "baseBios": "官方 X9D31005.bin（V1.1 高跑分互刷，2026-01-23）；E5 v4 微码保留 0x0B000038",
     "rebarDetail": "官方原生 PciBus（免工具）",
-    "highlights": "全量双语 + 16px 点阵 0 缺字 + A134C001 v5 & Dd31MpAll v5 双路全动态鸡血/负压（IntelSetup=0x17EC，IA/CLR/SA 三路 [-] 负压 + 双路 PCU CSR 0x0A0040E8/EC，保留原厂 PpmInitialize；社区双路 E5-2696 v3 关三核/-70 mV 实测 PVE 双路全核 3.6 GHz 正常）+ 解锁隐藏超频/内存菜单"
+    "highlights": "全量双语 + 16px 点阵 0 缺字 + 主镜像保留已实测经典 A134C001 & Dd31MpAll 双路全动态鸡血/负压（IntelSetup=0x17EC，社区双路 E5-2696 v3 关三核/-70 mV 实测 PVE 双路全核 3.6 GHz 正常）+ 解锁隐藏超频/内存菜单；另附可选 DD31ZH_V5.ROM / DD31ZH_V5_8M.bin（A134C001 v5 + Dd31MpAll_v5 三路 IA/CLR/SA 负压与双路 PCU CSR，保留原厂 PpmInitialize，⚠️ 暂未实机测试）"
   },
   {
     "slug": "angxun-x99-dd41-v1-0",
@@ -621,7 +621,7 @@
     "brand": "昂迅",
     "brandEn": "Angxun",
     "model": "X99-DD41 V1.0",
-    "subtitle": "双路主板 / X9D41005",
+    "subtitle": "双路主板 / X9D41005 · 同源移植 ReBAR",
     "fid": "X9D41005",
     "memoryType": "DDR4",
     "socketType": "双路",
@@ -761,7 +761,7 @@
     "brand": "科脑",
     "brandEn": "KOENAO",
     "model": "X99-EV3",
-    "subtitle": "ZX-99EV3 V1.51",
+    "subtitle": "ZX-99EV3 V1.51 · 同源移植 ReBAR",
     "fid": "A9EV3403",
     "memoryType": "DDR3",
     "socketType": "单路",
@@ -817,7 +817,7 @@
     "brand": "劲鲨",
     "brandEn": "JINGSHA",
     "model": "X99-8D3",
-    "subtitle": "双路主板 / KLX99017",
+    "subtitle": "双路主板 / KLX99017 · 同源移植 ReBAR",
     "fid": "KLX99017",
     "memoryType": "DDR3",
     "socketType": "双路",
@@ -845,7 +845,7 @@
     "brand": "劲鲨",
     "brandEn": "JINGSHA",
     "model": "X99-D8I+",
-    "subtitle": "X99-D007",
+    "subtitle": "X99-D007 · 同源移植 ReBAR",
     "fid": "X99-D007",
     "memoryType": "DDR3",
     "socketType": "单路",
@@ -901,7 +901,7 @@
     "brand": "火神革命",
     "brandEn": "HSGM",
     "model": "X99-PF7",
-    "subtitle": "",
+    "subtitle": "NATIVE 版同源移植 ReBAR",
     "fid": "",
     "memoryType": "DDR4",
     "socketType": "单路",
@@ -921,7 +921,7 @@
     "imagesText": "PF7ZH.ROM / PF7ZH_8M.bin（ReBarDxe 版）及 PF7ZH_NATIVE.ROM / PF7ZH_NATIVE_8M.bin（原生 PciBus 版）",
     "baseBios": "汉化底包 火神革命X99_PF7_ZH_16M.rom（2021-06-28）；E5 v4 微码保留 0x0B000038",
     "rebarDetail": "PF7ZH_NATIVE 版已移植同源原生 PciBus 并绑定 Above 4G（免 ReBarState.exe，⚠️ 暂未实机测试）；原 PF7ZH 版保留 ReBarDxe + ReBarState.exe（清 CMOS 后需重新运行工具）",
-    "highlights": "按 TF V3.0 / V3R 体系集成 A134C001 v5（IntelSetup=0x17CB，保留原厂 PpmInitialize）全动态鸡血 + IA/CLR/SA 三路独立调压 + PCU CSR 0x0A0040E8/EC + 双方案 ReBAR"
+    "highlights": "按 TF V3.0 / V3R 体系集成经典 A134C001（IntelSetup=0x17CB，IA/CLR 独立调压）+ 双方案 ReBAR（主镜像保留已实测设置）；另附可选 PF7ZH_V5* / PF7ZH_NATIVE_V5*（v5 IA/CLR/SA 三路负压 + PCU CSR 0x0A0040E8/EC，保留原厂 PpmInitialize，⚠️ 暂未实机测试）"
   },
   {
     "slug": "kingbox-x99-ultra-d4",
