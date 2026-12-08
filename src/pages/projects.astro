@@ -1,20 +1,15 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import ProjectCard from '../components/ProjectCard.astro';
-import { CATEGORY_LIST, SITE } from '../config/site';
-import {
-  formatDateCN,
-  getEnrichedCuratedProjects,
-  getOriginalPublicRepos,
-} from '../lib/github';
+import { CATEGORY_LIST } from '../config/site';
+import { getEnrichedCuratedProjects } from '../lib/github';
 
 const curatedProjects = await getEnrichedCuratedProjects();
-const otherPublicRepos = await getOriginalPublicRepos();
 ---
 
 <BaseLayout
   title="项目作品集"
-  description="snow930 精选开源项目与实践案例汇总，涵盖 X99 魔改 BIOS、TVBoxNG、AI MCP 与效率插件。"
+  description="snow930 精选项目与实践案例汇总，聚焦 Snow X99 定制 BIOS 系列与 TVBoxNG 影音播放折腾与实践。"
 >
   <div class="mx-auto max-w-6xl px-4 py-10 sm:px-6 sm:py-14 space-y-12" data-pagefind-body>
     <header class="space-y-4 border-b border-[var(--border-subtle)] pb-8">
@@ -38,7 +33,9 @@ const otherPublicRepos = await getOriginalPublicRepos();
           全部项目 ({curatedProjects.length})
         </button>
         {
-          CATEGORY_LIST.map((cat) => {
+          CATEGORY_LIST.filter((cat) =>
+            curatedProjects.some((p) => p.category === cat.id)
+          ).map((cat) => {
             const count = curatedProjects.filter((p) => p.category === cat.id).length;
             return (
               <button
@@ -57,56 +54,6 @@ const otherPublicRepos = await getOriginalPublicRepos();
     <section class="grid grid-cols-1 gap-5 md:grid-cols-2">
       {curatedProjects.map((project) => <ProjectCard project={project} showHighlights />)}
     </section>
-
-    {
-      otherPublicRepos.length > 0 && (
-        <section class="space-y-5 border-t border-[var(--border-subtle)] pt-10">
-          <div class="flex flex-wrap items-end justify-between gap-4">
-            <div>
-              <h2 class="text-xl font-bold text-[var(--text-primary)]">其他公开原创仓库</h2>
-              <p class="mt-1 text-sm text-[var(--text-secondary)]">
-                自动从 <code>github.com/{SITE.githubUser}</code> 拉取的非 Fork 公开仓库
-              </p>
-            </div>
-            <a
-              href={`${SITE.githubProfileUrl}?tab=repositories`}
-              target="_blank"
-              rel="noopener noreferrer"
-              class="text-xs font-medium text-[var(--accent-cyan)] hover:underline underline-offset-4"
-            >
-              在 GitHub 查看全部 ↗
-            </a>
-          </div>
-
-          <div class="grid grid-cols-1 gap-3.5 sm:grid-cols-2 lg:grid-cols-3">
-            {otherPublicRepos.map((repo) => (
-              <a
-                href={repo.html_url}
-                target="_blank"
-                rel="noopener noreferrer"
-                class="surface-card surface-card-interactive flex flex-col justify-between p-4 gap-3"
-              >
-                <div class="space-y-1.5">
-                  <div class="flex items-center justify-between gap-2">
-                    <h3 class="font-mono text-sm font-semibold text-[var(--text-primary)] truncate">
-                      {repo.name}
-                    </h3>
-                    <span class="font-mono text-xs text-[var(--text-muted)]">★ {repo.stargazers_count}</span>
-                  </div>
-                  <p class="text-xs text-[var(--text-secondary)] line-clamp-2 leading-relaxed">
-                    {repo.description || '开源实验与工具代码仓库'}
-                  </p>
-                </div>
-                <div class="flex items-center justify-between font-mono text-[11px] text-[var(--text-muted)]">
-                  <span>{repo.language || 'Misc'}</span>
-                  <span>{formatDateCN(repo.pushed_at)}</span>
-                </div>
-              </a>
-            ))}
-          </div>
-        </section>
-      )
-    }
   </div>
 </BaseLayout>
 

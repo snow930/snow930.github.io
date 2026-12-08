@@ -43,14 +43,23 @@ const portalLinks = [
       <div>
         <h2 class="mb-3 text-xs font-semibold uppercase tracking-wider text-[var(--text-muted)]">Snow X99</h2>
         <div class="flex flex-col items-start gap-2.5 text-xs text-[var(--text-secondary)]">
-          {firmwareLinks.map((link) => <a href={link.href} class="hover:text-[var(--accent-cyan)] transition-colors">{link.label}</a>)}
+          {firmwareLinks.map((link) => (
+            <a
+              href={link.href}
+              target={link.external ? '_blank' : undefined}
+              rel={link.external ? 'noopener noreferrer' : undefined}
+              class="hover:text-[var(--accent-cyan)] transition-colors"
+            >
+              {link.label}
+            </a>
+          ))}
         </div>
       </div>
       <div>
         <h2 class="mb-3 text-xs font-semibold uppercase tracking-wider text-[var(--text-muted)]">技术站</h2>
         <div class="flex flex-col items-start gap-2.5 text-xs text-[var(--text-secondary)]">
           {portalLinks.map((link) => <a href={link.href} class="hover:text-[var(--accent-cyan)] transition-colors">{link.label}</a>)}
-          <a href={SITE.discussionsUrl} target="_blank" rel="noopener noreferrer" class="hover:text-[var(--accent-cyan)] transition-colors">GitHub Discussions ↗</a>
+          <a href={SITE.snowmodDiscussionsUrl} target="_blank" rel="noopener noreferrer" class="hover:text-[var(--accent-cyan)] transition-colors">GitHub Discussions ↗</a>
         </div>
       </div>
     </div>

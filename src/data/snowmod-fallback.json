@@ -109,7 +109,7 @@
     "imagesText": "T8V20ZH.ROM / T8V20ZH_8M.bin",
     "baseBios": "官网包 X99-T8V2.022-10-29.rar 内 99T8V20.bin（SMBIOS HUANANZHI / X99-T8 GAMING / V2.0）；移除 0x306F2 并维护 FIT/MPDT",
     "rebarDetail": "移植同源 G3X99916（X99-F8 V5.0）原生 PciBus 并绑定 Above 4G Decoding（开箱默认启用，免 ReBarState.exe）",
-    "highlights": "全量双语 + SimSun 16px 点阵 0 缺字（921 字形）+ A134C001 v5（IntelSetup=0x17CB，IA/CLR/SA 三路 [-] 负压 + PCU CSR 0x0A0040E8/EC，保留原厂 PpmInitialize）+ 解锁隐藏超频菜单 + 四重默认同步（含 _DEF 伴随版）+ SnowMod 三层品牌印记"
+    "highlights": "中英对照与批注菜单 + SimSun 16px 点阵字库（921 字形）+ A134C001 v5（IntelSetup=0x17CB，IA/CLR/SA 三路 [-] 负压 + PCU CSR 0x0A0040E8/EC，保留原厂 PpmInitialize）+ 解锁隐藏超频菜单 + 四重默认同步（含 _DEF 伴随版）+ SnowMod 三层品牌印记"
   },
   {
     "slug": "huananzhi-x99-ad3",
@@ -137,7 +137,7 @@
     "imagesText": "AD3ZH.ROM / AD3ZH_8M.bin",
     "baseBios": "官网 AD3V44.bin（2023-03-01，$FID = X9AD3008）；清理 0x306F2 rev 0x3D 微码并前移对齐后更新 FIT（保留 MPDT），E5 v4 微码保留 0x0B000038",
     "rebarDetail": "移植同源原生 PciBus（直接绑定至 大于 4G 地址解码 / Above 4G Decoding 单开关联动：BIOS 菜单中“大于 4G 地址解码”下方无独立 ReBAR 选项属正常设计，默认已开启且禁用 CSM，进系统看 GPU-Z 即可验证，免 ReBarState.exe）",
-    "highlights": "全量双语 + SimSun 16px 点阵 0 缺字 + 主镜像保留已实测经典 A134C001（IntelSetup=0x17CB，IA/CLR 双路负压）+ 解锁 OverClocking Feature/Page Policy/Memory Training/XE Ratio Limit 及 Memory Timings & Voltage Override + 四重默认值同步调优；另附可选 AD3ZH_V5.ROM / AD3ZH_V5_8M.bin（v5 IA/CLR/SA 三路负压 + PCU CSR 0x0A0040E8/EC，⚠️ 暂未实机测试）"
+    "highlights": "中英对照与批注菜单 + SimSun 16px 点阵字库 + 主镜像保留已实测经典 A134C001（IntelSetup=0x17CB，IA/CLR 双路负压）+ 解锁 OverClocking Feature/Page Policy/Memory Training/XE Ratio Limit 及 Memory Timings & Voltage Override + 四重默认值同步调优；另附可选 AD3ZH_V5.ROM / AD3ZH_V5_8M.bin（v5 IA/CLR/SA 三路负压 + PCU CSR 0x0A0040E8/EC，⚠️ 暂未实机测试）"
   },
   {
     "slug": "huananzhi-x99-ad3-v3-0",
@@ -165,7 +165,7 @@
     "imagesText": "AD3V3ZH.ROM / AD3V3ZH_8M.bin",
     "baseBios": "官网包 X99AD3-V4.52023-11-21.rar 内 X9AD3010.bin（SMBIOS HUANANZHI / X99-AD3 / V4.5）；移除 0x306F2 并维护 FIT/MPDT",
     "rebarDetail": "原厂原生 PciBus（Above 4G + Re-Size BAR 开箱默认启用，免 ReBarState.exe）",
-    "highlights": "全量双语 + SimSun 16px 点阵 0 缺字（907 字形）+ A134C001 v5（IntelSetup=0x17EC，IA/CLR/SA 三路 [-] 负压 + PCU CSR 0x0A0040E8/EC，保留原厂 PpmInitialize）+ 解锁隐藏超频/内存/XE 倍频限制菜单 + 四重默认同步（含 _DEF 伴随版）+ SnowMod 三层品牌印记"
+    "highlights": "中英对照与批注菜单 + SimSun 16px 点阵字库（907 字形）+ A134C001 v5（IntelSetup=0x17EC，IA/CLR/SA 三路 [-] 负压 + PCU CSR 0x0A0040E8/EC，保留原厂 PpmInitialize）+ 解锁隐藏超频/内存/XE 倍频限制菜单 + 四重默认同步（含 _DEF 伴随版）+ SnowMod 三层品牌印记"
   },
   {
     "slug": "huananzhi-x99-bd3",
@@ -193,7 +193,7 @@
     "imagesText": "BD3ZH.ROM / BD3ZH_8M.bin",
     "baseBios": "原厂 X9BD3011.bin（2023-11-18）；移除 0x306F2 并维护 FIT/MPDT，E5 v4 微码保留 0x0B000038",
     "rebarDetail": "原厂原生 PciBus 开箱默认启用（免 ReBarState.exe）",
-    "highlights": "全量双语 + SimSun 16px 点阵 0 缺字（915 字形）+ A134C001 v5（IntelSetup=0x17CB，三路 [-] 负压 + PCU CSR 0x0A0040E8/EC + PpmInitialize 3 补丁）+ 解锁隐藏超频菜单与四重默认同步"
+    "highlights": "中英对照与批注菜单 + SimSun 16px 点阵字库（915 字形）+ A134C001 v5（IntelSetup=0x17CB，三路 [-] 负压 + PCU CSR 0x0A0040E8/EC + PpmInitialize 3 补丁）+ 解锁隐藏超频菜单与四重默认同步"
   },
   {
     "slug": "huananzhi-x99-qd4",
@@ -221,7 +221,7 @@
     "imagesText": "QD4ZH.ROM / QD4ZH_8M.bin（SnowMod-QD4-12，✅ 社区已实测）",
     "baseBios": "官网 X99-QD4V1.022-10-10.rar 内 QD4V10.bin（2022-10-10）；移除 0x306F2 并维护 FIT/MPDT，E5 v4 微码保留 0x0B000038",
     "rebarDetail": "移植同源原生 PciBus（TF V3R 同源；该板原厂 PciBus 与 TF V3.0/PF7 逐字节相同且不含 ExtCap 0x15，故走路径 B），直接绑定至 大于 4G 地址解码 / Above 4G Decoding 单开关联动：BIOS 菜单中“大于 4G 地址解码”下方无独立 ReBAR 选项属正常设计，默认已开启且禁用 CSM，进系统看 GPU-Z 即可验证，免 ReBarState.exe",
-    "highlights": "全量双语 + SimSun 16px 点阵 0 缺字（918 字形）+ 经典 A134C001 动态鸡血/IA·CLR 负压 + 原厂 PpmInitialize 完整保留（规避 1.2 GHz 锁频）+ 解锁隐藏超频菜单（原厂已开放 0x0081 内存时序，$SPF 零改动）+ 四重默认同步"
+    "highlights": "中英对照与批注菜单 + SimSun 16px 点阵字库（918 字形）+ 经典 A134C001 动态鸡血/IA·CLR 负压 + 原厂 PpmInitialize 完整保留（规避 1.2 GHz 锁频）+ 解锁隐藏超频菜单（原厂已开放 0x0081 内存时序，$SPF 零改动）+ 四重默认同步"
   },
   {
     "slug": "huananzhi-x99-f8-v5-0",
@@ -249,7 +249,7 @@
     "imagesText": "F8ZH_V50.ROM / F8ZH_V50_8M.bin",
     "baseBios": "原厂 99F8V50.bin（G3X99916，SMBIOS HUANANZHI / X99-F8 GAMING）；移除 0x306F2 并维护 FIT/MPDT，E5 v4 微码保留 0x0B000038",
     "rebarDetail": "移植同源 TF V3R 原生 PciBus 并重定位 Setup[0x1E]（绑定 Above 4G Decoding，默认开启且禁用 CSM，免 ReBarState.exe）",
-    "highlights": "全量双语 + SimSun 16px 点阵 0 缺字（906 字形）+ A134C001 v5（IntelSetup=0x17CB，IA/CLR/SA 三路 [-] 负压 + PCU CSR 0x0A0040E8/EC + PpmInitialize 3 补丁）+ SnowMod 三层品牌印记 + 解锁隐藏超频菜单与四重默认同步"
+    "highlights": "中英对照与批注菜单 + SimSun 16px 点阵字库（906 字形）+ A134C001 v5（IntelSetup=0x17CB，IA/CLR/SA 三路 [-] 负压 + PCU CSR 0x0A0040E8/EC + PpmInitialize 3 补丁）+ SnowMod 三层品牌印记 + 解锁隐藏超频菜单与四重默认同步"
   },
   {
     "slug": "huananzhi-x99-cd4-gaming",
@@ -277,7 +277,7 @@
     "imagesText": "CD4ZH.ROM / CD4ZH_8M.bin",
     "baseBios": "原厂量产底包 X9CD4002.bin（SMBIOS HUANANZHI / X99-CD4 GAMING / V1.0）；移除 0x306F2 并维护 FIT/MPDT",
     "rebarDetail": "原厂原生 PciBus（Above 4G + Re-Size BAR 开箱默认启用，免 ReBarState.exe）",
-    "highlights": "全量双语 + SimSun 16px 点阵 0 缺字（906 字形）+ A134C001 v5（IntelSetup=0x17EC，IA/CLR/SA 三路 [-] 负压 + PCU CSR 0x0A0040E8/EC，保留原厂 PpmInitialize）+ 解锁隐藏超频/内存/XE 倍频限制菜单 + 四重默认同步（含 _DEF 伴随版）+ SnowMod 三层品牌印记"
+    "highlights": "中英对照与批注菜单 + SimSun 16px 点阵字库（906 字形）+ A134C001 v5（IntelSetup=0x17EC，IA/CLR/SA 三路 [-] 负压 + PCU CSR 0x0A0040E8/EC，保留原厂 PpmInitialize）+ 解锁隐藏超频/内存/XE 倍频限制菜单 + 四重默认同步（含 _DEF 伴随版）+ SnowMod 三层品牌印记"
   },
   {
     "slug": "jingyue-x99m-plus-d4-v4-1",
@@ -305,7 +305,7 @@
     "imagesText": "MD4V41ZH.ROM / MD4V41ZH_8M.bin",
     "baseBios": "官网原厂底包 JGINYUE_X99M.bin（SMBIOS JGINYUE / X99M）；移除 0x306F2 并维护 FIT/MPDT",
     "rebarDetail": "移植同源 X9MP2009 原生 PciBus 并绑定 Above 4G Decoding（开箱默认启用，免 ReBarState.exe）",
-    "highlights": "全量双语 + SimSun 16px 点阵 0 缺字（910 字形）+ A134C001 v5（IntelSetup=0x17CB，IA/CLR/SA 三路 [-] 负压 + PCU CSR 0x0A0040E8/EC，保留原厂 PpmInitialize）+ Platform IFR 注入超频菜单与 $SPF 全表偏移重算（+15B，2,110 项）+ 四重默认同步（含 _DEF 伴随版）+ SnowMod 三层品牌印记"
+    "highlights": "中英对照与批注菜单 + SimSun 16px 点阵字库（910 字形）+ A134C001 v5（IntelSetup=0x17CB，IA/CLR/SA 三路 [-] 负压 + PCU CSR 0x0A0040E8/EC，保留原厂 PpmInitialize）+ Platform IFR 注入超频菜单与 $SPF 全表偏移重算（+15B，2,110 项）+ 四重默认同步（含 _DEF 伴随版）+ SnowMod 三层品牌印记"
   },
   {
     "slug": "jingyue-x99m-plus-d4-v5-x",
@@ -333,7 +333,7 @@
     "imagesText": "X99MZH.ROM / X99MZH_8M.bin",
     "baseBios": "官网 2024-06-14 版套件原厂 JGINYUE_X99M.bin（$FID = X9MP2014，同步 JX_BIOS.bin 微码清理）；E5 v4 微码保留 0x0B000038",
     "rebarDetail": "官方原生 PciBus（免工具）",
-    "highlights": "全量双语 + 16px 点阵 0 缺字 + A134C001 v5（IntelSetup=0x17CB，IA/CLR/SA 三路 [-] 负压 + PCU CSR 0x0A0040E8/EC，保留原厂 PpmInitialize）替换原固定 -30 mV 驱动 + 解锁隐藏超频/内存菜单 + 默认关闭 ASPM / L1"
+    "highlights": "中英对照与批注菜单 + 16px 点阵字库 + A134C001 v5（IntelSetup=0x17CB，IA/CLR/SA 三路 [-] 负压 + PCU CSR 0x0A0040E8/EC，保留原厂 PpmInitialize）替换原固定 -30 mV 驱动 + 解锁隐藏超频/内存菜单 + 默认关闭 ASPM / L1"
   },
   {
     "slug": "jingyue-x99m-plus-d3-v4-0",
@@ -361,7 +361,7 @@
     "imagesText": "X99MD3ZH_V40.ROM / X99MD3ZH_V40_8M.bin",
     "baseBios": "原厂 X9D33104.bin（2022-02-23，$FID = X9MP2004，SMBIOS V3.1）；修复错位 FIT[3..4] 指针并保留 MPDT 与 E5 v4 0x0B000038",
     "rebarDetail": "移植同源 X9MP2014 原生 PciBus（绑定至 大于 4G 地址解码 / Above 4G Decoding 单开关联动：默认启用且禁用 CSM，免 ReBarState.exe）",
-    "highlights": "全量双语 + SimSun 16px 点阵 0 缺字（918 字形）+ A134C001 v5（IntelSetup=0x17CB，取代原包 XFModE5-30Dxe，支持 IA/CLR/SA 三路 [-] 负压 + PCU CSR 0x0A0040E8/EC + PpmInitialize 3 补丁）+ 解锁隐藏超频/内存时序菜单（$SPF +15 平移）+ 四重默认值同步调优"
+    "highlights": "中英对照与批注菜单 + SimSun 16px 点阵字库（918 字形）+ A134C001 v5（IntelSetup=0x17CB，取代原包 XFModE5-30Dxe，支持 IA/CLR/SA 三路 [-] 负压 + PCU CSR 0x0A0040E8/EC + PpmInitialize 3 补丁）+ 解锁隐藏超频/内存时序菜单（$SPF +15 平移）+ 四重默认值同步调优"
   },
   {
     "slug": "jingyue-x99m-plus-d3-v4-1",
@@ -389,7 +389,7 @@
     "imagesText": "X99MD3ZH.ROM / X99MD3ZH_8M.bin",
     "baseBios": "官网 2024-07-03 版套件原厂未鸡血 JGINYUE_X99M.bin（$FID = X9MP2009，SMBIOS V4.2）；移除 0x306F2 rev 0x3D 微码并前移对齐后更新 FIT（保留 MPDT），E5 v4 微码保留 0x0B000038",
     "rebarDetail": "移植同源 X9MP2014 原生 PciBus（直接绑定至 大于 4G 地址解码 / Above 4G Decoding 单开关联动：BIOS 菜单中“大于 4G 地址解码”下方无独立 ReBAR 选项属正常设计，默认已开启且禁用 CSM，进系统看 GPU-Z 即可验证，免 ReBarState.exe）",
-    "highlights": "全量双语 + SimSun 16px 点阵 0 缺字 + 主镜像保留已实测经典 A134C001（IntelSetup=0x17CB，IA/CLR 双路负压）+ 解锁 OverClocking Feature/Page Policy/Memory Training/XE Ratio Limit 及 Memory Timings & Voltage Override + 四重默认值同步调优；另附可选 X99MD3ZH_V5.ROM / X99MD3ZH_V5_8M.bin（v5 IA/CLR/SA 三路负压 + PCU CSR 0x0A0040E8/EC，⚠️ 暂未实机测试）"
+    "highlights": "中英对照与批注菜单 + SimSun 16px 点阵字库 + 主镜像保留已实测经典 A134C001（IntelSetup=0x17CB，IA/CLR 双路负压）+ 解锁 OverClocking Feature/Page Policy/Memory Training/XE Ratio Limit 及 Memory Timings & Voltage Override + 四重默认值同步调优；另附可选 X99MD3ZH_V5.ROM / X99MD3ZH_V5_8M.bin（v5 IA/CLR/SA 三路负压 + PCU CSR 0x0A0040E8/EC，⚠️ 暂未实机测试）"
   },
   {
     "slug": "jingyue-x99-8d3-2-5g",
@@ -417,7 +417,7 @@
     "imagesText": "8D3ZH.ROM / 8D3ZH_8M.bin",
     "baseBios": "官方 J9984301.bin（2024-09-20）；E5 v4 微码保留 0x0B00002E，清理 0x306F2 微码并同步更新 FIT",
     "rebarDetail": "官方原生 PciBus（免工具）",
-    "highlights": "全量双语 + SimSun 16px 点阵 0 缺字 + A134C001 v5 & J8d3MpAll v5 双路全动态鸡血/负压（IntelSetup=0x17C5，IA/CLR/SA 三路 [-] 负压 + 双路 PCU CSR 0x0A0040E8/EC，保留原厂 PpmInitialize）+ 解锁隐藏超频/内存菜单"
+    "highlights": "中英对照与批注菜单 + SimSun 16px 点阵字库 + A134C001 v5 & J8d3MpAll v5 双路全动态鸡血/负压（IntelSetup=0x17C5，IA/CLR/SA 三路 [-] 负压 + 双路 PCU CSR 0x0A0040E8/EC，保留原厂 PpmInitialize）+ 解锁隐藏超频/内存菜单"
   },
   {
     "slug": "jingyue-x99-ti-d3-plus-ti-d4-plus",
@@ -445,7 +445,7 @@
     "imagesText": "TID3ZH.ROM / TID3ZH_8M.bin",
     "baseBios": "官网 2025-08-14 版原厂 J99TI302.bin（支持安全启动）；清理 0x306F2 rev 0x43 微码与 FIT[5]，保留 E5 v4 0x406F1 rev 0x0B000036",
     "rebarDetail": "官方原生 PciBus 开箱默认启用（免 ReBarState.exe）",
-    "highlights": "全量双语 + SimSun 16px 点阵 0 缺字 + 主镜像保留已实测经典 A134C001（IntelSetup=0x17CA，IA/CLR 全动态鸡血/负压）+ 解锁 OverClocking Feature/Page Policy/Memory Training/XE Ratio Limit 及 Memory Timings & Voltage Override + 四重默认值同步调优；另附可选 TID3ZH_V5.ROM / TID3ZH_V5_8M.bin（v5 IA/CLR/SA 三路负压 + PCU CSR 0x0A0040E8/EC，⚠️ 暂未实机测试）"
+    "highlights": "中英对照与批注菜单 + SimSun 16px 点阵字库 + 主镜像保留已实测经典 A134C001（IntelSetup=0x17CA，IA/CLR 全动态鸡血/负压）+ 解锁 OverClocking Feature/Page Policy/Memory Training/XE Ratio Limit 及 Memory Timings & Voltage Override + 四重默认值同步调优；另附可选 TID3ZH_V5.ROM / TID3ZH_V5_8M.bin（v5 IA/CLR/SA 三路负压 + PCU CSR 0x0A0040E8/EC，⚠️ 暂未实机测试）"
   },
   {
     "slug": "jingyue-x99m-gaming-d3-argb",
@@ -473,7 +473,7 @@
     "imagesText": "MGD3ZH.ROM / MGD3ZH_8M.bin",
     "baseBios": "官网 X9MPS007.bin（2026-03-18，V3.1）；移除 0x306F2 rev 0x3D 微码并更新 FIT（保留 MPDT），E5 v4 微码保留 0x0B000038",
     "rebarDetail": "官方原生 PciBus 开箱默认启用（免 ReBarDxe 与 ReBarState.exe）",
-    "highlights": "全量双语 + SimSun 16px 点阵 0 缺字 + A134C001 v5（IntelSetup=0x17EC，IA/CLR/SA 三路 [-] 负压 + PCU CSR 0x0A0040E8/EC，保留原厂 PpmInitialize）取代固定 Ser8989_DXETurboHack + 解锁 OverClocking Feature/XE Ratio Limit + 四重默认值同步调优"
+    "highlights": "中英对照与批注菜单 + SimSun 16px 点阵字库 + A134C001 v5（IntelSetup=0x17EC，IA/CLR/SA 三路 [-] 负压 + PCU CSR 0x0A0040E8/EC，保留原厂 PpmInitialize）取代固定 Ser8989_DXETurboHack + 解锁 OverClocking Feature/XE Ratio Limit + 四重默认值同步调优"
   },
   {
     "slug": "jingyue-x99m-gaming-d4",
@@ -501,7 +501,7 @@
     "imagesText": "MGD4ZH.ROM / MGD4ZH_8M.bin",
     "baseBios": "官网官方套件 JGINYUE_X99M.bin（SMBIOS JGINYUE / X99M GAMING D4 / V1.0）；移除 0x306F2 并维护 FIT/MPDT",
     "rebarDetail": "原厂原生 PciBus（Above 4G + Re-Size BAR 开箱默认启用，免 ReBarState.exe）",
-    "highlights": "全量双语 + SimSun 16px 点阵 0 缺字（911 字形）+ A134C001 v5（IntelSetup=0x17EC，IA/CLR/SA 三路 [-] 负压 + PCU CSR 0x0A0040E8/EC，保留原厂 PpmInitialize）+ 解锁隐藏超频菜单 + 四重默认同步（含 _DEF 伴随版）+ SnowMod 三层品牌印记"
+    "highlights": "中英对照与批注菜单 + SimSun 16px 点阵字库（911 字形）+ A134C001 v5（IntelSetup=0x17EC，IA/CLR/SA 三路 [-] 负压 + PCU CSR 0x0A0040E8/EC，保留原厂 PpmInitialize）+ 解锁隐藏超频菜单 + 四重默认同步（含 _DEF 伴随版）+ SnowMod 三层品牌印记"
   },
   {
     "slug": "jingyue-x99m-h-d3",
@@ -529,7 +529,7 @@
     "imagesText": "MHD3ZH.ROM / MHD3ZH_8M.bin",
     "baseBios": "官网套件内原厂还原底包 X99MHD3HY.rom（SMBIOS JGINYUE / X99M-H D3）；移除 0x306F2 并维护 FIT/MPDT",
     "rebarDetail": "capstone 反汇编重定位原生 PciBus（+0x16 平移全部 33 处 Setup[0x6C] 策略读取，绑定 Above 4G = Setup[0x34]，免 ReBarState.exe）",
-    "highlights": "全量双语 + SimSun 16px 点阵 0 缺字（903 字形）+ A134C001 v5（IntelSetup=0x17A4，IA/CLR/SA 三路 [-] 负压 + PCU CSR 0x0A0040E8/EC，保留原厂 PpmInitialize）+ 解锁隐藏超频菜单 + 四重默认同步（含 _DEF 伴随版）+ SnowMod 三层品牌印记"
+    "highlights": "中英对照与批注菜单 + SimSun 16px 点阵字库（903 字形）+ A134C001 v5（IntelSetup=0x17A4，IA/CLR/SA 三路 [-] 负压 + PCU CSR 0x0A0040E8/EC，保留原厂 PpmInitialize）+ 解锁隐藏超频菜单 + 四重默认同步（含 _DEF 伴随版）+ SnowMod 三层品牌印记"
   },
   {
     "slug": "angxun-x99-xd3",
@@ -585,7 +585,7 @@
     "imagesText": "2D3ZH.ROM / 2D3ZH_8M.bin",
     "baseBios": "官方 X92D3006.bin（V1.02 TPM，2026-07-08）；E5 v4 微码保留 0x0B000038",
     "rebarDetail": "官方原生 PciBus（免工具）",
-    "highlights": "全量双语 + 16px 点阵 0 缺字 + A134C001 v5（IntelSetup=0x17EC，IA/CLR/SA 三路 [-] 负压 + PCU CSR 0x0A0040E8/EC，保留原厂 PpmInitialize）+ 解锁隐藏超频/内存菜单"
+    "highlights": "中英对照与批注菜单 + 16px 点阵字库 + A134C001 v5（IntelSetup=0x17EC，IA/CLR/SA 三路 [-] 负压 + PCU CSR 0x0A0040E8/EC，保留原厂 PpmInitialize）+ 解锁隐藏超频/内存菜单"
   },
   {
     "slug": "angxun-x99-dd31-v1-1",
@@ -613,7 +613,7 @@
     "imagesText": "DD31ZH.ROM / DD31ZH_8M.bin",
     "baseBios": "官方 X9D31005.bin（V1.1 高跑分互刷，2026-01-23）；E5 v4 微码保留 0x0B000038",
     "rebarDetail": "官方原生 PciBus（免工具）",
-    "highlights": "全量双语 + 16px 点阵 0 缺字 + 主镜像保留已实测经典 A134C001 & Dd31MpAll 双路全动态鸡血/负压（IntelSetup=0x17EC，社区双路 E5-2696 v3 关三核/-70 mV 实测 PVE 双路全核 3.6 GHz 正常）+ 解锁隐藏超频/内存菜单；另附可选 DD31ZH_V5.ROM / DD31ZH_V5_8M.bin（A134C001 v5 + Dd31MpAll_v5 三路 IA/CLR/SA 负压与双路 PCU CSR，保留原厂 PpmInitialize，⚠️ 暂未实机测试）"
+    "highlights": "中英对照与批注菜单 + 16px 点阵字库 + 主镜像保留已实测经典 A134C001 & Dd31MpAll 双路全动态鸡血/负压（IntelSetup=0x17EC，社区双路 E5-2696 v3 关三核/-70 mV 实测 PVE 双路全核 3.6 GHz 正常）+ 解锁隐藏超频/内存菜单；另附可选 DD31ZH_V5.ROM / DD31ZH_V5_8M.bin（A134C001 v5 + Dd31MpAll_v5 三路 IA/CLR/SA 负压与双路 PCU CSR，保留原厂 PpmInitialize，⚠️ 暂未实机测试）"
   },
   {
     "slug": "angxun-x99-dd41-v1-0",
@@ -641,7 +641,7 @@
     "imagesText": "DD41ZH.ROM / DD41ZH_8M.bin",
     "baseBios": "官方 X9D41005.bin（V1.0，2024-06-02）；移除 0x306F2 rev 0x3D 微码并前移对齐后更新 FIT（保留 MPDT），E5 v4 微码保留 0x0B000038",
     "rebarDetail": "同源移植 Angxun-X99-DD31 原生 PciBus（GetPolicy 按 Setup 长度 0x7E→0x7D 与 33 处字段偏移整体 -1 重定位，ReBAR 绑定至 大于 4G 地址解码；菜单无独立 ReBAR 选项属正常设计，免 ReBarState.exe）",
-    "highlights": "全量双语 + SimSun 16px 点阵 0 缺字 + A134C001 v5 & Dd41MpAll 双路全动态鸡血/负压（IntelSetup=0x17EC，IA/CLR/SA 三路 [-] 负压 5–110 mV + PCU CSR 0x0A0040E8/EC + PpmInitialize 3 补丁）+ 解锁 OverClocking Feature/Page Policy/Memory Training/XE Ratio Limit + 四重默认值同步调优"
+    "highlights": "中英对照与批注菜单 + SimSun 16px 点阵字库 + A134C001 v5 & Dd41MpAll 双路全动态鸡血/负压（IntelSetup=0x17EC，IA/CLR/SA 三路 [-] 负压 5–110 mV + PCU CSR 0x0A0040E8/EC + PpmInitialize 3 补丁）+ 解锁 OverClocking Feature/Page Policy/Memory Training/XE Ratio Limit + 四重默认值同步调优"
   },
   {
     "slug": "angxun-x99-p8d3",
@@ -669,7 +669,7 @@
     "imagesText": "P8D3ZH.ROM / P8D3ZH_8M.bin",
     "baseBios": "原厂 XP8D3005.bin（2025-12-30）；移除 0x306F2 并维护 FIT/MPDT，E5 v4 微码保留 0x0B000038",
     "rebarDetail": "原厂原生 PciBus 开箱默认启用（免 ReBarState.exe）",
-    "highlights": "全量双语 + SimSun 16px 点阵 0 缺字（919 字形）+ A134C001 v5（IntelSetup=0x17CB，三路 [-] 负压 + PCU CSR 0x0A0040E8/EC + PpmInitialize 3 补丁）+ 解锁隐藏超频菜单（原厂已开放内存时序）"
+    "highlights": "中英对照与批注菜单 + SimSun 16px 点阵字库（919 字形）+ A134C001 v5（IntelSetup=0x17CB，三路 [-] 负压 + PCU CSR 0x0A0040E8/EC + PpmInitialize 3 补丁）+ 解锁隐藏超频菜单（原厂已开放内存时序）"
   },
   {
     "slug": "angxun-x99-p3",
@@ -697,7 +697,7 @@
     "imagesText": "AXP3ZH.ROM / AXP3ZH_8M.bin",
     "baseBios": "官网包 X99-P3V5.23_X99_005_2025-11-5.rar 内 X99P3005.bin（SMBIOS INTEL / X99-P3 / V5.23）；移除 0x306F2 并维护 FIT/MPDT",
     "rebarDetail": "原厂原生 PciBus（Above 4G + Re-Size BAR 开箱默认启用，免 ReBarState.exe）",
-    "highlights": "全量双语 + SimSun 16px 点阵 0 缺字（910 字形）+ A134C001 v5（IntelSetup=0x17EC，IA/CLR/SA 三路 [-] 负压 + PCU CSR 0x0A0040E8/EC，保留原厂 PpmInitialize）+ 解锁隐藏超频菜单 + 四重默认同步（含 _DEF 伴随版）+ SnowMod 三层品牌印记"
+    "highlights": "中英对照与批注菜单 + SimSun 16px 点阵字库（910 字形）+ A134C001 v5（IntelSetup=0x17EC，IA/CLR/SA 三路 [-] 负压 + PCU CSR 0x0A0040E8/EC，保留原厂 PpmInitialize）+ 解锁隐藏超频菜单 + 四重默认同步（含 _DEF 伴随版）+ SnowMod 三层品牌印记"
   },
   {
     "slug": "angxun-x99m-dm3-v3-2",
@@ -725,7 +725,7 @@
     "imagesText": "AXDM3ZH.ROM / AXDM3ZH_8M.bin",
     "baseBios": "官网包 X99M_DM3V3.2_008_2024-7-19.rar 内 X9DM3008.bin（SMBIOS INTEL / X99-DM3 / V3.2）；移除 0x306F2 并维护 FIT/MPDT",
     "rebarDetail": "原厂原生 PciBus（Above 4G + Re-Size BAR 开箱默认启用，免 ReBarState.exe）",
-    "highlights": "全量双语 + SimSun 16px 点阵 0 缺字（912 字形）+ A134C001 v5（IntelSetup=0x17CB，IA/CLR/SA 三路 [-] 负压 + PCU CSR 0x0A0040E8/EC，保留原厂 PpmInitialize）+ 解锁隐藏超频菜单 + 四重默认同步（含 _DEF 伴随版）+ SnowMod 三层品牌印记"
+    "highlights": "中英对照与批注菜单 + SimSun 16px 点阵字库（912 字形）+ A134C001 v5（IntelSetup=0x17CB，IA/CLR/SA 三路 [-] 负压 + PCU CSR 0x0A0040E8/EC，保留原厂 PpmInitialize）+ 解锁隐藏超频菜单 + 四重默认同步（含 _DEF 伴随版）+ SnowMod 三层品牌印记"
   },
   {
     "slug": "koenao-x99d4m4",
@@ -753,7 +753,7 @@
     "imagesText": "D4M4ZH.ROM / D4M4ZH_8M.bin",
     "baseBios": "原厂 X99D4M4.ROM（2023-10-30）；清理 0x306F2 rev 0x43 微码，保留 0x406F1 rev 0x0B000036",
     "rebarDetail": "原厂原生 PciBus 开箱默认启用（免 ReBarState.exe）",
-    "highlights": "全量双语 + SimSun 16px 点阵 0 缺字 + A134C001 v5（IntelSetup=0x17CA，IA/CLR/SA 三路 [-] 负压 + PCU CSR 0x0A0040E8/EC，保留原厂 PpmInitialize）+ 解锁 OverClocking Feature/Page Policy/Memory Training/XE Ratio Limit 及 Memory Timings & Voltage Override"
+    "highlights": "中英对照与批注菜单 + SimSun 16px 点阵字库 + A134C001 v5（IntelSetup=0x17CA，IA/CLR/SA 三路 [-] 负压 + PCU CSR 0x0A0040E8/EC，保留原厂 PpmInitialize）+ 解锁 OverClocking Feature/Page Policy/Memory Training/XE Ratio Limit 及 Memory Timings & Voltage Override"
   },
   {
     "slug": "koenao-x99-ev3",
@@ -781,7 +781,7 @@
     "imagesText": "EV3ZH.ROM / EV3ZH_8M.bin",
     "baseBios": "原厂 ZX-99EV3_V1.51.rom（2023-03-31）；清理 0x306F2 rev 0x43 微码（保留 MPDT），保留 0x406F1 rev 0x0B000036",
     "rebarDetail": "移植 TF_V3R 原生 PciBus（直接绑定至 大于 4G 地址解码 / Above 4G Decoding 单开关联动：BIOS 菜单中“大于 4G 地址解码”下方无独立 ReBAR 选项属正常设计，默认已开启且禁用 CSM，进系统看 GPU-Z 即可验证，免 ReBarState.exe）",
-    "highlights": "全量双语 + SimSun 16px 点阵 0 缺字 + A134C001 v5（IntelSetup=0x17CA，IA/CLR/SA 三路 [-] 负压 + PCU CSR 0x0A0040E8/EC，保留原厂 PpmInitialize）+ 解锁 OverClocking Feature/Page Policy/Memory Training/XE Ratio Limit 及 Memory Timings & Voltage Override"
+    "highlights": "中英对照与批注菜单 + SimSun 16px 点阵字库 + A134C001 v5（IntelSetup=0x17CA，IA/CLR/SA 三路 [-] 负压 + PCU CSR 0x0A0040E8/EC，保留原厂 PpmInitialize）+ 解锁 OverClocking Feature/Page Policy/Memory Training/XE Ratio Limit 及 Memory Timings & Voltage Override"
   },
   {
     "slug": "koenao-x99-d3m4",
@@ -809,7 +809,7 @@
     "imagesText": "D3M4ZH.ROM / D3M4ZH_8M.bin",
     "baseBios": "原厂 X99D3M4_dump.bin（2024-03-06）；移除末条 0x306F2 并更新 FIT/MPDT，E5 v4 微码保留 0x0B000036",
     "rebarDetail": "原厂原生 PciBus 开箱默认启用（免 ReBarState.exe）",
-    "highlights": "全量双语 + SimSun 16px 点阵 0 缺字（888 字形）+ A134C001 v5（IntelSetup=0x17CA，PCU CSR + PpmInitialize 3 补丁）+ 开放 0x0081 内存时序（$SPF 2,187 处指针 +15 平移）"
+    "highlights": "中英对照与批注菜单 + SimSun 16px 点阵字库（888 字形）+ A134C001 v5（IntelSetup=0x17CA，PCU CSR + PpmInitialize 3 补丁）+ 开放 0x0081 内存时序（$SPF 2,187 处指针 +15 平移）"
   },
   {
     "slug": "jingsha-x99-8d3",
@@ -837,7 +837,7 @@
     "imagesText": "JS8D3ZH.ROM / JS8D3ZH_8M.bin",
     "baseBios": "原厂 X99-8D3.rom（2019-09-10）；移除 2 份 0x306F2 并维护 FIT/MPDT，E5 v4 微码保留 0x0B000021",
     "rebarDetail": "移植同源 Koenao-X99D4M4 原生 PciBus（绑定 Above 4G Decoding 单开关联动，默认开启且禁用 CSM，免 ReBarState.exe）",
-    "highlights": "全量双语 + SimSun 16px 点阵 0 缺字（909 字形）+ A134C001 v5 + Js8d3MpAll 双路伴随驱动（AP MSR + BSP 双路 PCU CSR 0x0A0040E8/EC 同步 + PpmInitialize 3 补丁）+ 开放 0x0081 内存时序（$SPF 2,110 处指针 +15 平移）"
+    "highlights": "中英对照与批注菜单 + SimSun 16px 点阵字库（909 字形）+ A134C001 v5 + Js8d3MpAll 双路伴随驱动（AP MSR + BSP 双路 PCU CSR 0x0A0040E8/EC 同步 + PpmInitialize 3 补丁）+ 开放 0x0081 内存时序（$SPF 2,110 处指针 +15 平移）"
   },
   {
     "slug": "jingsha-x99-d8i-plus",
@@ -865,7 +865,7 @@
     "imagesText": "D8IZH.ROM / D8IZH_8M.bin",
     "baseBios": "原厂 Jingsha_X99-D8I-PLUS_orig.rom（2020-10-17）；移除 2 份 0x306F2 并维护 FIT/MPDT，E5 v4 微码保留 0x0B000021",
     "rebarDetail": "移植同源 Koenao-X99D4M4 原生 PciBus（绑定 Above 4G Decoding 单开关联动，默认开启且禁用 CSM，免 ReBarState.exe）",
-    "highlights": "全量双语 + SimSun 16px 点阵 0 缺字（906 字形）+ A134C001 v5（IntelSetup=0x17A4，PCU CSR + PpmInitialize 3 补丁）+ 开放 0x0081 内存时序（$SPF 2,028 处指针 +15 平移）"
+    "highlights": "中英对照与批注菜单 + SimSun 16px 点阵字库（906 字形）+ A134C001 v5（IntelSetup=0x17A4，PCU CSR + PpmInitialize 3 补丁）+ 开放 0x0081 内存时序（$SPF 2,028 处指针 +15 平移）"
   },
   {
     "slug": "jingsha-x99-v1-0",
@@ -893,7 +893,7 @@
     "imagesText": "JSV10ZH.ROM / JSV10ZH_8M.bin",
     "baseBios": "原厂底包 jingsha_x99_orig.bin（SMBIOS X99-D3 / 1.0）；移除 3 份 0x306F2 并维护 FIT/MPDT",
     "rebarDetail": "移植同源 KLX99017（Jingsha-X99-8D3）原生 PciBus 并绑定 Above 4G Decoding（开箱默认启用，免 ReBarState.exe）",
-    "highlights": "全量双语 + SimSun 16px 点阵 0 缺字（914 字形）+ A134C001 v5 + Js8d3MpAll（兼容单/双路识别，IA/CLR/SA 三路 [-] 负压 + PCU CSR 0x0A0040E8/EC，保留原厂 PpmInitialize）+ 四重默认同步（含 _DEF 伴随版）+ SnowMod 三层品牌印记"
+    "highlights": "中英对照与批注菜单 + SimSun 16px 点阵字库（914 字形）+ A134C001 v5 + Js8d3MpAll（兼容单/双路识别，IA/CLR/SA 三路 [-] 负压 + PCU CSR 0x0A0040E8/EC，保留原厂 PpmInitialize）+ 四重默认同步（含 _DEF 伴随版）+ SnowMod 三层品牌印记"
   },
   {
     "slug": "hsgm-x99-pf7",
@@ -949,7 +949,7 @@
     "imagesText": "KBUD4ZH_8M.bin",
     "baseBios": "原厂 8 MB 提取底包 X9UD4001_8M.rom（SMBIOS KINGBOX / X99Ultra-D4）；移除 0x306F2 并维护 FIT/MPDT，E5 v4 微码保留 0x0B000038",
     "rebarDetail": "原厂原生 PciBus 开箱默认启用（免 ReBarState.exe）",
-    "highlights": "全量双语 + SimSun 16px 点阵 0 缺字（917 字形）+ A134C001 v5（IntelSetup=0x17EC，三路 [-] 负压 + PCU CSR + PpmInitialize 3 补丁）+ 解锁 OverClocking 双门防灰显 + 反向 Overclocking Lock = 1 + SnowMod 三层品牌印记（重渲染 1920×1080 24bpp Logo）"
+    "highlights": "中英对照与批注菜单 + SimSun 16px 点阵字库（917 字形）+ A134C001 v5（IntelSetup=0x17EC，三路 [-] 负压 + PCU CSR + PpmInitialize 3 补丁）+ 解锁 OverClocking 双门防灰显 + 反向 Overclocking Lock = 1 + SnowMod 三层品牌印记（重渲染 1920×1080 24bpp Logo）"
   },
   {
     "slug": "kingbox-x99-d3",
@@ -977,7 +977,7 @@
     "imagesText": "KBD3ZH_8M.bin",
     "baseBios": "原厂 8 MB 底包 X9UD3001_8M.rom（SMBIOS KINGBOX / X99Ultra-D3）；移除 0x306F2 并维护 FIT/MPDT，E5 v4 微码保留 0x0B000038",
     "rebarDetail": "原厂原生 PciBus 开箱默认启用（免 ReBarState.exe）",
-    "highlights": "全量双语 + SimSun 16px 点阵 0 缺字（913 字形）+ A134C001 v5（IntelSetup=0x17EC，三路 [-] 负压 + PCU CSR + PpmInitialize 3 补丁）+ 解锁 OverClocking 双门防灰显 + 反向 Overclocking Lock = 1 + SnowMod 三层品牌印记（重渲染 1920×1080 24bpp Logo）"
+    "highlights": "中英对照与批注菜单 + SimSun 16px 点阵字库（913 字形）+ A134C001 v5（IntelSetup=0x17EC，三路 [-] 负压 + PCU CSR + PpmInitialize 3 补丁）+ 解锁 OverClocking 双门防灰显 + 反向 Overclocking Lock = 1 + SnowMod 三层品牌印记（重渲染 1920×1080 24bpp Logo）"
   },
   {
     "slug": "soyo-x99e-d3",
@@ -1005,7 +1005,7 @@
     "imagesText": "X99ED3ZH.ROM / X99ED3ZH_8M.bin",
     "baseBios": "原厂 x9p31003-soyo.bin（2025-03-26，SMBIOS SOYO / X99E-D3）；移除 0x306F2 并维护 FIT/MPDT，E5 v4 微码保留 0x0B000038",
     "rebarDetail": "原厂原生 PciBus（Above 4G + Re-Size BAR 双开关开箱启用，免 ReBarState.exe）",
-    "highlights": "全量双语 + SimSun 16px 点阵 0 缺字（907 字形）+ A134C001 v5（IntelSetup=0x17CB，三路 [-] 负压 + PCU CSR + PpmInitialize 3 补丁）+ 解锁隐藏超频/内存/RAPL 菜单 + 反向 Overclocking Lock = 1 + 四重默认同步（含 _DEF 伴随版）+ SnowMod 三层品牌印记（1920×1080 8bpp 灰度 Logo）"
+    "highlights": "中英对照与批注菜单 + SimSun 16px 点阵字库（907 字形）+ A134C001 v5（IntelSetup=0x17CB，三路 [-] 负压 + PCU CSR + PpmInitialize 3 补丁）+ 解锁隐藏超频/内存/RAPL 菜单 + 反向 Overclocking Lock = 1 + 四重默认同步（含 _DEF 伴随版）+ SnowMod 三层品牌印记（1920×1080 8bpp 灰度 Logo）"
   },
   {
     "slug": "juxieshi-x99-k9",
@@ -1033,7 +1033,7 @@
     "imagesText": "K9D4ZH.ROM / K9D4ZH_8M.bin",
     "baseBios": "原厂底包 X99K9D450.bin（SMBIOS MACHINST / X99-K9 / V5.2）；修复原厂 FIT Type 0x01 指针 -0x110 错位并完整保留 MPDT",
     "rebarDetail": "原厂原生 PciBus（Above 4G + Re-Size BAR 开箱默认启用，免 ReBarState.exe）",
-    "highlights": "全量双语 + SimSun 16px 点阵 0 缺字（911 字形）+ A134C001 v5（IntelSetup=0x17EC，IA/CLR/SA 三路 [-] 负压 + PCU CSR 0x0A0040E8/EC，保留原厂 PpmInitialize）+ 解锁隐藏超频菜单 + 四重默认同步（含 _DEF 伴随版）+ SnowMod 三层品牌印记"
+    "highlights": "中英对照与批注菜单 + SimSun 16px 点阵字库（911 字形）+ A134C001 v5（IntelSetup=0x17EC，IA/CLR/SA 三路 [-] 负压 + PCU CSR 0x0A0040E8/EC，保留原厂 PpmInitialize）+ 解锁隐藏超频菜单 + 四重默认同步（含 _DEF 伴随版）+ SnowMod 三层品牌印记"
   },
   {
     "slug": "juxieshi-f-x9d-d4",
@@ -1061,7 +1061,7 @@
     "imagesText": "FX9D4ZH.ROM / FX9D4ZH_8M.bin",
     "baseBios": "原厂提取底包 YBIOS.rom（SMBIOS MACHINIST / F-X9D / V1.0）；移除 0x306F2 并维护 FIT/MPDT",
     "rebarDetail": "原厂原生 PciBus（Above 4G + Re-Size BAR 开箱默认启用，免 ReBarState.exe）",
-    "highlights": "全量双语 + SimSun 16px 点阵 0 缺字（910 字形）+ A134C001 v5（IntelSetup=0x17EC，IA/CLR/SA 三路 [-] 负压 + PCU CSR 0x0A0040E8/EC，保留原厂 PpmInitialize）+ 解锁隐藏超频菜单 + 四重默认同步（含 _DEF 伴随版）+ SnowMod 三层品牌印记"
+    "highlights": "中英对照与批注菜单 + SimSun 16px 点阵字库（910 字形）+ A134C001 v5（IntelSetup=0x17EC，IA/CLR/SA 三路 [-] 负压 + PCU CSR 0x0A0040E8/EC，保留原厂 PpmInitialize）+ 解锁隐藏超频菜单 + 四重默认同步（含 _DEF 伴随版）+ SnowMod 三层品牌印记"
   },
   {
     "slug": "aigo-x99-d3max",
@@ -1089,6 +1089,6 @@
     "imagesText": "D3MAXZH.ROM / D3MAXZH_8M.bin",
     "baseBios": "原厂提取底包 fullbackup_020826_115501.bin（SMBIOS aigo / X99M D3 MAX / V1.1）；移除 0x306F2 并维护 FIT/MPDT",
     "rebarDetail": "原厂原生 PciBus（Above 4G + Re-Size BAR 开箱默认启用，免 ReBarState.exe）",
-    "highlights": "全量双语 + SimSun 16px 点阵 0 缺字（910 字形）+ A134C001 v5（IntelSetup=0x17EC，IA/CLR/SA 三路 [-] 负压 + PCU CSR 0x0A0040E8/EC，保留原厂 PpmInitialize）+ 解锁隐藏超频菜单 + 四重默认同步（含 _DEF 伴随版）+ SnowMod 三层品牌印记"
+    "highlights": "中英对照与批注菜单 + SimSun 16px 点阵字库（910 字形）+ A134C001 v5（IntelSetup=0x17EC，IA/CLR/SA 三路 [-] 负压 + PCU CSR 0x0A0040E8/EC，保留原厂 PpmInitialize）+ 解锁隐藏超频菜单 + 四重默认同步（含 _DEF 伴随版）+ SnowMod 三层品牌印记"
   }
 ]

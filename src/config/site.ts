@@ -38,7 +38,13 @@ export const SITE = {
   walineServerUrl: import.meta.env.PUBLIC_WALINE_SERVER_URL ?? '',
 } as const;
 
-export const NAV_ITEMS = [
+export interface NavItem {
+  label: string;
+  href: string;
+  external?: boolean;
+}
+
+export const NAV_ITEMS: readonly NavItem[] = [
   { label: '首页', href: '/' },
   { label: '固件库', href: '/boards/' },
   { label: '教程中心', href: '/guides/' },
@@ -46,7 +52,7 @@ export const NAV_ITEMS = [
   { label: '社区实测', href: '/community/' },
   { label: '专栏', href: '/blog/' },
   { label: '项目', href: '/projects/' },
-] as const;
+];
 
 export const CATEGORIES: Record<CategoryId, CategoryMeta> = {
   x99: {

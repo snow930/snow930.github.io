@@ -108,8 +108,8 @@ const coreFeatures = [
   {
     number: '01',
     title: 'SimSun 16 px',
-    subtitle: '真正完整的中英双语',
-    description: '内嵌完整中文字库，菜单、参数与帮助信息清晰呈现，告别方块、乱码与缺字。',
+    subtitle: '专为玩家重构的中英对照与批注菜单',
+    description: '左栏精简专业中文，右栏首行置顶 [Original English Name] 英文原名与 [本固件] 实效批注；内置 SimSun 16px 点阵字库，菜单与帮助清晰呈现。',
   },
   {
     number: '02',
@@ -142,7 +142,7 @@ const snowModRepoUrl = SITE.snowmodUrl;
 
 <BaseLayout
   title="Snow X99 定制 BIOS"
-  description="SnowMod Snow X99 定制 BIOS 门户：38 款主板、39 套方案，提供中英双语、全动态鸡血、三路负压、隐藏菜单、原生 ReBAR 与安全刷写教程。"
+  description="SnowMod Snow X99 定制 BIOS 门户：38 款主板、39 套方案，提供中英对照与批注菜单、全动态鸡血、三路负压、隐藏菜单、原生 ReBAR 与安全刷写教程。"
 >
   <div class="mx-auto max-w-6xl px-4 sm:px-6" data-pagefind-body>
     <section class="mx-auto flex max-w-5xl flex-col items-center py-14 text-center sm:py-20" aria-labelledby="snowmod-hero-title">
@@ -171,7 +171,7 @@ const snowModRepoUrl = SITE.snowmodUrl;
         Snow X99 定制 BIOS
       </h1>
       <p class="mt-5 max-w-2xl text-base leading-8 text-[var(--text-secondary)] sm:text-lg">
-        为 X99 主板集真正中英双语、全动态睿频与三路负压、隐藏菜单、原生 ReBAR 和安全刷写于一体，下载前即可精确核对你的硬件方案。
+        为 X99 主板集专为玩家重构的中英对照与批注菜单、全动态睿频与三路负压、隐藏菜单、原生 ReBAR 和安全刷写于一体，下载前即可精确核对你的硬件方案。
       </p>
 
       <form id="hero-board-search" class="relative mt-9 w-full max-w-2xl text-left" role="search">
@@ -212,6 +212,14 @@ const snowModRepoUrl = SITE.snowmodUrl;
         </a>
         <a href="/guides/" class="btn-secondary inline-flex items-center justify-center px-5 py-3 text-sm">
           3 分钟防变砖教程 <span class="ml-2" aria-hidden="true">→</span>
+        </a>
+        <a
+          href={SITE.snowmodGeneralDiscussionUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="btn-secondary inline-flex items-center justify-center px-5 py-3 text-sm"
+        >
+          社区发帖交流 <span class="ml-1.5" aria-hidden="true">↗</span>
         </a>
         <a href="/changelog/" class="px-2 py-3 text-sm font-medium text-[var(--text-secondary)] transition-colors hover:text-[var(--text-primary)]">查看更新公告 →</a>
         <a href={snowModRepoUrl} target="_blank" rel="noopener noreferrer" class="px-2 py-3 text-sm font-medium text-[var(--text-secondary)] transition-colors hover:text-[var(--text-primary)]">GitHub ↗</a>
@@ -470,13 +478,14 @@ const snowModRepoUrl = SITE.snowmodUrl;
       <section class="surface-card p-6 sm:p-8" aria-labelledby="community-title">
         <div class="grid grid-cols-1 gap-6 md:grid-cols-[1fr_auto] md:items-center">
           <div>
-            <p class="font-mono text-xs uppercase tracking-[0.16em] text-[var(--accent-primary)]">Community / Field reports</p>
-            <h2 id="community-title" class="mt-2 text-xl font-bold text-[var(--text-primary)] sm:text-2xl">带上配置与实测，来同好社区交流</h2>
-            <p class="mt-3 max-w-2xl text-sm leading-7 text-[var(--text-secondary)]">分享固件配置、跑分截图与排查日志；X99 刷写、ROCm 部署和 TVBoxNG 适配都欢迎讨论。</p>
+            <p class="font-mono text-xs uppercase tracking-[0.16em] text-[var(--accent-primary)]">SnowMod-X99BIOS · Discussions</p>
+            <h2 id="community-title" class="mt-2 text-xl font-bold text-[var(--text-primary)] sm:text-2xl">前往 SnowMod-X99BIOS 讨论区发帖交流</h2>
+            <p class="mt-3 max-w-2xl text-sm leading-7 text-[var(--text-secondary)]">固件实测、刷机排障、配置晒单、求适配与附件上传均可直接前往 SnowMod-X99BIOS Discussions 发帖交流。</p>
           </div>
           <div class="flex flex-wrap gap-3 md:justify-end">
-            <a href="/community/" class="btn-primary inline-flex items-center justify-center px-5 py-3 text-sm">进入同好社区 →</a>
-            <a href={SITE.newDiscussionUrl} target="_blank" rel="noopener noreferrer" class="btn-secondary inline-flex items-center justify-center px-4 py-3 text-sm">发帖传附件 ↗</a>
+            <a href={SITE.snowmodGeneralDiscussionUrl} target="_blank" rel="noopener noreferrer" class="btn-primary inline-flex items-center justify-center px-5 py-3 text-sm">发帖交流 ↗</a>
+            <a href={SITE.snowmodDiscussionsUrl} target="_blank" rel="noopener noreferrer" class="btn-secondary inline-flex items-center justify-center px-4 py-3 text-sm">进入 X99 讨论区 ↗</a>
+            <a href="/community/" class="btn-secondary inline-flex items-center justify-center px-4 py-3 text-sm">社区实测与留言板 →</a>
           </div>
         </div>
       </section>
