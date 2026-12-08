@@ -18,7 +18,7 @@ interface Props {
 const { board } = Astro.props;
 const pageTitle = `${board.brand} ${board.model} Snow X99 定制 BIOS`;
 const discussionTitle = `[X99 实测打卡] ${board.brand} ${board.model} (${board.fid || board.dir})`;
-const discussionUrl = new URL(SITE.newDiscussionUrl);
+const discussionUrl = new URL(SITE.snowmodCheckInDiscussionUrl);
 discussionUrl.searchParams.set('title', discussionTitle);
 discussionUrl.searchParams.set('body', [
   '## 实测平台',
@@ -184,6 +184,6 @@ const releaseUrl = `${SITE.snowmodReleasesUrl}/tag/${encodeURIComponent(board.re
       <a href={discussionUrl.toString()} target="_blank" rel="noopener noreferrer" class="btn-primary inline-flex shrink-0 items-center justify-center px-4 py-2.5 text-sm font-semibold">✅ 我已点亮，去 Discussions 实测打卡 ↗</a>
     </section>
 
-    <Comments topicTitle={discussionTitle} path={`/boards/${board.slug}/`} />
+    <Comments topicTitle={discussionTitle} path={`/boards/${board.slug}/`} newDiscussionBaseUrl={SITE.snowmodCheckInDiscussionUrl} />
   </article>
 </BaseLayout>

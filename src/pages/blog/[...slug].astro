@@ -3,6 +3,7 @@ import { getCollection, render, type CollectionEntry } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import CategoryBadge from '../../components/CategoryBadge.astro';
 import Comments from '../../components/Comments.astro';
+import { SITE } from '../../config/site';
 import { formatDateCN } from '../../lib/github';
 
 export async function getStaticPaths() {
@@ -120,7 +121,11 @@ const readingMinutes = Math.max(1, Math.round(rawLength / 420));
           </nav>
         )}
 
-        <Comments topicTitle={post.data.title} path={`/blog/${post.id}/`} />
+        <Comments
+          topicTitle={post.data.title}
+          path={`/blog/${post.id}/`}
+          newDiscussionBaseUrl={post.data.category === 'x99' ? SITE.snowmodGeneralDiscussionUrl : SITE.newDiscussionUrl}
+        />
       </article>
 
       {

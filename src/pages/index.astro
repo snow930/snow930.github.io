@@ -11,8 +11,8 @@ const { boards, releases, stats } = await getSnowModPortalData();
 const untestedBoards = boards.filter((board) => board.status === 'untested');
 const INITIAL_RECRUIT_COUNT = 9;
 
-function createDiscussionUrl(title: string, body: string) {
-  const url = new URL(SITE.newDiscussionUrl);
+function createDiscussionUrl(baseUrl: string, title: string, body: string) {
+  const url = new URL(baseUrl);
   const params = new URLSearchParams(url.search);
   params.set('title', title);
   params.set('body', body);
@@ -21,6 +21,7 @@ function createDiscussionUrl(title: string, body: string) {
 }
 
 const adaptationHref = createDiscussionUrl(
+  SITE.snowmodRequestDiscussionUrl,
   '[求适配] 主板品牌与型号 ($FID)',
   `## 主板信息
 - 品牌与型号：
@@ -267,6 +268,7 @@ const snowModRepoUrl = SITE.snowmodUrl;
                 untestedBoards.map((board, index) => {
                   const firmwareUrl = new URL(`/boards/${board.slug}/`, SITE.url).toString();
                   const checkInHref = createDiscussionUrl(
+                    SITE.snowmodCheckInDiscussionUrl,
                     `[X99 实测打卡] ${board.brand} ${board.model} (${board.fid || board.dir})`,
                     `## 主板与固件
 - 主板：${board.brand} ${board.model}

@@ -24,6 +24,10 @@ export const SITE = {
   githubProfileUrl: 'https://github.com/snow930',
   discussionsUrl: 'https://github.com/snow930/snow930.github.io/discussions',
   newDiscussionUrl: 'https://github.com/snow930/snow930.github.io/discussions/new?category=general',
+  snowmodDiscussionsUrl: 'https://github.com/snow930/SnowMod-X99BIOS/discussions',
+  snowmodCheckInDiscussionUrl: 'https://github.com/snow930/SnowMod-X99BIOS/discussions/new?category=show-and-tell',
+  snowmodRequestDiscussionUrl: 'https://github.com/snow930/SnowMod-X99BIOS/discussions/new?category=ideas',
+  snowmodGeneralDiscussionUrl: 'https://github.com/snow930/SnowMod-X99BIOS/discussions/new?category=general',
   /**
    * 填入部署好的 Waline 服务端地址（例如 https://waline.your-domain.com），
    * 或在 GitHub Repository Variables 中设置 PUBLIC_WALINE_SERVER_URL 即可自动启用免登录图文评论。

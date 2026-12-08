@@ -10,8 +10,8 @@ const discussions = await fetchPortalDiscussions(12);
 const { boards } = await getSnowModPortalData();
 const untestedBoards = boards.filter((board) => board.status === 'untested');
 
-function createDiscussionUrl(title: string, body: string) {
-  const url = new URL(SITE.newDiscussionUrl);
+function createDiscussionUrl(baseUrl: string, title: string, body: string) {
+  const url = new URL(baseUrl);
   const params = new URLSearchParams(url.search);
   params.set('title', title);
   params.set('body', body);
@@ -20,6 +20,7 @@ function createDiscussionUrl(title: string, body: string) {
 }
 
 const adaptationHref = createDiscussionUrl(
+  SITE.snowmodRequestDiscussionUrl,
   '[求适配] 主板品牌与型号 ($FID)',
   `## 主板信息
 - 品牌与型号：
@@ -117,8 +118,9 @@ const adaptationHref = createDiscussionUrl(
       <div class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
         {
           CATEGORY_LIST.map((cat) => {
+            const baseUrl = cat.id === 'x99' ? SITE.snowmodCheckInDiscussionUrl : SITE.newDiscussionUrl;
             const prefillTitle = encodeURIComponent(`[${cat.shortName}] `);
-            const href = `${SITE.newDiscussionUrl}&title=${prefillTitle}`;
+            const href = `${baseUrl}&title=${prefillTitle}`;
             return (
               <div class="surface-card flex flex-col justify-between p-5 gap-4">
                 <div class="space-y-2">
@@ -183,6 +185,7 @@ const adaptationHref = createDiscussionUrl(
             {untestedBoards.map((board) => {
               const firmwareUrl = new URL(`/boards/${board.slug}/`, SITE.url).toString();
               const checkInHref = createDiscussionUrl(
+                SITE.snowmodCheckInDiscussionUrl,
                 `[X99 实测打卡] ${board.brand} ${board.model} (${board.fid || board.dir})`,
                 `## 主板与固件
 - 主板：${board.brand} ${board.model}
@@ -285,17 +288,27 @@ ${board.warning ? `- 注意事项：${board.warning}\n` : ''}
             最新社区讨论（自动同步）
           </h2>
           <p class="mt-1 text-sm text-[var(--text-secondary)]">
-            每日通过 GitHub Actions 自动同步 <code>{SITE.portalRepo}</code> 的最新 Discussions 帖子
+            每日通过 GitHub Actions 自动同步 <code>{SITE.snowmodRepo}</code> 与 <code>{SITE.portalRepo}</code> 的最新 Discussions 帖子
           </p>
         </div>
-        <a
-          href={SITE.discussionsUrl}
-          target="_blank"
-          rel="noopener noreferrer"
-          class="text-xs font-medium text-[var(--accent-cyan)] hover:underline underline-offset-4"
-        >
-          查看全部讨论 ↗
-        </a>
+        <div class="flex flex-wrap items-center gap-4">
+          <a
+            href={SITE.snowmodDiscussionsUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="text-xs font-medium text-[var(--accent-amber)] hover:underline underline-offset-4"
+          >
+            X99 讨论区 ↗
+          </a>
+          <a
+            href={SITE.discussionsUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="text-xs font-medium text-[var(--accent-cyan)] hover:underline underline-offset-4"
+          >
+            门户综合讨论 ↗
+          </a>
+        </div>
       </div>
 
       {
@@ -313,7 +326,7 @@ ${board.warning ? `- 注意事项：${board.warning}\n` : ''}
             </p>
             <div class="pt-1">
               <a
-                href={`${SITE.newDiscussionUrl}&title=${encodeURIComponent('[X99 / BIOS] 分享我的 X99 配置与实测体验')}`}
+                href={`${SITE.snowmodCheckInDiscussionUrl}&title=${encodeURIComponent('[X99 实测打卡] 分享我的 X99 配置与实测体验')}`}
                 target="_blank"
                 rel="noopener noreferrer"
                 class="btn-primary inline-flex items-center gap-1.5 px-4 py-2 text-xs font-semibold"

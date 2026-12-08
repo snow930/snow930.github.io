@@ -104,15 +104,15 @@ export async function getOriginalPublicRepos(): Promise<GitHubRepoMeta[]> {
     .sort((a, b) => new Date(b.pushed_at).getTime() - new Date(a.pushed_at).getTime());
 }
 
-export async function fetchPortalDiscussions(limit = 12): Promise<DiscussionItem[]> {
-  if (cachedDiscussions !== null) return cachedDiscussions;
+async function fetchRepoDiscussions(
+  repoFullName: string,
+  limit: number,
+  categoryPrefix?: string
+): Promise<DiscussionItem[]> {
   const token = process.env.GITHUB_TOKEN;
-  if (!token) {
-    cachedDiscussions = [];
-    return cachedDiscussions;
-  }
+  if (!token) return [];
 
-  const [owner, name] = SITE.portalRepo.split('/');
+  const [owner, name] = repoFullName.split('/');
   const query = `
     query($owner: String!, $name: String!, $limit: Int!) {
       repository(owner: $owner, name: $name) {
@@ -143,10 +143,8 @@ export async function fetchPortalDiscussions(limit = 12): Promise<DiscussionItem
       },
       body: JSON.stringify({ query, variables: { owner, name, limit } }),
     });
-    if (!res.ok) {
-      cachedDiscussions = [];
-      return cachedDiscussions;
-    }
+    if (!res.ok) return [];
+
     const json = (await res.json()) as {
       data?: {
         repository?: {
@@ -169,23 +167,43 @@ export async function fetchPortalDiscussions(limit = 12): Promise<DiscussionItem
     };
 
     const nodes = json.data?.repository?.discussions?.nodes ?? [];
-    cachedDiscussions = nodes.map((d) => ({
-      number: d.number,
-      title: d.title,
-      url: d.url,
-      createdAt: d.createdAt,
-      updatedAt: d.updatedAt,
-      categoryName: d.category?.name ?? '综合讨论',
-      authorLogin: d.author?.login ?? 'community',
-      commentCount: d.comments?.totalCount ?? 0,
-      upvoteCount: d.upvoteCount ?? 0,
-      excerpt: (d.bodyText || '').replace(/\s+/g, ' ').trim().slice(0, 140),
-    }));
-    return cachedDiscussions;
+    return nodes.map((d) => {
+      const rawCategory = d.category?.name ?? '综合讨论';
+      return {
+        number: d.number,
+        title: d.title,
+        url: d.url,
+        createdAt: d.createdAt,
+        updatedAt: d.updatedAt,
+        categoryName: categoryPrefix ? `${categoryPrefix} · ${rawCategory}` : rawCategory,
+        authorLogin: d.author?.login ?? 'community',
+        commentCount: d.comments?.totalCount ?? 0,
+        upvoteCount: d.upvoteCount ?? 0,
+        excerpt: (d.bodyText || '').replace(/\s+/g, ' ').trim().slice(0, 140),
+      };
+    });
   } catch {
+    return [];
+  }
+}
+
+export async function fetchPortalDiscussions(limit = 12): Promise<DiscussionItem[]> {
+  if (cachedDiscussions !== null) return cachedDiscussions;
+  const token = process.env.GITHUB_TOKEN;
+  if (!token) {
     cachedDiscussions = [];
     return cachedDiscussions;
   }
+
+  const [snowmodItems, portalItems] = await Promise.all([
+    fetchRepoDiscussions(SITE.snowmodRepo, limit, 'X99'),
+    fetchRepoDiscussions(SITE.portalRepo, limit),
+  ]);
+
+  cachedDiscussions = [...snowmodItems, ...portalItems]
+    .sort((a, b) => Date.parse(b.updatedAt) - Date.parse(a.updatedAt))
+    .slice(0, limit);
+  return cachedDiscussions;
 }
 
 export function formatDateCN(dateInput: Date | string | undefined): string {

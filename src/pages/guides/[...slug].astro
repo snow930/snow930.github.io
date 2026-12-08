@@ -2,6 +2,7 @@
 import { getCollection, render, type CollectionEntry } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import Comments from '../../components/Comments.astro';
+import { SITE } from '../../config/site';
 import { formatDateCN } from '../../lib/github';
 
 export async function getStaticPaths() {
@@ -105,7 +106,7 @@ const tocHeadings = headings.filter((heading) => heading.depth >= 2 && heading.d
           </nav>
         )}
 
-        <Comments topicTitle={guide.data.title} path={`/guides/${guide.id}/`} />
+        <Comments topicTitle={guide.data.title} path={`/guides/${guide.id}/`} newDiscussionBaseUrl={SITE.snowmodGeneralDiscussionUrl} />
       </article>
 
       {tocHeadings.length > 0 && (
