@@ -1,5 +1,6 @@
 ---
 import { SITE } from '../config/site';
+import BrandMark from './BrandMark.astro';
 
 const year = new Date().getFullYear();
 const firmwareLinks = [
@@ -22,6 +23,7 @@ const portalLinks = [
     <div class="grid gap-8 md:grid-cols-[1.4fr_1fr_1fr]">
       <div class="space-y-3">
         <div class="flex items-center gap-2 font-mono text-sm font-semibold text-[var(--text-primary)]">
+          <BrandMark class="h-4 w-4 shrink-0 text-[var(--accent-primary)]" />
           <span>{SITE.brand}</span>
           <span class="text-[var(--text-muted)]">·</span>
           <span class="font-normal text-[var(--text-secondary)]">Snow X99 BIOS 门户</span>

@@ -1,0 +1,36 @@
+---
+interface Props {
+  class?: string;
+  ariaHidden?: boolean;
+}
+
+const { class: className = 'h-5 w-5', ariaHidden = true } = Astro.props;
+const angles = [0, 60, 120, 180, 240, 300];
+---
+
+<svg
+  viewBox="0 0 100 100"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2.8"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+  class={className}
+  aria-hidden={ariaHidden ? 'true' : undefined}
+>
+  {
+    angles.map((angle) => (
+      <g transform={`rotate(${angle} 50 50)`}>
+        {/* Main arm spine */}
+        <line x1="50" y1="50" x2="50" y2="5.5" />
+        {/* Outer faceted crystal kite */}
+        <polygon points="50,5.5 64,17.5 50,29 36,17.5" />
+        {/* Internal crystal facet ribs */}
+        <polyline points="42.8,11.7 50,18.2 57.2,11.7" />
+        {/* Inner 6-point star spike (+30 deg) */}
+        <line x1="50" y1="50" x2="64.5" y2="24.9" />
+        <polyline points="50,36 64.5,24.9 62.1,43" />
+      </g>
+    ))
+  }
+</svg>
