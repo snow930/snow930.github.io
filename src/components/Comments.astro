@@ -5,12 +5,14 @@ interface Props {
   topicTitle?: string;
   path?: string;
   newDiscussionBaseUrl?: string;
+  placeholder?: string;
 }
 
 const {
   topicTitle = '站内交流讨论',
   path = Astro.url.pathname,
   newDiscussionBaseUrl = SITE.newDiscussionUrl,
+  placeholder = '欢迎交流经验、提问或直接粘贴/拖拽上传截图（支持 Markdown）...',
 } = Astro.props;
 const serverUrl = SITE.walineServerUrl.trim();
 const discussionUrlObj = new URL(newDiscussionBaseUrl);
@@ -43,6 +45,7 @@ const newThreadHref = discussionUrlObj.toString();
           id="waline-root"
           data-server-url={serverUrl}
           data-path={path}
+          data-placeholder={placeholder}
         />
       </div>
     ) : (
@@ -86,6 +89,9 @@ const newThreadHref = discussionUrlObj.toString();
       if (el) {
         const serverURL = el.dataset.serverUrl;
         const path = el.dataset.path;
+        const placeholder =
+          el.dataset.placeholder ||
+          '欢迎交流经验、提问或直接粘贴/拖拽上传截图（支持 Markdown）...';
         if (serverURL) {
           init({
             el: '#waline-root',
@@ -98,7 +104,7 @@ const newThreadHref = discussionUrlObj.toString();
             search: false,
             imageUploader: true,
             locale: {
-              placeholder: '欢迎交流经验、提问或直接粘贴/拖拽上传截图（支持 Markdown）...',
+              placeholder,
             },
           });
         }

@@ -224,14 +224,22 @@ ${board.warning ? `- 注意事项：${board.warning}\n` : ''}
                   {board.warning && (
                     <p class="text-xs text-[var(--text-secondary)] leading-relaxed">{board.warning}</p>
                   )}
-                  <a
-                    href={checkInHref}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    class="btn-primary inline-flex w-full items-center justify-center px-3 py-2 text-xs font-semibold"
-                  >
-                    去打卡点亮 ↗
-                  </a>
+                  <div class="flex flex-col gap-2">
+                    <a
+                      href={`/boards/${board.slug}/#checkin`}
+                      class="btn-primary inline-flex w-full items-center justify-center px-3 py-2 text-xs font-semibold"
+                    >
+                      免登录去打卡 →
+                    </a>
+                    <a
+                      href={checkInHref}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      class="text-center text-[11px] font-medium text-[var(--text-muted)] hover:text-[var(--accent-cyan)] hover:underline underline-offset-4"
+                    >
+                      GitHub 打卡 / 传 .zip ↗
+                    </a>
+                  </div>
                 </article>
               );
             })}

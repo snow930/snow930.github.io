@@ -51,6 +51,19 @@ function renderTechnicalText(value: string) {
   return escaped.replace(/`([^`]+)`/g, '<code class="rounded-[var(--radius-control)] bg-[var(--bg-elevated)] px-1.5 py-0.5 font-mono text-[0.9em] text-[var(--accent-cyan)]">$1</code>');
 }
 
+const checkinTemplate = [
+  `【实测打卡】${board.brand} ${board.model} (${board.fid || board.dir})`,
+  '- CPU / 内存：',
+  '- 显卡：',
+  '- 刷写版本：甜点默认版 / _DEF 原版默认版',
+  '- 点亮与全核睿频 / IA/CLR/SA 降压：',
+  '- GPU-Z Resizable BAR：已开启 / 未开启',
+  '- 备注（可直接 Ctrl+V 粘贴截图）：',
+].join('\n');
+
+const checkinPlaceholder =
+  '免登录直接打卡：填写 CPU / 内存 / 显卡、刷写版本（甜点默认版或 _DEF）、是否正常点亮与 ReBAR 状态，可直接 Ctrl+V 粘贴或拖拽上传截图...';
+
 const releaseUrl = `${SITE.snowmodReleasesUrl}/tag/${encodeURIComponent(board.releaseTag)}`;
 ---
 
@@ -176,14 +189,68 @@ const releaseUrl = `${SITE.snowmodReleasesUrl}/tag/${encodeURIComponent(board.re
       </div>
     </section>
 
-    <section class="mt-10 surface-card flex flex-col gap-5 p-5 sm:flex-row sm:items-center sm:justify-between sm:p-6">
-      <div>
-        <h2 class="text-lg font-bold text-[var(--text-primary)]">已经在这块主板上点亮？</h2>
-        <p class="mt-1 text-sm leading-6 text-[var(--text-secondary)]">提交 CPU、显卡、默认版选择与 GPU-Z 截图，帮助其他玩家确认兼容性。</p>
+    <section id="checkin" class="mt-10 scroll-mt-24 surface-card flex flex-col gap-5 p-5 sm:flex-row sm:items-center sm:justify-between sm:p-6">
+      <div class="space-y-1.5">
+        <h2 class="text-lg font-bold text-[var(--text-primary)]">已经在这块主板上点亮？免登录直接打卡</h2>
+        <p class="text-sm leading-6 text-[var(--text-secondary)]">
+          <strong>无需 GitHub 账号</strong>，在下方评论区填个昵称即可留言，支持 <code>Ctrl+V</code> 粘贴或上传 GPU-Z / 跑分截图；如需上传 <code>.zip</code> 备份或日志，可前往 GitHub Discussions。
+        </p>
       </div>
-      <a href={discussionUrl.toString()} target="_blank" rel="noopener noreferrer" class="btn-primary inline-flex shrink-0 items-center justify-center px-4 py-2.5 text-sm font-semibold">✅ 我已点亮，去 Discussions 实测打卡 ↗</a>
+      <div class="flex flex-wrap shrink-0 gap-2.5">
+        <button
+          id="fill-checkin-template-btn"
+          type="button"
+          data-template={checkinTemplate}
+          class="btn-primary inline-flex items-center justify-center px-4 py-2.5 text-sm font-semibold cursor-pointer"
+        >
+          📋 一键填入打卡模板
+        </button>
+        <a href={discussionUrl.toString()} target="_blank" rel="noopener noreferrer" class="btn-secondary inline-flex items-center justify-center px-4 py-2.5 text-sm font-semibold">
+          GitHub Discussions 传 .zip ↗
+        </a>
+      </div>
     </section>
 
-    <Comments topicTitle={discussionTitle} path={`/boards/${board.slug}/`} newDiscussionBaseUrl={SITE.snowmodCheckInDiscussionUrl} />
+    <Comments
+      topicTitle={discussionTitle}
+      path={`/boards/${board.slug}/`}
+      newDiscussionBaseUrl={SITE.snowmodCheckInDiscussionUrl}
+      placeholder={checkinPlaceholder}
+    />
   </article>
 </BaseLayout>
+
+<script>
+  const fillBtn = document.getElementById('fill-checkin-template-btn') as HTMLButtonElement | null;
+  if (fillBtn) {
+    const defaultLabel = fillBtn.textContent?.trim() || '📋 一键填入打卡模板';
+    fillBtn.addEventListener('click', async () => {
+      const template = fillBtn.dataset.template || '';
+      const root = document.getElementById('waline-root');
+      const editor = root?.querySelector('textarea') as HTMLTextAreaElement | null;
+
+      try {
+        if (template && navigator.clipboard?.writeText) {
+          await navigator.clipboard.writeText(template);
+        }
+      } catch {
+        // Ignore clipboard errors in restricted contexts.
+      }
+
+      if (editor) {
+        editor.value = template;
+        editor.dispatchEvent(new Event('input', { bubbles: true }));
+        editor.focus();
+        editor.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        fillBtn.textContent = '✅ 已填入下方输入框';
+      } else {
+        root?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        fillBtn.textContent = '✅ 已复制模板，请粘贴到下方';
+      }
+
+      window.setTimeout(() => {
+        fillBtn.textContent = defaultLabel;
+      }, 2800);
+    });
+  }
+</script>

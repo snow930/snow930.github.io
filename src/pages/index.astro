@@ -274,29 +274,6 @@ const snowModRepoUrl = SITE.snowmodUrl;
             <div class="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
               {
                 untestedBoards.map((board, index) => {
-                  const firmwareUrl = new URL(`/boards/${board.slug}/`, SITE.url).toString();
-                  const checkInHref = createDiscussionUrl(
-                    SITE.snowmodCheckInDiscussionUrl,
-                    `[X99 实测打卡] ${board.brand} ${board.model} (${board.fid || board.dir})`,
-                    `## 主板与固件
-- 主板：${board.brand} ${board.model}
-- FID：${board.fid || board.dir}
-- 固件页：${firmwareUrl}
-${board.warning ? `- 注意事项：${board.warning}\n` : ''}
-## 实测配置
-- CPU：
-- 内存：品牌 / 型号 / 容量 / 频率 / 插槽
-- 显卡：
-- 电源与散热：
-
-## 实测结果
-- 刷写方式与原厂 BIOS 备份情况：
-- 点亮结果：
-- 全核睿频 / 降压 / ReBAR 等功能验证：
-- 稳定性测试与跑分：
-- 问题与日志：可将 BIOS 备份、配置或日志打包为 .zip 上传`
-                  );
-
                   return (
                     <article
                       data-home-untested-card
@@ -315,12 +292,10 @@ ${board.warning ? `- 注意事项：${board.warning}\n` : ''}
                         </span>
                       </a>
                       <a
-                        href={checkInHref}
-                        target="_blank"
-                        rel="noopener noreferrer"
+                        href={`/boards/${board.slug}/#checkin`}
                         class="theme-control shrink-0 border border-[var(--accent-amber)]/45 bg-[var(--accent-amber-soft)] px-2.5 py-1.5 text-xs font-semibold text-[var(--accent-amber)] transition-opacity hover:opacity-85"
                       >
-                        去打卡 ↗
+                        去打卡 →
                       </a>
                     </article>
                   );
