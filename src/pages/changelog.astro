@@ -92,21 +92,21 @@ function formatSize(bytes: number): string {
       </p>
 
       <div class="mt-8 grid gap-4 md:grid-cols-3">
-        <section class="surface-card rounded-xl p-5">
+        <section class="surface-card p-5">
           <div class="font-mono text-xs text-[var(--accent-cyan)]">ARCHITECTURE / V5</div>
           <h2 class="mt-2 text-lg font-bold text-[var(--text-primary)]">SnowMod v5 架构演进</h2>
           <p class="mt-2 text-sm leading-7 text-[var(--text-secondary)]">
             主力方案升级至 <code>A134C001</code> v5，提供 IA / CLR / SA 三路负压、默认 <code>[-]</code> 符号与 PCU CSR 同步，并完善双路 MpAll 伴随驱动。
           </p>
         </section>
-        <section class="surface-card rounded-xl p-5">
+        <section class="surface-card p-5">
           <div class="font-mono text-xs text-[var(--accent-amber)]">DEFAULT / _DEF</div>
           <h2 class="mt-2 text-lg font-bold text-[var(--text-primary)]">全系 _DEF 上线</h2>
           <p class="mt-2 text-sm leading-7 text-[var(--text-secondary)]">
             38 款主板、39 套方案均提供 <code>_DEF</code> 原版默认版：保留全部魔改功能，同时恢复原厂 CSM 等默认设置，服务老显卡与无 GOP 环境。
           </p>
         </section>
-        <section class="surface-card rounded-xl p-5">
+        <section class="surface-card p-5">
           <div class="font-mono text-xs text-[var(--accent-emerald)]">COVERAGE / 38 + 39</div>
           <h2 class="mt-2 text-lg font-bold text-[var(--text-primary)]">38 款 / 39 套覆盖</h2>
           <p class="mt-2 text-sm leading-7 text-[var(--text-secondary)]">
@@ -116,7 +116,7 @@ function formatSize(bytes: number): string {
       </div>
     </header>
 
-    <section class="mt-8 surface-card rounded-xl p-4 sm:p-5" aria-labelledby="mirror-heading">
+    <section class="mt-8 surface-card p-4 sm:p-5" aria-labelledby="mirror-heading">
       <div class="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
         <div>
           <h2 id="mirror-heading" class="text-sm font-bold text-[var(--text-primary)]">下载线路</h2>
@@ -124,12 +124,12 @@ function formatSize(bytes: number): string {
             当前：GitHub 官方直链
           </p>
         </div>
-        <div class="inline-flex w-fit rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-elevated)] p-1" role="group" aria-label="GitHub 下载镜像">
+        <div class="inline-flex w-fit theme-control border border-[var(--border-subtle)] bg-[var(--bg-elevated)] p-1" role="group" aria-label="GitHub 下载镜像">
           <button
             type="button"
             data-mirror="official"
             aria-pressed="true"
-            class="rounded-md px-3 py-2 text-xs font-semibold text-[var(--text-secondary)] transition-colors hover:text-[var(--text-primary)] aria-pressed:bg-[var(--bg-surface)] aria-pressed:text-[var(--accent-cyan)] aria-pressed:shadow-sm"
+            class="theme-control px-3 py-2 text-xs font-semibold text-[var(--text-secondary)] transition-colors hover:text-[var(--text-primary)] aria-pressed:bg-[var(--bg-surface)] aria-pressed:text-[var(--accent-cyan)] aria-pressed:shadow-sm"
           >
             GitHub 官方直链
           </button>
@@ -137,7 +137,7 @@ function formatSize(bytes: number): string {
             type="button"
             data-mirror="proxy"
             aria-pressed="false"
-            class="rounded-md px-3 py-2 text-xs font-semibold text-[var(--text-secondary)] transition-colors hover:text-[var(--text-primary)] aria-pressed:bg-[var(--bg-surface)] aria-pressed:text-[var(--accent-cyan)] aria-pressed:shadow-sm"
+            class="theme-control px-3 py-2 text-xs font-semibold text-[var(--text-secondary)] transition-colors hover:text-[var(--text-primary)] aria-pressed:bg-[var(--bg-surface)] aria-pressed:text-[var(--accent-cyan)] aria-pressed:shadow-sm"
           >
             ghfast.top 镜像
           </button>
@@ -165,7 +165,7 @@ function formatSize(bytes: number): string {
             placeholder="搜索主板、目录或 Release 标签…"
             autocomplete="off"
             aria-controls="release-timeline"
-            class="w-full rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-4 py-2.5 text-sm text-[var(--text-primary)] outline-none transition-colors placeholder:text-[var(--text-muted)] focus:border-[var(--accent-cyan)] focus:ring-2 focus:ring-[var(--accent-cyan-soft)]"
+            class="w-full theme-control border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-4 py-2.5 text-sm text-[var(--text-primary)] outline-none transition-colors placeholder:text-[var(--text-muted)] focus:border-[var(--accent-cyan)] focus:ring-2 focus:ring-[var(--accent-cyan-soft)]"
           />
         </label>
       </div>
@@ -191,7 +191,7 @@ function formatSize(bytes: number): string {
             return (
               <article
                 id={`release-${release.tagName}`}
-                class="release-entry surface-card rounded-xl p-5 sm:p-6"
+                class="release-entry surface-card p-5 sm:p-6"
                 data-release-entry
                 data-search={searchText}
               >
@@ -208,9 +208,9 @@ function formatSize(bytes: number): string {
                       </a>
                     </h3>
                     <div class="mt-2 flex flex-wrap items-center gap-2">
-                      <span class="rounded bg-[var(--bg-elevated)] px-2 py-1 font-mono text-xs text-[var(--accent-cyan)]">{release.tagName}</span>
+                      <span class="theme-pill bg-[var(--bg-elevated)] px-2 py-1 font-mono text-xs text-[var(--accent-cyan)]">{release.tagName}</span>
                       {board?.isRecommended && (
-                        <span class="rounded bg-[var(--accent-emerald-soft)] px-2 py-1 text-xs font-semibold text-[var(--accent-emerald)]">推荐</span>
+                        <span class="theme-pill bg-[var(--accent-emerald-soft)] px-2 py-1 text-xs font-semibold text-[var(--accent-emerald)]">推荐</span>
                       )}
                     </div>
                   </div>
@@ -219,7 +219,7 @@ function formatSize(bytes: number): string {
                     data-gh-url={release.htmlUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    class="inline-flex w-fit shrink-0 items-center rounded-lg border border-[var(--border-subtle)] px-3 py-2 text-xs font-semibold text-[var(--text-secondary)] transition-colors hover:border-[var(--accent-cyan)] hover:text-[var(--accent-cyan)]"
+                    class="btn-secondary inline-flex w-fit shrink-0 items-center px-3 py-2 text-xs font-semibold"
                   >
                     查看 GitHub Release ↗
                   </a>
@@ -228,7 +228,7 @@ function formatSize(bytes: number): string {
                 <p class="mt-5 text-sm leading-7 text-[var(--text-secondary)]">{markdownSummary(release.body)}</p>
 
                 {board && (
-                  <section class="mt-5 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-elevated)] p-4" aria-label="匹配的主板档案">
+                  <section class="mt-5 rounded-[var(--radius-control)] border border-[var(--border-subtle)] bg-[var(--bg-elevated)] p-4" aria-label="匹配的主板档案">
                     <div class="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
                       <div>
                         <div class="font-mono text-[11px] uppercase tracking-wider text-[var(--text-muted)]">Matched board / {board.slug}</div>
@@ -242,7 +242,7 @@ function formatSize(bytes: number): string {
                         data-gh-url={board.kitUrl.startsWith('https://github.com/') ? board.kitUrl : undefined}
                         target="_blank"
                         rel="noopener noreferrer"
-                        class="inline-flex w-fit shrink-0 items-center rounded-lg bg-[var(--accent-cyan-soft)] px-3 py-2 text-xs font-semibold text-[var(--accent-cyan)] hover:underline"
+                        class="btn-primary inline-flex w-fit shrink-0 items-center px-3 py-2 text-xs font-semibold"
                       >
                         打开对应套件 ↗
                       </a>
@@ -257,7 +257,7 @@ function formatSize(bytes: number): string {
                   {release.assets.length > 0 ? (
                     <ul class="mt-3 space-y-2">
                       {release.assets.map((asset) => (
-                        <li class="flex flex-col gap-3 rounded-lg border border-[var(--border-subtle)] p-3 sm:flex-row sm:items-center sm:justify-between">
+                        <li class="flex flex-col gap-3 rounded-[var(--radius-control)] border border-[var(--border-subtle)] p-3 sm:flex-row sm:items-center sm:justify-between">
                           <div class="min-w-0">
                             <a
                               href={asset.browserDownloadUrl}
@@ -278,7 +278,7 @@ function formatSize(bytes: number): string {
                             data-gh-url={asset.browserDownloadUrl}
                             target="_blank"
                             rel="noopener noreferrer"
-                            class="inline-flex w-fit shrink-0 rounded-md border border-[var(--border-subtle)] px-3 py-1.5 text-xs font-semibold text-[var(--text-secondary)] hover:border-[var(--accent-cyan)] hover:text-[var(--accent-cyan)]"
+                            class="btn-secondary inline-flex w-fit shrink-0 px-3 py-1.5 text-xs font-semibold"
                           >
                             直接下载 ↗
                           </a>
@@ -292,14 +292,14 @@ function formatSize(bytes: number): string {
               </article>
             );
           })}
-          <div id="release-search-empty" hidden class="surface-card rounded-xl p-8 text-center">
+          <div id="release-search-empty" hidden class="surface-card p-8 text-center">
             <h3 class="font-bold text-[var(--text-primary)]">没有匹配的版本</h3>
             <p class="mt-2 text-sm text-[var(--text-secondary)]">请尝试主板型号、board slug 或完整 Release tag。</p>
           </div>
         </div>
       ) : (
         <div id="release-timeline" data-mode="boards" class="mt-8">
-          <div class="rounded-xl border border-[var(--accent-amber)] bg-[var(--accent-amber-soft)] p-5">
+          <div class="rounded-[var(--radius-card)] border border-[var(--accent-amber)] bg-[var(--accent-amber-soft)] p-5">
             <h3 class="font-bold text-[var(--text-primary)]">Release 暂时无法读取，套件索引仍可使用</h3>
             <p class="mt-2 text-sm leading-7 text-[var(--text-secondary)]">
               下面保留 39 套覆盖成果的主板档案，按推荐与发布状态分组。套件链接仍可通过上方线路切换；版本日期、摘要和资产列表请以 GitHub 发布页为准。
@@ -315,14 +315,14 @@ function formatSize(bytes: number): string {
                   <div class="mt-4 grid gap-4 md:grid-cols-2">
                     {group.boards.map((board) => (
                       <article
-                        class="release-entry surface-card rounded-xl p-5"
+                        class="release-entry surface-card p-5"
                         data-release-entry
                         data-search={`${board.brand} ${board.model} ${board.slug} ${board.dir} ${board.releaseTag} ${board.statusLabel}`.toLocaleLowerCase()}
                       >
                         <div class="flex flex-wrap items-center gap-2">
-                          <span class="rounded bg-[var(--bg-elevated)] px-2 py-1 text-xs font-semibold text-[var(--text-secondary)]">{board.statusLabel}</span>
+                          <span class="theme-pill bg-[var(--bg-elevated)] px-2 py-1 text-xs font-semibold text-[var(--text-secondary)]">{board.statusLabel}</span>
                           {board.isRecommended && (
-                            <span class="rounded bg-[var(--accent-emerald-soft)] px-2 py-1 text-xs font-semibold text-[var(--accent-emerald)]">推荐</span>
+                            <span class="theme-pill bg-[var(--accent-emerald-soft)] px-2 py-1 text-xs font-semibold text-[var(--accent-emerald)]">推荐</span>
                           )}
                         </div>
                         <h4 class="mt-3 text-lg font-bold text-[var(--text-primary)]">{board.brand} {board.model}</h4>
@@ -337,11 +337,11 @@ function formatSize(bytes: number): string {
                             data-gh-url={board.kitUrl.startsWith('https://github.com/') ? board.kitUrl : undefined}
                             target="_blank"
                             rel="noopener noreferrer"
-                            class="inline-flex rounded-lg bg-[var(--accent-cyan-soft)] px-3 py-2 text-xs font-semibold text-[var(--accent-cyan)] hover:underline"
+                            class="btn-primary inline-flex px-3 py-2 text-xs font-semibold"
                           >
                             下载刷写套件 ↗
                           </a>
-                          <a href={`/boards/${board.slug}/`} class="inline-flex rounded-lg border border-[var(--border-subtle)] px-3 py-2 text-xs font-semibold text-[var(--text-secondary)] hover:text-[var(--accent-cyan)]">主板详情 →</a>
+                          <a href={`/boards/${board.slug}/`} class="btn-secondary inline-flex px-3 py-2 text-xs font-semibold">主板详情 →</a>
                         </div>
                       </article>
                     ))}
@@ -350,11 +350,11 @@ function formatSize(bytes: number): string {
               ))}
             </div>
           ) : (
-            <p class="mt-6 surface-card rounded-xl p-6 text-sm leading-7 text-[var(--text-secondary)]">
+            <p class="mt-6 surface-card p-6 text-sm leading-7 text-[var(--text-secondary)]">
               主板索引也暂时不可用。站点已记录 38 款 / 39 套覆盖里程碑，请稍后刷新，或前往 SnowMod 的 GitHub Releases 核对套件。
             </p>
           )}
-          <div id="release-search-empty" hidden class="surface-card mt-6 rounded-xl p-8 text-center">
+          <div id="release-search-empty" hidden class="surface-card mt-6 p-8 text-center">
             <h3 class="font-bold text-[var(--text-primary)]">没有匹配的套件</h3>
             <p class="mt-2 text-sm text-[var(--text-secondary)]">请尝试品牌、主板型号、目录或 Release 标签。</p>
           </div>

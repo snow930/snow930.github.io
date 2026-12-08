@@ -12,12 +12,12 @@ const { item } = Astro.props;
   href={item.url}
   target="_blank"
   rel="noopener noreferrer"
-  class="surface-card surface-card-interactive block rounded-xl p-4 sm:p-5"
+  class="surface-card surface-card-interactive block p-4 sm:p-5"
 >
   <div class="flex flex-wrap items-center justify-between gap-2 text-xs text-[var(--text-muted)]">
     <div class="flex items-center gap-2">
       <span
-        class="rounded-md border border-[var(--border-subtle)] bg-[var(--bg-elevated)] px-2 py-0.5 text-[11px] font-medium text-[var(--text-secondary)]"
+        class="theme-pill border border-[var(--border-subtle)] bg-[var(--bg-elevated)] px-2 py-0.5 text-[11px] font-medium text-[var(--text-secondary)]"
       >
         {item.categoryName}
       </span>

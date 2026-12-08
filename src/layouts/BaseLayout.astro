@@ -24,7 +24,7 @@ const canonicalUrl = new URL(canonicalPath, SITE.url).toString();
 ---
 
 <!doctype html>
-<html lang="zh-CN" class="dark">
+<html lang="zh-CN">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -55,10 +55,49 @@ const canonicalUrl = new URL(canonicalPath, SITE.url).toString();
 
     <script is:inline>
       (function () {
-        const stored = localStorage.getItem('snow930-theme');
-        const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
-        const theme = stored || (prefersDark ? 'dark' : 'dark');
-        document.documentElement.classList.toggle('dark', theme === 'dark');
+        const storageKey = 'snow930-theme';
+        const supported = ['system', 'snow-lab', 'obsidian', 'pcb'];
+        const media = window.matchMedia('(prefers-color-scheme: dark)');
+
+        function getPref() {
+          let stored = null;
+          try { stored = localStorage.getItem(storageKey); } catch { /* 存储不可用时使用系统主题 */ }
+          if (stored === 'light') stored = 'snow-lab';
+          if (stored === 'dark') stored = 'obsidian';
+          if (stored === 'snow-lab' || stored === 'obsidian') {
+            try { localStorage.setItem(storageKey, stored); } catch { /* 忽略存储异常 */ }
+          }
+          return supported.includes(stored) ? stored : 'system';
+        }
+
+        function resolve(preference) {
+          const pref = preference || getPref();
+          if (supported.includes(pref) && pref !== 'system') return pref;
+          return media.matches ? 'obsidian' : 'snow-lab';
+        }
+
+        function apply(preference) {
+          const pref = supported.includes(preference) ? preference : getPref();
+          const resolved = resolve(pref);
+          document.documentElement.dataset.theme = resolved;
+          document.documentElement.classList.toggle('dark', resolved !== 'snow-lab');
+          window.dispatchEvent(new CustomEvent('snow-theme-change', {
+            detail: { preference: pref, theme: resolved },
+          }));
+          return resolved;
+        }
+
+        function setPref(preference) {
+          const pref = supported.includes(preference) ? preference : 'system';
+          try { localStorage.setItem(storageKey, pref); } catch { /* 主题仍在当前页面生效 */ }
+          return apply(pref);
+        }
+
+        window.__snowTheme = { getPref, resolve, apply, setPref };
+        apply(getPref());
+        media.addEventListener('change', () => {
+          if (getPref() === 'system') apply('system');
+        });
       })();
     </script>
   </head>

@@ -14,14 +14,14 @@ const updatedLabel = formatDateCN(project.updatedAt);
 <article
   data-project-card
   data-category={project.category}
-  class="surface-card surface-card-interactive flex h-full flex-col justify-between rounded-xl p-5"
+  class="surface-card surface-card-interactive flex h-full flex-col justify-between p-5"
 >
   <div class="space-y-3.5">
     <div class="flex flex-wrap items-center justify-between gap-2">
       <div class="flex items-center gap-2">
         <CategoryBadge categoryId={project.category} compact />
         <span
-          class="rounded-md bg-[var(--bg-elevated)] px-2 py-0.5 font-mono text-[11px] text-[var(--text-muted)]"
+          class="theme-pill bg-[var(--bg-elevated)] px-2 py-0.5 font-mono text-[11px] text-[var(--text-muted)]"
         >
           {project.status}
         </span>
@@ -81,7 +81,7 @@ const updatedLabel = formatDateCN(project.updatedAt);
             href={project.repoUrl}
             target="_blank"
             rel="noopener noreferrer"
-            class="inline-flex items-center gap-1.5 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-elevated)] px-3 py-1.5 text-xs font-medium text-[var(--text-primary)] hover:border-[var(--border-strong)] transition-colors"
+            class="btn-secondary inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium"
           >
             查看源码
             <span aria-hidden="true">↗</span>
@@ -92,7 +92,7 @@ const updatedLabel = formatDateCN(project.updatedAt);
         project.blogSlug && (
           <a
             href={`/blog/${project.blogSlug}/`}
-            class="inline-flex items-center gap-1.5 rounded-lg border border-[var(--accent-cyan)]/30 bg-[var(--accent-cyan-soft)] px-3 py-1.5 text-xs font-medium text-[var(--accent-cyan)] hover:opacity-90 transition-opacity"
+            class="btn-primary inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium"
           >
             实战文章 →
           </a>
@@ -104,7 +104,7 @@ const updatedLabel = formatDateCN(project.updatedAt);
             href={project.homepageUrl}
             target="_blank"
             rel="noopener noreferrer"
-            class="inline-flex items-center gap-1.5 rounded-lg border border-[var(--accent-amber)]/35 bg-[var(--accent-amber-soft)] px-3 py-1.5 text-xs font-medium text-[var(--accent-amber)] hover:opacity-90 transition-opacity"
+            class="btn-secondary inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium"
           >
             在线体验 ↗
           </a>

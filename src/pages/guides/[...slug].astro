@@ -46,7 +46,7 @@ const tocHeadings = headings.filter((heading) => heading.depth >= 2 && heading.d
       <article class="min-w-0 lg:col-span-9" data-pagefind-body>
         <header class="space-y-4 border-b border-[var(--border-subtle)] pb-7">
           <div class="flex flex-wrap items-center gap-2.5 text-xs text-[var(--text-muted)]">
-            <span class="rounded-md border border-[var(--accent-cyan)]/30 bg-[var(--accent-cyan-soft)] px-2.5 py-1 font-mono text-[11px] font-semibold text-[var(--accent-cyan)]">
+            <span class="theme-pill border border-[var(--accent-cyan)]/30 bg-[var(--accent-cyan-soft)] px-2.5 py-1 font-mono text-[11px] font-semibold text-[var(--accent-cyan)]">
               {guide.data.badge}
             </span>
             <span class="font-mono">更新于 {formatDateCN(guide.data.updatedDate)}</span>
@@ -80,7 +80,7 @@ const tocHeadings = headings.filter((heading) => heading.depth >= 2 && heading.d
               {prevGuide && (
                 <a
                   href={`/guides/${prevGuide.id}/`}
-                  class="surface-card surface-card-interactive group block h-full rounded-xl p-4"
+                  class="surface-card surface-card-interactive group block h-full p-4"
                 >
                   <div class="font-mono text-xs text-[var(--text-muted)]">← 上一步 · {String(prevGuide.data.order).padStart(2, '0')}</div>
                   <div class="mt-1 text-sm font-semibold leading-snug text-[var(--text-primary)] group-hover:text-[var(--accent-cyan)] transition-colors">
@@ -93,7 +93,7 @@ const tocHeadings = headings.filter((heading) => heading.depth >= 2 && heading.d
               {nextGuide && (
                 <a
                   href={`/guides/${nextGuide.id}/`}
-                  class="surface-card surface-card-interactive group block h-full rounded-xl p-4 sm:text-right"
+                  class="surface-card surface-card-interactive group block h-full p-4 sm:text-right"
                 >
                   <div class="font-mono text-xs text-[var(--text-muted)]">下一步 · {String(nextGuide.data.order).padStart(2, '0')} →</div>
                   <div class="mt-1 text-sm font-semibold leading-snug text-[var(--text-primary)] group-hover:text-[var(--accent-cyan)] transition-colors">
@@ -110,7 +110,7 @@ const tocHeadings = headings.filter((heading) => heading.depth >= 2 && heading.d
 
       {tocHeadings.length > 0 && (
         <aside class="hidden lg:col-span-3 lg:block">
-          <div class="sticky top-24 surface-card rounded-xl p-4 space-y-3">
+          <div class="sticky top-24 surface-card p-4 space-y-3">
             <div class="font-mono text-xs font-semibold uppercase tracking-wider text-[var(--text-muted)]">
               本步目录
             </div>

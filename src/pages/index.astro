@@ -3,7 +3,7 @@ import { getCollection } from 'astro:content';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import ProjectCard from '../components/ProjectCard.astro';
 import PostCard from '../components/PostCard.astro';
-import { CATEGORY_LIST, SITE } from '../config/site';
+import { SITE } from '../config/site';
 import { getEnrichedCuratedProjects } from '../lib/github';
 import { getSnowModPortalData } from '../lib/snowmod';
 
@@ -12,18 +12,13 @@ const { boards, releases, stats } = await getSnowModPortalData();
 const allPosts = (await getCollection('blog', ({ data }) => !data.draft)).sort(
   (a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf()
 );
-const latestPosts = allPosts.slice(0, 4);
+const latestPosts = allPosts.slice(0, 2);
 const guides = (await getCollection('guides'))
   .sort((a, b) => a.data.order - b.data.order)
   .slice(0, 4);
 
 const curatedProjects = await getEnrichedCuratedProjects();
-const featuredProjects = curatedProjects.filter((project) => project.featured).slice(0, 4);
-
-const postCountByCategory = allPosts.reduce<Record<string, number>>((acc, post) => {
-  acc[post.data.category] = (acc[post.data.category] ?? 0) + 1;
-  return acc;
-}, {});
+const featuredProjects = curatedProjects.filter((project) => project.featured).slice(0, 2);
 
 const sortedReleases = [...releases].sort(
   (a, b) => (Date.parse(b.publishedAt) || 0) - (Date.parse(a.publishedAt) || 0)
@@ -37,9 +32,35 @@ const fallbackBoards = [...boards]
 const totalBrands = stats.totalBrands || new Set(boards.map((board) => board.brand)).size || 10;
 const totalBoards = stats.totalBoards || boards.length || 38;
 const totalSuites = stats.totalSuites || boards.length || 39;
+const metrics = [
+  { value: `${totalBrands} 品牌 / ${totalBoards} 主板`, label: '硬件覆盖' },
+  { value: `${totalSuites} 套方案`, label: 'SnowMod 固件' },
+  { value: `${stats.verifiedCount + stats.communityCount} 套已验证`, label: '实机与社区反馈' },
+  { value: `GitHub ★ ${formatCount(stats.stars)}`, label: '开源项目星标' },
+];
+if (stats.totalDownloads > 0) {
+  metrics.push({ value: formatCount(stats.totalDownloads), label: '累计下载' });
+}
 
-const formatCount = (value: number) => value.toLocaleString('zh-CN');
-const formatReleaseDate = (value: string) => {
+const heroBoards = boards.map((board) => ({
+  slug: board.slug,
+  brand: board.brand,
+  model: board.model,
+  fid: board.fid,
+  rebarType: board.rebarType,
+  status: board.status,
+  statusLabel: board.statusLabel,
+  imagesText: board.imagesText,
+  memoryType: board.memoryType,
+  socketType: board.socketType,
+}));
+const serializedHeroBoards = JSON.stringify(heroBoards).replace(/</g, '\\u003c');
+
+function formatCount(value: number) {
+  return value.toLocaleString('zh-CN');
+}
+
+function formatReleaseDate(value: string) {
   const date = new Date(value);
   if (Number.isNaN(date.getTime())) return '日期待更新';
   return new Intl.DateTimeFormat('zh-CN', {
@@ -48,51 +69,38 @@ const formatReleaseDate = (value: string) => {
     day: '2-digit',
     timeZone: 'UTC',
   }).format(date);
-};
-
-const heroBadges = [
-  { title: '中英双语', detail: '0 缺字' },
-  { title: '全动态鸡血', detail: '三路负压' },
-  { title: '隐藏菜单', detail: '完整解锁' },
-  { title: '原生 ReBAR', detail: '跨代移植' },
-  { title: '一键刷写', detail: '_DEF 兜底' },
-];
+}
 
 const coreFeatures = [
   {
     number: '01',
     title: 'SimSun 16 px',
     subtitle: '真正完整的中英双语',
-    description: '内嵌 SimSun 16 px 中文字库，菜单、参数与帮助信息完整呈现，告别方块、乱码与缺字。',
-    accent: 'cyan',
+    description: '内嵌完整中文字库，菜单、参数与帮助信息清晰呈现，告别方块、乱码与缺字。',
   },
   {
     number: '02',
     title: 'A134C001 v5 + MpAll',
     subtitle: '全动态鸡血与三路负压',
-    description: '全动态全核睿频，支持 IA / CLR / SA 三路独立负压；Dd31MpAll、Dd41MpAll 等伴生模块服务双路平台。',
-    accent: 'amber',
+    description: '全动态全核睿频，支持 IA / CLR / SA 独立负压，并以伴生模块覆盖双路平台。',
   },
   {
     number: '03',
-    title: '隐藏菜单',
-    subtitle: '释放原厂高级选项',
-    description: '解锁 Platform IFR 隐藏菜单，将芯片组、电源管理与性能选项交给真正需要的玩家。',
-    accent: 'emerald',
+    title: 'Platform IFR',
+    subtitle: '释放原厂隐藏菜单',
+    description: '解锁芯片组、电源管理与性能选项，将真正有用的高级设置交给玩家。',
   },
   {
     number: '04',
     title: 'PciBus ReBAR',
     subtitle: '原生 Resizable BAR',
-    description: '跨代移植原生 PciBus ReBAR 支持，配合 Above 4G Decoding，释放现代显卡访问大显存的能力。',
-    accent: 'cyan',
+    description: '跨代移植原生支持，配合 Above 4G Decoding，让现代显卡直接访问大显存。',
   },
   {
     number: '05',
-    title: '_DEF + 8M BIOS_ONLY',
+    title: '_DEF + BIOS_ONLY',
     subtitle: '一键刷写，也留好退路',
-    description: '提供保留原厂默认设置的 _DEF 伴随版与 8 MB BIOS_ONLY 刷写方式，仅更新 BIOS 区域，兼顾老显卡亮机与安全回退。',
-    accent: 'amber',
+    description: '提供原厂默认设置伴随版与 8 MB 区域刷写方式，兼顾老显卡亮机与安全回退。',
   },
 ];
 
@@ -103,514 +111,344 @@ const snowModRepoUrl = SITE.snowmodUrl;
   title="Snow X99 定制 BIOS"
   description="SnowMod Snow X99 定制 BIOS 门户：38 款主板、39 套方案，提供中英双语、全动态鸡血、三路负压、隐藏菜单、原生 ReBAR 与安全刷写教程。"
 >
-  <div class="mx-auto max-w-6xl space-y-14 px-4 py-6 sm:space-y-20 sm:px-6 sm:py-8">
-    <!-- 最新 Release 公告 -->
-    <a
-      href="/changelog/"
-      class="release-notice group flex flex-col gap-2 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-4 py-3 transition-colors hover:border-[var(--accent-cyan)] sm:flex-row sm:items-center sm:justify-between sm:gap-5 sm:px-5"
-      aria-label="查看 SnowMod 最新发布与更新日志"
-    >
-      <div class="flex min-w-0 items-start gap-3 sm:items-center">
-        <span class="mt-0.5 inline-flex shrink-0 items-center gap-2 rounded-full bg-[var(--accent-cyan-soft)] px-2.5 py-1 text-xs font-semibold text-[var(--accent-cyan)] sm:mt-0">
-          <span class="relative flex h-2 w-2" aria-hidden="true">
-            <span class="absolute inline-flex h-full w-full animate-ping rounded-full bg-[var(--accent-cyan)] opacity-50"></span>
-            <span class="relative inline-flex h-2 w-2 rounded-full bg-[var(--accent-cyan)]"></span>
-          </span>
-          最新公告
+  <div class="mx-auto max-w-6xl px-4 sm:px-6" data-pagefind-body>
+    <section class="mx-auto flex max-w-5xl flex-col items-center py-14 text-center sm:py-20" aria-labelledby="snowmod-hero-title">
+      <a
+        href="/changelog/"
+        class="theme-pill group inline-flex max-w-full items-center gap-2.5 border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-3.5 py-1.5 text-xs text-[var(--text-secondary)] transition-colors hover:border-[var(--border-strong)] hover:text-[var(--text-primary)]"
+      >
+        <span class="h-1.5 w-1.5 shrink-0 rounded-full bg-[var(--accent-primary)]" aria-hidden="true"></span>
+        <span class="truncate">
+          {latestRelease ? `${latestRelease.tagName} · ${latestRelease.name || latestRelease.boardTitle}` : 'SnowMod v5 · 旗舰固件架构升级'}
         </span>
-        <div class="min-w-0">
-          <p class="truncate text-sm font-semibold text-[var(--text-primary)] group-hover:text-[var(--accent-cyan)]">
-            {
-              latestRelease
-                ? `${latestRelease.tagName} · ${latestRelease.name || latestRelease.boardTitle}`
-                : 'SnowMod v5 架构升级 · 38 款主板 / 39 套方案'
-            }
-          </p>
-          <p class="mt-0.5 text-xs text-[var(--text-muted)]">
-            {
-              latestRelease
-                ? `${formatReleaseDate(latestRelease.publishedAt)} 发布，点击查看完整更新说明`
-                : '全新固件索引、配套教程与更新日志现已上线'
-            }
-          </p>
+        <span class="shrink-0 text-[var(--accent-primary)]" aria-hidden="true">→</span>
+      </a>
+
+      <h1
+        id="snowmod-hero-title"
+        class="mt-7 text-4xl font-extrabold leading-[1.1] tracking-[-0.035em] text-[var(--text-primary)] sm:text-6xl"
+      >
+        Snow X99 定制 BIOS
+      </h1>
+      <p class="mt-5 max-w-2xl text-base leading-8 text-[var(--text-secondary)] sm:text-lg">
+        为 X99 主板集真正中英双语、全动态睿频与三路负压、隐藏菜单、原生 ReBAR 和安全刷写于一体，下载前即可精确核对你的硬件方案。
+      </p>
+
+      <form id="hero-board-search" class="relative mt-9 w-full max-w-2xl text-left" role="search">
+        <label for="hero-board-input" class="sr-only">搜索主板型号、品牌或 $FID</label>
+        <div class="hero-search theme-control flex items-center border border-[var(--border-strong)] bg-[var(--bg-surface)] p-1.5 shadow-sm transition-colors">
+          <svg class="ml-3 h-5 w-5 shrink-0 text-[var(--text-muted)]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+            <circle cx="11" cy="11" r="7"></circle>
+            <path d="m20 20-3.5-3.5"></path>
+          </svg>
+          <input
+            id="hero-board-input"
+            type="search"
+            autocomplete="off"
+            placeholder="输入主板型号、品牌或 $FID 秒查固件，如 TF V3R / X9MP2009 / AD3 / DD41..."
+            class="min-w-0 flex-1 bg-transparent px-3 py-3 text-sm text-[var(--text-primary)] outline-none placeholder:text-[var(--text-muted)] sm:text-base"
+            aria-controls="hero-board-results"
+            aria-expanded="false"
+          />
+          <kbd class="theme-control mr-2 hidden shrink-0 border border-[var(--border-subtle)] bg-[var(--bg-elevated)] px-2 py-1 font-mono text-[10px] text-[var(--text-muted)] md:inline-block">Enter</kbd>
+          <button type="submit" class="btn-primary inline-flex shrink-0 cursor-pointer items-center justify-center px-3.5 py-2.5 text-xs sm:px-4 sm:text-sm">
+            <span class="hidden sm:inline">在固件库筛选</span><span class="sm:hidden">查找</span> <span class="ml-1" aria-hidden="true">→</span>
+          </button>
         </div>
+        <div
+          id="hero-board-results"
+          class="surface-card absolute left-0 right-0 top-[calc(100%+0.5rem)] z-30 hidden max-h-96 overflow-y-auto p-1.5 shadow-xl"
+          role="listbox"
+          aria-label="匹配的主板固件"
+        ></div>
+        <p class="mt-2.5 px-1 text-[11px] leading-5 text-[var(--text-muted)]">
+          输入即显示直接匹配；按 Enter 可在完整固件库中继续组合筛选。
+        </p>
+      </form>
+
+      <div class="mt-7 flex flex-wrap items-center justify-center gap-3">
+        <a href="/boards/" class="btn-primary inline-flex items-center justify-center px-5 py-3 text-sm">
+          浏览 {totalSuites} 套固件库 <span class="ml-2" aria-hidden="true">→</span>
+        </a>
+        <a href="/guides/" class="btn-secondary inline-flex items-center justify-center px-5 py-3 text-sm">
+          3 分钟防变砖教程 <span class="ml-2" aria-hidden="true">→</span>
+        </a>
+        <a href="/changelog/" class="px-2 py-3 text-sm font-medium text-[var(--text-secondary)] transition-colors hover:text-[var(--text-primary)]">查看更新公告 →</a>
+        <a href={snowModRepoUrl} target="_blank" rel="noopener noreferrer" class="px-2 py-3 text-sm font-medium text-[var(--text-secondary)] transition-colors hover:text-[var(--text-primary)]">GitHub ↗</a>
       </div>
-      <span class="ml-[4.7rem] shrink-0 text-xs font-semibold text-[var(--accent-cyan)] sm:ml-0">
-        查看更新日志 <span aria-hidden="true">→</span>
-      </span>
-    </a>
 
-    <!-- Snow X99 旗舰 Hero + Bento 统计 -->
-    <section class="grid grid-cols-1 gap-5 lg:grid-cols-12" aria-labelledby="snowmod-hero-title">
-      <div class="snow-hero surface-card relative overflow-hidden rounded-2xl p-6 sm:p-9 lg:col-span-8">
-        <div class="relative z-10 flex h-full flex-col justify-between gap-8">
-          <div>
-            <div class="flex flex-wrap items-center gap-2.5">
-              <span class="rounded-full border border-[var(--accent-amber)]/35 bg-[var(--accent-amber-soft)] px-3 py-1 font-mono text-[11px] font-semibold uppercase tracking-wider text-[var(--accent-amber)]">
-                SnowMod v5 · 旗舰固件计划
-              </span>
-              <span class="font-mono text-[11px] tracking-wide text-[var(--text-muted)]">
-                snow930 / 个人技术门户
-              </span>
+      <div class="mt-12 flex w-full flex-col divide-y divide-[var(--border-subtle)] border-y border-[var(--border-subtle)] sm:flex-row sm:divide-x sm:divide-y-0">
+        {
+          metrics.map((metric) => (
+            <div class="flex flex-1 items-center justify-between gap-3 px-4 py-4 sm:flex-col sm:gap-1 sm:py-5">
+              <strong class="font-mono text-sm font-semibold text-[var(--text-primary)] sm:text-base">{metric.value}</strong>
+              <span class="text-[11px] text-[var(--text-muted)]">{metric.label}</span>
             </div>
+          ))
+        }
+      </div>
+    </section>
 
-            <h1
-              id="snowmod-hero-title"
-              class="mt-6 max-w-2xl text-4xl font-extrabold leading-[1.12] tracking-tight text-[var(--text-primary)] sm:text-5xl lg:text-[3.35rem]"
-            >
-              Snow X99<br />
-              <span class="hero-title-accent">定制 BIOS</span>
-            </h1>
-            <p class="mt-5 max-w-2xl text-base leading-relaxed text-[var(--text-secondary)] sm:text-lg">
-              面向 10 个品牌、38 款 X99 主板的开源定制固件。不只是解锁几个选项，而是从双语显示、全动态睿频到原生 ReBAR 的系统性重塑。
-            </p>
+    <div class="space-y-16 pb-16 sm:space-y-20 sm:pb-20">
+      <section aria-labelledby="core-features-title">
+        <div class="mb-6 flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
+          <div>
+            <p class="font-mono text-xs uppercase tracking-[0.16em] text-[var(--accent-primary)]">SnowMod v5 / Architecture</p>
+            <h2 id="core-features-title" class="mt-2 text-2xl font-bold tracking-tight text-[var(--text-primary)] sm:text-3xl">五项底层重塑，不止于解锁</h2>
+            <p class="mt-2 text-sm text-[var(--text-secondary)]">可用性、性能与刷写安全，统一在这张硬件规格表里。</p>
+          </div>
+          <a href="/changelog/" class="text-sm font-medium text-[var(--text-secondary)] hover:text-[var(--accent-primary)]">了解 v5 架构 →</a>
+        </div>
+        <div class="surface-card grid grid-cols-1 gap-px overflow-hidden bg-[var(--border-subtle)] sm:grid-cols-2 lg:grid-cols-5">
+          {
+            coreFeatures.map((feature) => (
+              <article class="flex min-h-60 flex-col bg-[var(--bg-surface)] p-5">
+                <div class="flex items-center justify-between">
+                  <span class="font-mono text-xs font-semibold tracking-wider text-[var(--accent-primary)]">{feature.number}</span>
+                  <span class="h-px w-8 bg-[var(--border-strong)]" aria-hidden="true"></span>
+                </div>
+                <h3 class="mt-7 break-words font-mono text-sm font-bold leading-snug text-[var(--text-primary)]">{feature.title}</h3>
+                <p class="mt-2 text-sm font-semibold leading-snug text-[var(--text-primary)]">{feature.subtitle}</p>
+                <p class="mt-3 text-xs leading-6 text-[var(--text-secondary)]">{feature.description}</p>
+              </article>
+            ))
+          }
+        </div>
+      </section>
 
-            <div class="mt-6 flex flex-wrap gap-2" aria-label="SnowMod 核心能力">
+      <section aria-labelledby="latest-releases-title">
+        <div class="mb-6 flex items-end justify-between gap-4">
+          <div>
+            <p class="font-mono text-xs uppercase tracking-[0.16em] text-[var(--accent-primary)]">Firmware releases</p>
+            <h2 id="latest-releases-title" class="mt-2 text-2xl font-bold tracking-tight text-[var(--text-primary)]">
+              {latestReleases.length > 0 ? '最新固件发布' : '推荐固件方案'}
+            </h2>
+            <p class="mt-2 text-sm text-[var(--text-secondary)]">日期、版本与主板一一对应，减少下载前的信息噪音。</p>
+          </div>
+          <a href="/changelog/" class="shrink-0 text-sm font-medium text-[var(--text-secondary)] hover:text-[var(--accent-primary)]">全部更新 →</a>
+        </div>
+
+        <div class="surface-card divide-y divide-[var(--border-subtle)] overflow-hidden">
+          {
+            latestReleases.length > 0
+              ? latestReleases.map((release) => (
+                  <a
+                    href={release.boardSlug ? `/boards/${release.boardSlug}/` : '/changelog/'}
+                    class="group grid gap-2 px-4 py-4 transition-colors hover:bg-[var(--bg-elevated)] sm:grid-cols-[7rem_6.5rem_minmax(0,1fr)_auto] sm:items-center sm:gap-4 sm:px-5"
+                  >
+                    <time datetime={release.publishedAt} class="font-mono text-[11px] text-[var(--text-muted)]">{formatReleaseDate(release.publishedAt)}</time>
+                    <span class="w-fit font-mono text-xs font-semibold text-[var(--accent-primary)]">{release.tagName}</span>
+                    <span class="min-w-0">
+                      <strong class="block truncate text-sm font-semibold text-[var(--text-primary)] group-hover:text-[var(--accent-primary)]">{release.name || 'SnowMod 固件更新'}</strong>
+                      <span class="mt-1 block truncate text-xs text-[var(--text-muted)]">{release.assets.length} 个发布附件{release.totalDownloads > 0 ? ` · ${formatCount(release.totalDownloads)} 次下载` : ''}</span>
+                    </span>
+                    <span class="text-xs text-[var(--text-secondary)] sm:text-right">{release.boardTitle || '查看发布'} →</span>
+                  </a>
+                ))
+              : fallbackBoards.map((board) => (
+                  <a href={`/boards/${board.slug}/`} class="group grid gap-2 px-4 py-4 transition-colors hover:bg-[var(--bg-elevated)] sm:grid-cols-[7rem_6.5rem_minmax(0,1fr)_auto] sm:items-center sm:gap-4 sm:px-5">
+                    <span class="font-mono text-[11px] text-[var(--text-muted)]">{board.isRecommended ? '推荐方案' : '固件索引'}</span>
+                    <span class="w-fit font-mono text-xs font-semibold text-[var(--accent-primary)]">{board.releaseTag || board.fid || 'SnowMod'}</span>
+                    <span class="min-w-0">
+                      <strong class="block truncate text-sm font-semibold text-[var(--text-primary)] group-hover:text-[var(--accent-primary)]">{board.brand} {board.model}</strong>
+                      <span class="mt-1 block truncate text-xs text-[var(--text-muted)]">{board.memoryType} · {board.socketType} · {board.rebarType} ReBAR</span>
+                    </span>
+                    <span class="text-xs text-[var(--text-secondary)] sm:text-right">{board.statusLabel} →</span>
+                  </a>
+                ))
+          }
+        </div>
+      </section>
+
+      <section aria-labelledby="guides-title">
+        <div class="mb-6 flex items-end justify-between gap-4">
+          <div>
+            <p class="font-mono text-xs uppercase tracking-[0.16em] text-[var(--accent-primary)]">Safe flashing / 4 steps</p>
+            <h2 id="guides-title" class="mt-2 text-2xl font-bold tracking-tight text-[var(--text-primary)]">从核对到刷写，四步稳步上手</h2>
+            <p class="mt-2 text-sm text-[var(--text-secondary)]">先确认型号与基底，再选择流程；任何刷写操作前都务必备份原 BIOS。</p>
+          </div>
+          <a href="/guides/" class="shrink-0 text-sm font-medium text-[var(--text-secondary)] hover:text-[var(--accent-primary)]">全部教程 →</a>
+        </div>
+        <div class="surface-card grid gap-px overflow-hidden bg-[var(--border-subtle)] sm:grid-cols-2 lg:grid-cols-4">
+          {
+            guides.map((guide, index) => (
+              <a href={`/guides/${guide.id}/`} class="group flex min-h-44 flex-col bg-[var(--bg-surface)] p-5 transition-colors hover:bg-[var(--bg-elevated)]">
+                <div class="flex items-center justify-between gap-3">
+                  <span class="theme-pill bg-[var(--bg-elevated)] px-2.5 py-1 text-[10px] font-semibold text-[var(--text-secondary)]">{guide.data.badge}</span>
+                  <span class="font-mono text-xs text-[var(--accent-primary)]">{String(index + 1).padStart(2, '0')}</span>
+                </div>
+                <h3 class="mt-5 text-sm font-bold leading-snug text-[var(--text-primary)] group-hover:text-[var(--accent-primary)]">{guide.data.title}</h3>
+                <span class="mt-auto pt-5 text-[11px] text-[var(--text-muted)]">{guide.data.readTime} · 开始阅读 →</span>
+              </a>
+            ))
+          }
+        </div>
+      </section>
+
+      <section class="border-t border-[var(--border-subtle)] pt-14" aria-labelledby="portal-title">
+        <div class="mb-7 flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
+          <div>
+            <p class="font-mono text-xs uppercase tracking-[0.16em] text-[var(--accent-primary)]">snow930 / Personal tech portal</p>
+            <h2 id="portal-title" class="mt-2 text-2xl font-bold tracking-tight text-[var(--text-primary)]">不止 BIOS，继续探索技术实战</h2>
+            <p class="mt-2 max-w-2xl text-sm leading-7 text-[var(--text-secondary)]">记录 X99、AMD ROCm 本地大模型、TVBoxNG 与效率插件的真实配置和排坑经验。</p>
+          </div>
+          <a href="/about/" class="shrink-0 text-sm font-medium text-[var(--text-secondary)] hover:text-[var(--text-primary)]">关于 snow930 →</a>
+        </div>
+
+        <div class="grid gap-10 lg:grid-cols-2 lg:gap-8">
+          <div>
+            <div class="mb-4 flex items-center justify-between border-b border-[var(--border-subtle)] pb-3">
+              <h3 class="text-sm font-semibold text-[var(--text-primary)]">最新实战文章</h3>
+              <a href="/blog/" class="text-xs font-medium text-[var(--text-secondary)] hover:text-[var(--accent-primary)]">进入专栏 →</a>
+            </div>
+            <div class="grid gap-4">
               {
-                heroBadges.map((badge) => (
-                  <span class="rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-elevated)]/85 px-3 py-2 text-xs backdrop-blur-sm">
-                    <strong class="font-semibold text-[var(--text-primary)]">{badge.title}</strong>
-                    <span class="mx-1.5 text-[var(--border-strong)]" aria-hidden="true">·</span>
-                    <span class="text-[var(--text-secondary)]">{badge.detail}</span>
-                  </span>
+                latestPosts.map((post) => (
+                  <PostCard
+                    slug={post.id}
+                    title={post.data.title}
+                    description={post.data.description}
+                    pubDate={post.data.pubDate}
+                    category={post.data.category}
+                    tags={post.data.tags}
+                  />
                 ))
               }
             </div>
           </div>
-
-          <div class="flex flex-wrap items-center gap-3">
-            <a
-              href="/boards/"
-              class="inline-flex items-center justify-center gap-2 rounded-lg bg-[var(--accent-cyan)] px-5 py-3 text-sm font-bold text-slate-950 shadow-lg shadow-cyan-950/20 transition-opacity hover:opacity-90"
-            >
-              查找主板固件（{totalSuites} 套） <span aria-hidden="true">→</span>
-            </a>
-            <a
-              href="/guides/"
-              class="inline-flex items-center justify-center rounded-lg border border-[var(--border-strong)] bg-[var(--bg-elevated)] px-4 py-3 text-sm font-semibold text-[var(--text-primary)] transition-colors hover:border-[var(--accent-cyan)]"
-            >
-              新手防变砖教程
-            </a>
-            <a
-              href="/changelog/"
-              class="inline-flex items-center justify-center rounded-lg border border-[var(--border-subtle)] px-4 py-3 text-sm font-semibold text-[var(--text-secondary)] transition-colors hover:border-[var(--border-strong)] hover:text-[var(--text-primary)]"
-            >
-              更新公告
-            </a>
-            <a
-              href={snowModRepoUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              class="inline-flex items-center justify-center gap-1.5 px-3 py-3 text-sm font-semibold text-[var(--text-secondary)] transition-colors hover:text-[var(--text-primary)]"
-            >
-              GitHub <span aria-hidden="true">↗</span>
-            </a>
-          </div>
-        </div>
-      </div>
-
-      <aside class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:col-span-4 lg:grid-cols-1" aria-label="SnowMod 数据总览">
-        <div class="surface-card rounded-2xl p-5 sm:col-span-2 lg:col-span-1">
-          <div class="flex items-center justify-between gap-3">
-            <p class="font-mono text-xs uppercase tracking-wider text-[var(--accent-cyan)]">固件覆盖</p>
-            <span class="text-[11px] text-[var(--text-muted)]">持续扩充兼容阵容</span>
-          </div>
-          <div class="mt-4 grid grid-cols-3 divide-x divide-[var(--border-subtle)] text-center">
-            <div>
-              <strong class="block font-mono text-2xl font-bold text-[var(--text-primary)]">{totalBrands}</strong>
-              <span class="mt-1 block text-xs text-[var(--text-muted)]">品牌</span>
+          <div>
+            <div class="mb-4 flex items-center justify-between border-b border-[var(--border-subtle)] pb-3">
+              <h3 class="text-sm font-semibold text-[var(--text-primary)]">精选项目</h3>
+              <a href="/projects/" class="text-xs font-medium text-[var(--text-secondary)] hover:text-[var(--accent-primary)]">全部项目 →</a>
             </div>
-            <div>
-              <strong class="block font-mono text-2xl font-bold text-[var(--text-primary)]">{totalBoards}</strong>
-              <span class="mt-1 block text-xs text-[var(--text-muted)]">主板</span>
-            </div>
-            <div>
-              <strong class="block font-mono text-2xl font-bold text-[var(--accent-cyan)]">{totalSuites}</strong>
-              <span class="mt-1 block text-xs text-[var(--text-muted)]">方案</span>
+            <div class="grid gap-4">
+              {featuredProjects.map((project) => <ProjectCard project={project} />)}
             </div>
           </div>
         </div>
+      </section>
 
-        <div class="surface-card rounded-2xl p-5">
-          <p class="text-xs font-semibold text-[var(--text-secondary)]">验证进度</p>
-          <div class="mt-3 grid grid-cols-3 gap-2 text-center">
-            <div class="rounded-lg bg-[var(--accent-emerald-soft)] px-1.5 py-2.5">
-              <strong class="block font-mono text-lg text-[var(--accent-emerald)]">{stats.verifiedCount}</strong>
-              <span class="mt-0.5 block text-[11px] text-[var(--text-secondary)]">已验证</span>
-            </div>
-            <div class="rounded-lg bg-[var(--bg-elevated)] px-1.5 py-2.5">
-              <strong class="block font-mono text-lg text-[var(--text-primary)]">{stats.communityCount}</strong>
-              <span class="mt-0.5 block text-[11px] text-[var(--text-secondary)]">社区反馈</span>
-            </div>
-            <div class="rounded-lg bg-[var(--accent-amber-soft)] px-1.5 py-2.5">
-              <strong class="block font-mono text-lg text-[var(--accent-amber)]">{stats.untestedCount}</strong>
-              <span class="mt-0.5 block text-[11px] text-[var(--text-secondary)]">待实测</span>
-            </div>
+      <section class="surface-card p-6 sm:p-8" aria-labelledby="community-title">
+        <div class="grid grid-cols-1 gap-6 md:grid-cols-[1fr_auto] md:items-center">
+          <div>
+            <p class="font-mono text-xs uppercase tracking-[0.16em] text-[var(--accent-primary)]">Community / Field reports</p>
+            <h2 id="community-title" class="mt-2 text-xl font-bold text-[var(--text-primary)] sm:text-2xl">带上配置与实测，来同好社区交流</h2>
+            <p class="mt-3 max-w-2xl text-sm leading-7 text-[var(--text-secondary)]">分享固件配置、跑分截图与排查日志；X99 刷写、ROCm 部署和 TVBoxNG 适配都欢迎讨论。</p>
           </div>
-          <div class="mt-4 grid grid-cols-2 gap-3 border-t border-[var(--border-subtle)] pt-4">
-            <a href={snowModRepoUrl} target="_blank" rel="noopener noreferrer" class="group">
-              <span class="block text-[11px] text-[var(--text-muted)]">GitHub 星标</span>
-              <strong class="mt-1 block truncate text-sm text-[var(--text-primary)] group-hover:text-[var(--accent-amber)]">
-                {stats.stars > 0 ? formatCount(stats.stars) : '期待你的首星'}
-              </strong>
-            </a>
-            <div>
-              <span class="block text-[11px] text-[var(--text-muted)]">累计下载</span>
-              <strong class="mt-1 block truncate text-sm text-[var(--text-primary)]">
-                {stats.totalDownloads > 0 ? formatCount(stats.totalDownloads) : '下载统计准备中'}
-              </strong>
-            </div>
+          <div class="flex flex-wrap gap-3 md:justify-end">
+            <a href="/community/" class="btn-primary inline-flex items-center justify-center px-5 py-3 text-sm">进入同好社区 →</a>
+            <a href={SITE.newDiscussionUrl} target="_blank" rel="noopener noreferrer" class="btn-secondary inline-flex items-center justify-center px-4 py-3 text-sm">发帖传附件 ↗</a>
           </div>
         </div>
-
-        <div class="surface-card rounded-2xl p-5">
-          <div class="flex items-center justify-between">
-            <p class="text-xs font-semibold text-[var(--text-secondary)]">3 步上手</p>
-            <a href="/guides/" class="text-[11px] font-medium text-[var(--accent-cyan)] hover:underline">详细教程 →</a>
-          </div>
-          <ol class="mt-3 space-y-2.5">
-            {
-              ['按品牌与型号选择主板', '核对基底、内存与刷写容量', '备份原 BIOS 后按教程刷写'].map((step, index) => (
-                <li class="flex items-center gap-2.5 text-xs text-[var(--text-secondary)]">
-                  <span class="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-[var(--accent-cyan-soft)] font-mono text-[10px] font-bold text-[var(--accent-cyan)]">
-                    {index + 1}
-                  </span>
-                  {step}
-                </li>
-              ))
-            }
-          </ol>
-        </div>
-      </aside>
-    </section>
-
-    <!-- SnowMod v5 核心特性 -->
-    <section class="space-y-5" aria-labelledby="core-features-title">
-      <div class="flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
-        <div>
-          <p class="font-mono text-xs uppercase tracking-wider text-[var(--accent-amber)]">SnowMod v5 · 架构核心</p>
-          <h2 id="core-features-title" class="mt-2 text-2xl font-bold tracking-tight text-[var(--text-primary)] sm:text-3xl">
-            五项底层重塑，不止于解锁
-          </h2>
-          <p class="mt-2 text-sm leading-relaxed text-[var(--text-secondary)]">
-            每一项修改都围绕可用性、性能与刷写安全展开
-          </p>
-        </div>
-        <a href="/changelog/" class="shrink-0 text-sm font-medium text-[var(--accent-cyan)] hover:underline underline-offset-4">
-          了解 v5 架构 →
-        </a>
-      </div>
-
-      <div class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-5">
-        {
-          coreFeatures.map((feature) => (
-            <article class="surface-card surface-card-interactive group flex min-h-64 flex-col rounded-xl p-5">
-              <div class="flex items-center justify-between">
-                <span class={`feature-number feature-number-${feature.accent}`}>{feature.number}</span>
-                <span class="h-px w-8 bg-[var(--border-strong)] transition-all group-hover:w-12 group-hover:bg-[var(--accent-cyan)]" aria-hidden="true"></span>
-              </div>
-              <h3 class="mt-6 break-words font-mono text-sm font-bold leading-snug text-[var(--text-primary)]">
-                {feature.title}
-              </h3>
-              <p class="mt-2 text-sm font-semibold leading-snug text-[var(--text-primary)]">{feature.subtitle}</p>
-              <p class="mt-3 text-xs leading-relaxed text-[var(--text-secondary)]">{feature.description}</p>
-            </article>
-          ))
-        }
-      </div>
-    </section>
-
-    <!-- 最新 Release；无 Release 时回退到推荐主板 -->
-    <section class="space-y-5" aria-labelledby="latest-releases-title">
-      <div class="flex items-end justify-between gap-4">
-        <div>
-          <p class="font-mono text-xs uppercase tracking-wider text-[var(--accent-cyan)]">固件发布</p>
-          <h2 id="latest-releases-title" class="mt-2 text-2xl font-bold tracking-tight text-[var(--text-primary)]">
-            {latestReleases.length > 0 ? '最新固件发布' : '推荐固件方案'}
-          </h2>
-          <p class="mt-2 text-sm text-[var(--text-secondary)]">
-            {latestReleases.length > 0 ? '追踪各主板最新版本、发布日期与附件下载情况' : '优先展示推荐方案，按主板进入对应固件详情'}
-          </p>
-        </div>
-        <div class="flex shrink-0 flex-col items-end gap-1.5 text-sm font-medium sm:flex-row sm:gap-4">
-          <a href="/changelog/" class="text-[var(--accent-cyan)] hover:underline underline-offset-4">更新日志 →</a>
-          <a href="/boards/" class="hidden text-[var(--text-secondary)] hover:text-[var(--text-primary)] sm:inline">全部主板 →</a>
-        </div>
-      </div>
-
-      {
-        latestReleases.length > 0 ? (
-          <div class="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
-            {latestReleases.map((release) => (
-              <article class="surface-card surface-card-interactive group flex h-full flex-col rounded-xl p-5">
-                <a
-                  href={release.boardSlug ? `/boards/${release.boardSlug}/` : '/changelog/'}
-                  class="flex h-full flex-col"
-                >
-                  <div class="flex items-center justify-between gap-3">
-                    <span class="rounded-md bg-[var(--accent-cyan-soft)] px-2.5 py-1 font-mono text-xs font-semibold text-[var(--accent-cyan)]">
-                      {release.tagName}
-                    </span>
-                    <time datetime={release.publishedAt} class="font-mono text-[11px] text-[var(--text-muted)]">
-                      {formatReleaseDate(release.publishedAt)}
-                    </time>
-                  </div>
-                  <h3 class="mt-4 text-base font-bold leading-snug text-[var(--text-primary)] transition-colors group-hover:text-[var(--accent-cyan)]">
-                    {release.name || release.boardTitle || 'SnowMod 固件更新'}
-                  </h3>
-                  <p class="mb-5 mt-2 line-clamp-2 text-sm leading-relaxed text-[var(--text-secondary)]">
-                    {release.boardTitle || 'Snow X99 系列定制 BIOS'}
-                  </p>
-                  <div class="mt-auto flex items-center justify-between gap-3 border-t border-[var(--border-subtle)] pt-4 text-[11px] text-[var(--text-muted)]">
-                    <span>{release.assets.length} 个发布附件</span>
-                    <span>{release.totalDownloads > 0 ? `${formatCount(release.totalDownloads)} 次下载` : '下载统计中'}</span>
-                  </div>
-                </a>
-              </article>
-            ))}
-          </div>
-        ) : fallbackBoards.length > 0 ? (
-          <div class="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
-            {fallbackBoards.map((board) => (
-              <article class="surface-card surface-card-interactive group flex h-full flex-col rounded-xl p-5">
-                <a href={`/boards/${board.slug}/`} class="flex h-full flex-col">
-                  <div class="flex flex-wrap items-center justify-between gap-2">
-                    <div class="flex items-center gap-2">
-                      {board.isRecommended && (
-                        <span class="rounded-md bg-[var(--accent-amber-soft)] px-2 py-1 text-[11px] font-semibold text-[var(--accent-amber)]">推荐</span>
-                      )}
-                      <span class="rounded-md bg-[var(--bg-elevated)] px-2 py-1 text-[11px] text-[var(--text-secondary)]">{board.statusLabel}</span>
-                    </div>
-                    {board.releaseTag && <span class="font-mono text-[11px] text-[var(--accent-cyan)]">{board.releaseTag}</span>}
-                  </div>
-                  <h3 class="mt-4 text-base font-bold leading-snug text-[var(--text-primary)] transition-colors group-hover:text-[var(--accent-cyan)]">
-                    {board.brand} {board.model}
-                  </h3>
-                  <p class="mt-2 line-clamp-2 text-sm leading-relaxed text-[var(--text-secondary)]">{board.subtitle}</p>
-                  <div class="my-4 flex flex-wrap gap-1.5">
-                    {[board.memoryType, board.socketType, board.rebarType].filter(Boolean).map((item) => (
-                      <span class="rounded bg-[var(--bg-elevated)] px-2 py-1 font-mono text-[10px] text-[var(--text-muted)]">{item}</span>
-                    ))}
-                  </div>
-                  <span class="mt-auto block border-t border-[var(--border-subtle)] pt-4 text-xs font-semibold text-[var(--accent-cyan)]">
-                    查看固件方案 →
-                  </span>
-                </a>
-              </article>
-            ))}
-          </div>
-        ) : (
-          <div class="surface-card rounded-xl p-8 text-center">
-            <p class="text-sm text-[var(--text-secondary)]">固件索引正在整理，请先在更新日志中查看最新进展。</p>
-            <a href="/changelog/" class="mt-3 inline-block text-sm font-semibold text-[var(--accent-cyan)]">前往更新日志 →</a>
-          </div>
-        )
-      }
-    </section>
-
-    <!-- 刷写教程 -->
-    <section class="space-y-5" aria-labelledby="guides-title">
-      <div class="flex items-end justify-between gap-4">
-        <div>
-          <p class="font-mono text-xs uppercase tracking-wider text-[var(--accent-emerald)]">刷写指南</p>
-          <h2 id="guides-title" class="mt-2 text-2xl font-bold tracking-tight text-[var(--text-primary)]">从备份到刷写，按教程稳步操作</h2>
-          <p class="mt-2 text-sm text-[var(--text-secondary)]">先确认型号与基底，再选择对应流程；刷写前务必备份原 BIOS</p>
-        </div>
-        <a href="/guides/" class="shrink-0 text-sm font-medium text-[var(--accent-cyan)] hover:underline underline-offset-4">全部教程 →</a>
-      </div>
-
-      {
-        guides.length > 0 ? (
-          <div class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
-            {guides.map((guide, index) => (
-              <article class="surface-card surface-card-interactive group h-full rounded-xl p-5">
-                <a href={`/guides/${guide.id}/`} class="flex h-full flex-col">
-                  <div class="flex items-center justify-between gap-3">
-                    <span class="rounded-md bg-[var(--accent-emerald-soft)] px-2.5 py-1 text-[11px] font-semibold text-[var(--accent-emerald)]">
-                      {guide.data.badge}
-                    </span>
-                    <span class="font-mono text-xs text-[var(--text-muted)]">{String(index + 1).padStart(2, '0')}</span>
-                  </div>
-                  <h3 class="mt-5 text-base font-bold leading-snug text-[var(--text-primary)] transition-colors group-hover:text-[var(--accent-cyan)]">
-                    {guide.data.title}
-                  </h3>
-                  <p class="mb-5 mt-3 line-clamp-3 text-sm leading-relaxed text-[var(--text-secondary)]">{guide.data.description}</p>
-                  <div class="mt-auto flex items-center justify-between gap-3 border-t border-[var(--border-subtle)] pt-4 text-xs">
-                    <span class="text-[var(--text-muted)]">{guide.data.readTime}</span>
-                    <span class="font-semibold text-[var(--accent-cyan)]">开始阅读 →</span>
-                  </div>
-                </a>
-              </article>
-            ))}
-          </div>
-        ) : (
-          <div class="surface-card rounded-xl p-8 text-center text-sm text-[var(--text-secondary)]">
-            教程正在整理中，刷写前请先查阅更新日志并备份原 BIOS。
-          </div>
-        )
-      }
-    </section>
-
-    <!-- 保留个人技术门户：五大分区 -->
-    <section class="space-y-5 border-t border-[var(--border-subtle)] pt-12" aria-labelledby="portal-title">
-      <div class="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
-        <div>
-          <p class="font-mono text-xs uppercase tracking-wider text-[var(--accent-cyan)]">snow930 / 个人技术门户</p>
-          <h2 id="portal-title" class="mt-2 text-2xl font-bold tracking-tight text-[var(--text-primary)]">不止 BIOS，继续探索个人技术门户</h2>
-          <p class="mt-2 max-w-2xl text-sm leading-relaxed text-[var(--text-secondary)]">
-            这里同样记录 X99 + AMD ROCm 本地大模型、TVBoxNG、效率插件与日常折腾，欢迎交流配置、跑分与排坑经验。
-          </p>
-        </div>
-        <a href="/about/" class="shrink-0 text-sm font-medium text-[var(--text-secondary)] hover:text-[var(--text-primary)]">关于 snow930 →</a>
-      </div>
-
-      <div class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-5">
-        {
-          CATEGORY_LIST.map((category) => (
-            <a
-              href={`/blog/?category=${category.id}`}
-              class="surface-card surface-card-interactive flex flex-col justify-between gap-4 rounded-xl p-4"
-            >
-              <div class="space-y-2">
-                <div class="flex items-center justify-between gap-2">
-                  <span class="text-sm font-bold text-[var(--text-primary)]">{category.name}</span>
-                  <span class="font-mono text-[11px] text-[var(--text-muted)]">{postCountByCategory[category.id] ?? 0} 篇</span>
-                </div>
-                <p class="line-clamp-3 text-xs leading-relaxed text-[var(--text-secondary)]">{category.description}</p>
-              </div>
-              <span class="font-mono text-[11px] text-[var(--accent-cyan)]">查看分区 →</span>
-            </a>
-          ))
-        }
-      </div>
-    </section>
-
-    <!-- 最新博客 -->
-    <section class="space-y-5" aria-labelledby="latest-posts-title">
-      <div class="flex items-end justify-between gap-4">
-        <div>
-          <h2 id="latest-posts-title" class="text-2xl font-bold tracking-tight text-[var(--text-primary)]">最新实战文章</h2>
-          <p class="mt-2 text-sm text-[var(--text-secondary)]">硬件、模型与插件的真实测试记录，支持站内全文检索与 RSS 订阅</p>
-        </div>
-        <a href="/blog/" class="shrink-0 text-sm font-medium text-[var(--accent-cyan)] hover:underline underline-offset-4">进入专栏 →</a>
-      </div>
-      <div class="grid grid-cols-1 gap-4 md:grid-cols-2">
-        {
-          latestPosts.map((post) => (
-            <PostCard
-              slug={post.id}
-              title={post.data.title}
-              description={post.data.description}
-              pubDate={post.data.pubDate}
-              category={post.data.category}
-              tags={post.data.tags}
-            />
-          ))
-        }
-      </div>
-    </section>
-
-    <!-- 精选项目 -->
-    <section class="space-y-5" aria-labelledby="featured-projects-title">
-      <div class="flex items-end justify-between gap-4">
-        <div>
-          <h2 id="featured-projects-title" class="text-2xl font-bold tracking-tight text-[var(--text-primary)]">精选项目作品集</h2>
-          <p class="mt-2 text-sm text-[var(--text-secondary)]">开源仓库与重点私有项目实践，构建期同步 GitHub 元数据</p>
-        </div>
-        <a href="/projects/" class="shrink-0 text-sm font-medium text-[var(--accent-cyan)] hover:underline underline-offset-4">全部项目 →</a>
-      </div>
-      <div class="grid grid-cols-1 gap-5 md:grid-cols-2">
-        {featuredProjects.map((project) => <ProjectCard project={project} />)}
-      </div>
-    </section>
-
-    <!-- 社区入口 -->
-    <section class="community-panel surface-card relative overflow-hidden rounded-2xl p-6 sm:p-8" aria-labelledby="community-title">
-      <div class="relative z-10 grid grid-cols-1 gap-6 md:grid-cols-[1fr_auto] md:items-center">
-        <div>
-          <p class="font-mono text-xs uppercase tracking-wider text-[var(--accent-amber)]">同好社区 · 交流讨论</p>
-          <h2 id="community-title" class="mt-2 text-xl font-bold text-[var(--text-primary)] sm:text-2xl">带上你的配置与实测，来同好社区交流</h2>
-          <p class="mt-3 max-w-2xl text-sm leading-relaxed text-[var(--text-secondary)]">
-            支持站内免登录留言晒图，也可通过 GitHub Discussions 上传固件配置、跑分截图与排查日志。无论是 X99 刷写、ROCm 部署还是 TVBoxNG 适配，都欢迎分享经验。
-          </p>
-        </div>
-        <div class="flex flex-wrap gap-3 md:justify-end">
-          <a href="/community/" class="inline-flex items-center justify-center rounded-lg bg-[var(--accent-cyan)] px-5 py-3 text-sm font-bold text-slate-950 transition-opacity hover:opacity-90">
-            进入同好社区 →
-          </a>
-          <a
-            href={SITE.newDiscussionUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            class="inline-flex items-center justify-center rounded-lg border border-[var(--border-strong)] bg-[var(--bg-elevated)] px-4 py-3 text-sm font-semibold text-[var(--text-primary)] transition-colors hover:border-[var(--accent-amber)]"
-          >
-            发帖传附件 ↗
-          </a>
-        </div>
-      </div>
-    </section>
+      </section>
+    </div>
   </div>
+
+  <script id="hero-boards-data" type="application/json" set:html={serializedHeroBoards}></script>
+  <script>
+    interface HeroBoard {
+      slug: string;
+      brand: string;
+      model: string;
+      fid: string;
+      rebarType: string;
+      status: string;
+      statusLabel: string;
+      imagesText: string;
+      memoryType: string;
+      socketType: string;
+    }
+
+    const heroBoards = JSON.parse(document.getElementById('hero-boards-data')?.textContent || '[]') as HeroBoard[];
+    const heroForm = document.getElementById('hero-board-search') as HTMLFormElement | null;
+    const heroInput = document.getElementById('hero-board-input') as HTMLInputElement | null;
+    const heroResults = document.getElementById('hero-board-results');
+
+    function hideHeroResults() {
+      heroResults?.classList.add('hidden');
+      heroInput?.setAttribute('aria-expanded', 'false');
+    }
+
+    function renderHeroResults() {
+      if (!heroInput || !heroResults) return;
+      const query = heroInput.value.trim().toLowerCase();
+      if (!query) {
+        hideHeroResults();
+        return;
+      }
+      const matches = heroBoards.filter((board) =>
+        [board.brand, board.model, board.fid, board.imagesText, board.memoryType, board.socketType, board.rebarType, board.statusLabel]
+          .join(' ')
+          .toLowerCase()
+          .includes(query)
+      ).slice(0, 6);
+
+      heroResults.replaceChildren();
+      if (matches.length === 0) {
+        const empty = document.createElement('div');
+        empty.className = 'px-4 py-5 text-center text-xs leading-6 text-[var(--text-secondary)]';
+        empty.textContent = '没有直接匹配的主板，按 Enter 在完整固件库中筛选。';
+        heroResults.append(empty);
+      } else {
+        matches.forEach((board) => {
+          const link = document.createElement('a');
+          link.href = `/boards/${board.slug}/`;
+          link.setAttribute('role', 'option');
+          link.setAttribute('aria-selected', 'false');
+          link.className = 'theme-control flex items-center gap-3 px-3 py-3 transition-colors hover:bg-[var(--bg-elevated)]';
+
+          const dot = document.createElement('span');
+          const statusColor = board.status === 'verified'
+            ? 'bg-[var(--accent-emerald)]'
+            : board.status === 'community'
+              ? 'bg-[var(--accent-primary)]'
+              : 'bg-[var(--accent-amber)]';
+          dot.className = `h-2 w-2 shrink-0 rounded-full ${statusColor}`;
+          dot.title = board.statusLabel;
+
+          const content = document.createElement('span');
+          content.className = 'min-w-0 flex-1';
+          const title = document.createElement('span');
+          title.className = 'block truncate text-sm font-semibold text-[var(--text-primary)]';
+          title.textContent = `${board.brand} ${board.model}`;
+          const meta = document.createElement('span');
+          meta.className = 'mt-1 block truncate font-mono text-[10px] text-[var(--text-muted)]';
+          meta.textContent = `$FID ${board.fid || '未标注'} · ${board.memoryType} · ${board.socketType}`;
+          content.append(title, meta);
+
+          const rebar = document.createElement('span');
+          rebar.className = 'theme-pill shrink-0 border border-[var(--border-subtle)] bg-[var(--bg-elevated)] px-2 py-1 font-mono text-[10px] text-[var(--text-secondary)]';
+          rebar.textContent = `${board.rebarType} ReBAR`;
+          link.append(dot, content, rebar);
+          heroResults.append(link);
+        });
+      }
+      heroResults.classList.remove('hidden');
+      heroInput.setAttribute('aria-expanded', 'true');
+    }
+
+    heroInput?.addEventListener('input', renderHeroResults);
+    heroInput?.addEventListener('focus', renderHeroResults);
+    heroForm?.addEventListener('submit', (event) => {
+      event.preventDefault();
+      const query = heroInput?.value.trim() || '';
+      window.location.href = query ? `/boards/?q=${encodeURIComponent(query)}` : '/boards/';
+    });
+    document.addEventListener('click', (event) => {
+      if (heroForm && !heroForm.contains(event.target as Node)) hideHeroResults();
+    });
+    heroInput?.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape') {
+        hideHeroResults();
+        heroInput.blur();
+      }
+    });
+  </script>
 </BaseLayout>
 
 <style>
-  .release-notice {
-    background-image: linear-gradient(100deg, var(--accent-cyan-soft), transparent 42%);
-  }
-
-  .snow-hero {
-    isolation: isolate;
-    background-image:
-      radial-gradient(circle at 92% 10%, var(--accent-cyan-soft), transparent 38%),
-      radial-gradient(circle at 15% 100%, var(--accent-amber-soft), transparent 42%);
-  }
-
-  .snow-hero::before {
-    position: absolute;
-    inset: 0;
-    z-index: -1;
-    background-image:
-      linear-gradient(var(--border-subtle) 1px, transparent 1px),
-      linear-gradient(90deg, var(--border-subtle) 1px, transparent 1px);
-    background-size: 36px 36px;
-    content: '';
-    opacity: 0.22;
-    mask-image: linear-gradient(to bottom left, black, transparent 72%);
-  }
-
-  .hero-title-accent {
-    color: var(--accent-cyan);
-    background-image: linear-gradient(100deg, var(--accent-cyan), var(--accent-emerald));
-    background-clip: text;
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-  }
-
-  .feature-number {
-    font-family: 'JetBrains Mono', ui-monospace, monospace;
-    font-size: 0.75rem;
-    font-weight: 700;
-    letter-spacing: 0.08em;
-  }
-
-  .feature-number-cyan {
-    color: var(--accent-cyan);
-  }
-
-  .feature-number-amber {
-    color: var(--accent-amber);
-  }
-
-  .feature-number-emerald {
-    color: var(--accent-emerald);
-  }
-
-  .community-panel {
-    background-image: radial-gradient(circle at 100% 0%, var(--accent-amber-soft), transparent 48%);
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    .release-notice .animate-ping {
-      animation: none;
-    }
+  .hero-search:focus-within {
+    border-color: var(--accent-primary);
+    box-shadow: 0 0 0 3px var(--accent-primary-soft);
   }
 </style>

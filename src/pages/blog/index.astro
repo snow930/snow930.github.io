@@ -31,7 +31,7 @@ const posts = (await getCollection('blog', ({ data }) => !data.draft)).sort(
         <button
           id="blog-search-trigger"
           type="button"
-          class="inline-flex shrink-0 items-center gap-2 self-start rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-3.5 py-2 text-xs font-medium text-[var(--text-secondary)] hover:border-[var(--border-strong)] hover:text-[var(--text-primary)] cursor-pointer"
+          class="inline-flex shrink-0 items-center gap-2 self-start theme-control border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-3.5 py-2 text-xs font-medium text-[var(--text-secondary)] hover:border-[var(--border-strong)] hover:text-[var(--text-primary)] cursor-pointer"
         >
           <span>全文检索文章</span>
           <kbd class="rounded bg-[var(--bg-elevated)] px-1.5 py-0.5 font-mono text-[10px] text-[var(--text-muted)]">
@@ -44,7 +44,7 @@ const posts = (await getCollection('blog', ({ data }) => !data.draft)).sort(
         <button
           type="button"
           data-blog-filter="all"
-          class="rounded-lg border border-[var(--accent-cyan)]/40 bg-[var(--accent-cyan-soft)] px-3 py-1.5 text-xs font-semibold text-[var(--accent-cyan)] cursor-pointer"
+          class="theme-control border border-[var(--accent-cyan)]/40 bg-[var(--accent-cyan-soft)] px-3 py-1.5 text-xs font-semibold text-[var(--accent-cyan)] cursor-pointer"
         >
           全部文章 ({posts.length})
         </button>
@@ -55,7 +55,7 @@ const posts = (await getCollection('blog', ({ data }) => !data.draft)).sort(
               <button
                 type="button"
                 data-blog-filter={cat.id}
-                class="rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-3 py-1.5 text-xs font-medium text-[var(--text-secondary)] hover:text-[var(--text-primary)] cursor-pointer"
+                class="theme-control border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-3 py-1.5 text-xs font-medium text-[var(--text-secondary)] hover:text-[var(--text-primary)] cursor-pointer"
               >
                 {cat.name} ({count})
               </button>
@@ -82,7 +82,7 @@ const posts = (await getCollection('blog', ({ data }) => !data.draft)).sort(
 
     <div
       id="blog-empty-state"
-      class="hidden surface-card rounded-xl p-10 text-center space-y-2"
+      class="hidden surface-card p-10 text-center space-y-2"
     >
       <p class="text-sm font-medium text-[var(--text-primary)]">该分区暂无已发布文章</p>
       <p class="text-xs text-[var(--text-muted)]">
@@ -107,8 +107,8 @@ const posts = (await getCollection('blog', ({ data }) => !data.draft)).sort(
       buttons.forEach((btn) => {
         const active = btn.getAttribute('data-blog-filter') === cat;
         btn.className = active
-          ? 'rounded-lg border border-[var(--accent-cyan)]/40 bg-[var(--accent-cyan-soft)] px-3 py-1.5 text-xs font-semibold text-[var(--accent-cyan)] cursor-pointer'
-          : 'rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-3 py-1.5 text-xs font-medium text-[var(--text-secondary)] hover:text-[var(--text-primary)] cursor-pointer';
+          ? 'theme-control border border-[var(--accent-cyan)]/40 bg-[var(--accent-cyan-soft)] px-3 py-1.5 text-xs font-semibold text-[var(--accent-cyan)] cursor-pointer'
+          : 'theme-control border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-3 py-1.5 text-xs font-medium text-[var(--text-secondary)] hover:text-[var(--text-primary)] cursor-pointer';
       });
       cards.forEach((card) => {
         const match = cat === 'all' || card.getAttribute('data-category') === cat;

@@ -73,7 +73,7 @@ const readingMinutes = Math.max(1, Math.round(rawLength / 420));
             post.data.tags.length > 0 && (
               <div class="flex flex-wrap items-center gap-1.5 pt-1">
                 {post.data.tags.map((tag) => (
-                  <span class="rounded bg-[var(--bg-elevated)] px-2 py-0.5 font-mono text-xs text-[var(--text-muted)]">
+                  <span class="theme-control bg-[var(--bg-elevated)] px-2 py-0.5 font-mono text-xs text-[var(--text-muted)]">
                     #{tag}
                   </span>
                 ))}
@@ -95,7 +95,7 @@ const readingMinutes = Math.max(1, Math.round(rawLength / 420));
               {prevPost && (
                 <a
                   href={`/blog/${prevPost.id}/`}
-                  class="surface-card surface-card-interactive block rounded-xl p-4"
+                  class="surface-card surface-card-interactive block p-4"
                 >
                   <div class="font-mono text-xs text-[var(--text-muted)]">← 上一篇</div>
                   <div class="mt-1 text-sm font-semibold text-[var(--text-primary)] line-clamp-2">
@@ -108,7 +108,7 @@ const readingMinutes = Math.max(1, Math.round(rawLength / 420));
               {nextPost && (
                 <a
                   href={`/blog/${nextPost.id}/`}
-                  class="surface-card surface-card-interactive block rounded-xl p-4 sm:text-right"
+                  class="surface-card surface-card-interactive block p-4 sm:text-right"
                 >
                   <div class="font-mono text-xs text-[var(--text-muted)]">下一篇 →</div>
                   <div class="mt-1 text-sm font-semibold text-[var(--text-primary)] line-clamp-2">
@@ -126,7 +126,7 @@ const readingMinutes = Math.max(1, Math.round(rawLength / 420));
       {
         tocHeadings.length > 0 && (
           <aside class="hidden lg:block lg:col-span-3">
-            <div class="sticky top-24 surface-card rounded-xl p-4 space-y-3">
+            <div class="sticky top-24 surface-card p-4 space-y-3">
               <div class="font-mono text-xs font-semibold uppercase tracking-wider text-[var(--text-muted)]">
                 文章目录
               </div>

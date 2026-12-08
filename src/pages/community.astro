@@ -63,7 +63,7 @@ const adaptationHref = createDiscussionUrl(
           href={SITE.newDiscussionUrl}
           target="_blank"
           rel="noopener noreferrer"
-          class="inline-flex items-center gap-2 rounded-lg bg-[var(--accent-amber)] px-4 py-2.5 text-sm font-semibold text-slate-950 hover:opacity-90 transition-opacity"
+          class="btn-primary inline-flex items-center gap-2 px-4 py-2.5 text-sm font-semibold"
         >
           发布新讨论 / 上传附件 ↗
         </a>
@@ -71,7 +71,7 @@ const adaptationHref = createDiscussionUrl(
           href={SITE.discussionsUrl}
           target="_blank"
           rel="noopener noreferrer"
-          class="inline-flex items-center gap-2 rounded-lg border border-[var(--border-strong)] bg-[var(--bg-surface)] px-4 py-2.5 text-sm font-medium text-[var(--text-primary)] hover:border-[var(--accent-cyan)]/50 transition-colors"
+          class="btn-secondary inline-flex items-center gap-2 px-4 py-2.5 text-sm font-medium"
         >
           浏览完整 GitHub Discussions ↗
         </a>
@@ -80,7 +80,7 @@ const adaptationHref = createDiscussionUrl(
 
     <!-- Dual-track guide -->
     <section class="grid grid-cols-1 gap-5 md:grid-cols-2">
-      <div class="surface-card rounded-xl p-6 space-y-3">
+      <div class="surface-card p-6 space-y-3">
         <div class="font-mono text-xs text-[var(--accent-cyan)]">方式 A · 零门槛快速留言</div>
         <h2 class="text-lg font-bold text-[var(--text-primary)]">站内图文评论（Waline）</h2>
         <p class="text-sm text-[var(--text-secondary)] leading-relaxed">
@@ -91,7 +91,7 @@ const adaptationHref = createDiscussionUrl(
         </p>
       </div>
 
-      <div class="surface-card rounded-xl p-6 space-y-3">
+      <div class="surface-card p-6 space-y-3">
         <div class="font-mono text-xs text-[var(--accent-amber)]">方式 B · 长帖 + .zip / 日志附件</div>
         <h2 class="text-lg font-bold text-[var(--text-primary)]">GitHub Discussions 专题讨论</h2>
         <p class="text-sm text-[var(--text-secondary)] leading-relaxed">
@@ -120,7 +120,7 @@ const adaptationHref = createDiscussionUrl(
             const prefillTitle = encodeURIComponent(`[${cat.shortName}] `);
             const href = `${SITE.newDiscussionUrl}&title=${prefillTitle}`;
             return (
-              <div class="surface-card flex flex-col justify-between rounded-xl p-5 gap-4">
+              <div class="surface-card flex flex-col justify-between p-5 gap-4">
                 <div class="space-y-2">
                   <h3 class="text-base font-bold text-[var(--text-primary)]">{cat.name}</h3>
                   <p class="text-xs leading-relaxed text-[var(--text-secondary)]">
@@ -152,7 +152,7 @@ const adaptationHref = createDiscussionUrl(
 
     <!-- Untested Board Recruitment -->
     <section
-      class="rounded-xl border border-[var(--accent-amber)]/35 bg-[var(--accent-amber-soft)] p-5 sm:p-6 space-y-5"
+      class="rounded-[var(--radius-card)] border border-[var(--accent-amber)]/35 bg-[var(--accent-amber-soft)] p-5 sm:p-6 space-y-5"
       aria-labelledby="untested-boards-title"
     >
       <div class="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
@@ -171,7 +171,7 @@ const adaptationHref = createDiscussionUrl(
           href={adaptationHref}
           target="_blank"
           rel="noopener noreferrer"
-          class="inline-flex shrink-0 items-center justify-center gap-2 rounded-lg bg-[var(--accent-amber)] px-4 py-2.5 text-sm font-semibold text-slate-950 hover:opacity-90 transition-opacity"
+          class="btn-primary inline-flex shrink-0 items-center justify-center gap-2 px-4 py-2.5 text-sm font-semibold"
         >
           提交原厂 BIOS 求适配 ↗
         </a>
@@ -204,7 +204,7 @@ ${board.warning ? `- 注意事项：${board.warning}\n` : ''}
               );
 
               return (
-                <article class="rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-4 space-y-3">
+                <article class="rounded-[var(--radius-control)] border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-4 space-y-3">
                   <div class="flex items-start justify-between gap-3">
                     <div class="min-w-0">
                       <h3 class="text-sm font-bold text-[var(--text-primary)] leading-snug">
@@ -214,7 +214,7 @@ ${board.warning ? `- 注意事项：${board.warning}\n` : ''}
                         FID：{board.fid || board.dir}
                       </p>
                     </div>
-                    <span class="shrink-0 rounded-md border border-[var(--accent-amber)]/30 px-2 py-0.5 text-[11px] font-medium text-[var(--accent-amber)]">
+                    <span class="shrink-0 theme-pill border border-[var(--accent-amber)]/30 px-2 py-0.5 text-[11px] font-medium text-[var(--accent-amber)]">
                       待实测
                     </span>
                   </div>
@@ -225,7 +225,7 @@ ${board.warning ? `- 注意事项：${board.warning}\n` : ''}
                     href={checkInHref}
                     target="_blank"
                     rel="noopener noreferrer"
-                    class="inline-flex w-full items-center justify-center rounded-lg border border-[var(--accent-cyan)]/35 bg-[var(--accent-cyan-soft)] px-3 py-2 text-xs font-semibold text-[var(--accent-cyan)] hover:opacity-90 transition-opacity"
+                    class="btn-primary inline-flex w-full items-center justify-center px-3 py-2 text-xs font-semibold"
                   >
                     去打卡点亮 ↗
                   </a>
@@ -234,7 +234,7 @@ ${board.warning ? `- 注意事项：${board.warning}\n` : ''}
             })}
           </div>
         ) : (
-          <p class="rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-4 text-sm text-[var(--text-secondary)]">
+          <p class="rounded-[var(--radius-control)] border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-4 text-sm text-[var(--text-secondary)]">
             当前列出的主板均已完成实测，欢迎到讨论区分享更多使用经验。
           </p>
         )
@@ -243,7 +243,7 @@ ${board.warning ? `- 注意事项：${board.warning}\n` : ''}
 
     <!-- Support Callout -->
     <section
-      class="rounded-xl border border-[var(--accent-emerald)]/30 bg-[var(--bg-surface)] p-5 sm:p-6"
+      class="surface-card p-5 sm:p-6"
       aria-labelledby="support-title"
     >
       <div class="flex flex-col gap-5 sm:flex-row sm:items-center sm:justify-between">
@@ -261,7 +261,7 @@ ${board.warning ? `- 注意事项：${board.warning}\n` : ''}
             href="https://afdian.com/a/snow930"
             target="_blank"
             rel="noopener noreferrer"
-            class="inline-flex items-center justify-center rounded-lg bg-[var(--accent-emerald)] px-4 py-2.5 text-sm font-semibold text-slate-950 hover:opacity-90 transition-opacity"
+            class="btn-primary inline-flex items-center justify-center px-4 py-2.5 text-sm font-semibold"
           >
             爱发电赞助支持 ↗
           </a>
@@ -304,7 +304,7 @@ ${board.warning ? `- 注意事项：${board.warning}\n` : ''}
             {discussions.map((item) => <DiscussionCard item={item} />)}
           </div>
         ) : (
-          <div class="surface-card rounded-xl p-8 text-center space-y-3">
+          <div class="surface-card p-8 text-center space-y-3">
             <h3 class="text-base font-semibold text-[var(--text-primary)]">
               讨论区刚刚开放，欢迎发布第一条经验帖
             </h3>
@@ -316,7 +316,7 @@ ${board.warning ? `- 注意事项：${board.warning}\n` : ''}
                 href={`${SITE.newDiscussionUrl}&title=${encodeURIComponent('[X99 / BIOS] 分享我的 X99 配置与实测体验')}`}
                 target="_blank"
                 rel="noopener noreferrer"
-                class="inline-flex items-center gap-1.5 rounded-lg bg-[var(--accent-cyan)] px-4 py-2 text-xs font-semibold text-slate-950 hover:opacity-90 transition-opacity"
+                class="btn-primary inline-flex items-center gap-1.5 px-4 py-2 text-xs font-semibold"
               >
                 发布第一篇 X99 交流帖 ↗
               </a>

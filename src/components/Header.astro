@@ -2,6 +2,36 @@
 import { NAV_ITEMS, SITE } from '../config/site';
 
 const currentPath = Astro.url.pathname;
+const themeOptions = [
+  {
+    value: 'system',
+    shortLabel: '跟随系统',
+    label: '跟随系统 (自动)',
+    description: '浅色用 Snow Lab / 深色用 Obsidian',
+    colors: ['#f6f7f9', '#060608'],
+  },
+  {
+    value: 'snow-lab',
+    shortLabel: 'Snow Lab',
+    label: 'Snow Lab · 雪白工业',
+    description: '冷调白底与冰川蓝强调色',
+    colors: ['#f6f7f9', '#0055ff'],
+  },
+  {
+    value: 'obsidian',
+    shortLabel: 'Obsidian',
+    label: 'Obsidian · 黑曜旗舰',
+    description: '纯黑哑光与银蓝强调色',
+    colors: ['#060608', '#fafafa'],
+  },
+  {
+    value: 'pcb',
+    shortLabel: 'PCB 丝印',
+    label: 'PCB Silkscreen · 主板丝印',
+    description: '碳绿点阵与工业琥珀金',
+    colors: ['#0b0d0c', '#f59e0b'],
+  },
+];
 
 function isActive(href: string): boolean {
   if (href === '/') return currentPath === '/';
@@ -19,9 +49,9 @@ function isActive(href: string): boolean {
       aria-label={`${SITE.brand} 首页`}
     >
       <span
-        class="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-surface)] font-mono text-sm font-semibold"
+        class="theme-control inline-flex h-8 w-8 items-center justify-center border border-[var(--border-subtle)] bg-[var(--bg-surface)] font-mono text-sm font-semibold"
       >
-        <span class="text-[var(--accent-cyan)]">&gt;</span><span class="text-[var(--accent-amber)]">_</span>
+        <span class="text-[var(--accent-primary)]">&gt;</span><span class="text-[var(--accent-amber)]">_</span>
       </span>
       <span class="text-base tracking-tight">{SITE.brand}</span>
       <span class="hidden xl:inline-block text-xs font-mono text-[var(--text-muted)] font-normal">
@@ -37,7 +67,7 @@ function isActive(href: string): boolean {
             <a
               href={item.href}
               class:list={[
-                'rounded-lg px-2 py-2 text-xs lg:px-3 lg:text-sm font-medium whitespace-nowrap transition-colors',
+                'theme-control px-2 py-2 text-xs lg:px-3 lg:text-sm font-medium whitespace-nowrap transition-colors',
                 active
                   ? 'bg-[var(--bg-elevated)] text-[var(--text-primary)]'
                   : 'text-[var(--text-secondary)] hover:bg-[var(--bg-elevated)]/70 hover:text-[var(--text-primary)]',
@@ -55,7 +85,7 @@ function isActive(href: string): boolean {
       <button
         id="open-search-btn"
         type="button"
-        class="inline-flex items-center gap-2 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-2.5 py-1.5 text-xs text-[var(--text-secondary)] hover:border-[var(--border-strong)] hover:text-[var(--text-primary)] transition-colors cursor-pointer"
+        class="theme-control inline-flex items-center gap-2 border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-2.5 py-1.5 text-xs text-[var(--text-secondary)] hover:border-[var(--border-strong)] hover:text-[var(--text-primary)] transition-colors cursor-pointer"
         aria-label="站内全文搜索"
       >
         <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
@@ -64,47 +94,72 @@ function isActive(href: string): boolean {
         </svg>
         <span class="hidden sm:inline">搜索</span>
         <kbd
-          class="hidden lg:inline-block rounded bg-[var(--bg-elevated)] px-1.5 py-0.5 font-mono text-[10px] text-[var(--text-muted)]"
+          class="theme-control hidden lg:inline-block bg-[var(--bg-elevated)] px-1.5 py-0.5 font-mono text-[10px] text-[var(--text-muted)]"
         >
           Ctrl K
         </kbd>
       </button>
 
-      <button
-        id="theme-toggle-btn"
-        type="button"
-        class="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-surface)] text-[var(--text-secondary)] hover:border-[var(--border-strong)] hover:text-[var(--text-primary)] transition-colors cursor-pointer"
-        aria-label="切换明暗主题"
-        title="切换明暗主题"
-      >
-        <svg
-          id="icon-sun"
-          class="hidden dark:block h-4 w-4"
-          viewBox="0 0 24 24"
-          fill="none"
-          stroke="currentColor"
-          stroke-width="2"
+      <div id="theme-menu-root" class="relative">
+        <button
+          id="theme-menu-btn"
+          type="button"
+          class="theme-control inline-flex h-8 items-center gap-1.5 border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-2.5 text-xs text-[var(--text-secondary)] transition-colors hover:border-[var(--border-strong)] hover:text-[var(--text-primary)] cursor-pointer"
+          aria-label="选择界面主题"
+          aria-haspopup="menu"
+          aria-expanded="false"
+          aria-controls="theme-menu-panel"
         >
-          <circle cx="12" cy="12" r="4"></circle>
-          <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
-        </svg>
-        <svg
-          id="icon-moon"
-          class="block dark:hidden h-4 w-4"
-          viewBox="0 0 24 24"
-          fill="none"
-          stroke="currentColor"
-          stroke-width="2"
+          <svg class="h-4 w-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+            <path d="M12 3a9 9 0 0 0 0 18h1.2a1.8 1.8 0 0 0 1.1-3.24 1.8 1.8 0 0 1 1.1-3.26H18a3 3 0 0 0 3-3C21 6.8 17 3 12 3Z"></path>
+            <circle cx="7.5" cy="11.5" r="0.8" fill="currentColor" stroke="none"></circle>
+            <circle cx="9.5" cy="7.5" r="0.8" fill="currentColor" stroke="none"></circle>
+            <circle cx="14" cy="7" r="0.8" fill="currentColor" stroke="none"></circle>
+          </svg>
+          <span id="theme-menu-label" class="hidden sm:inline">跟随系统</span>
+          <svg class="h-3 w-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="m7 10 5 5 5-5"></path>
+          </svg>
+        </button>
+
+        <div
+          id="theme-menu-panel"
+          class="surface-card absolute right-0 top-full z-50 mt-2 hidden w-72 overflow-hidden p-1.5 shadow-xl"
+          role="menu"
+          aria-label="界面主题"
         >
-          <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
-        </svg>
-      </button>
+          {
+            themeOptions.map((option) => (
+              <button
+                type="button"
+                role="menuitemradio"
+                aria-checked="false"
+                data-theme-option={option.value}
+                class="theme-control group flex w-full cursor-pointer items-center gap-3 px-3 py-2.5 text-left transition-colors hover:bg-[var(--bg-elevated)]"
+              >
+                <span class="flex shrink-0 -space-x-1.5" aria-hidden="true">
+                  {option.colors.map((color) => (
+                    <span class="h-5 w-5 rounded-full border border-[var(--border-strong)]" style={`background-color: ${color}`}></span>
+                  ))}
+                </span>
+                <span class="min-w-0 flex-1">
+                  <span class="block text-xs font-semibold text-[var(--text-primary)]">{option.label}</span>
+                  <span class="mt-0.5 block text-[10px] leading-4 text-[var(--text-muted)]">{option.description}</span>
+                </span>
+                <svg data-theme-check class="invisible h-4 w-4 shrink-0 text-[var(--accent-primary)]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <path d="m5 12 4 4L19 6"></path>
+                </svg>
+              </button>
+            ))
+          }
+        </div>
+      </div>
 
       <a
         href={SITE.githubProfileUrl}
         target="_blank"
         rel="noopener noreferrer"
-        class="hidden lg:inline-flex h-8 w-8 items-center justify-center rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-surface)] text-[var(--text-secondary)] hover:border-[var(--border-strong)] hover:text-[var(--text-primary)] transition-colors"
+        class="theme-control hidden lg:inline-flex h-8 w-8 items-center justify-center border border-[var(--border-subtle)] bg-[var(--bg-surface)] text-[var(--text-secondary)] hover:border-[var(--border-strong)] hover:text-[var(--text-primary)] transition-colors"
         aria-label="访问 GitHub 主页"
         title="GitHub 主页"
       >
@@ -118,9 +173,10 @@ function isActive(href: string): boolean {
       <button
         id="mobile-menu-btn"
         type="button"
-        class="inline-flex md:hidden h-8 w-8 items-center justify-center rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-surface)] text-[var(--text-secondary)] cursor-pointer"
+        class="theme-control inline-flex md:hidden h-8 w-8 items-center justify-center border border-[var(--border-subtle)] bg-[var(--bg-surface)] text-[var(--text-secondary)] cursor-pointer"
         aria-label="打开导航菜单"
         aria-expanded="false"
+        aria-controls="mobile-nav"
       >
         <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
           <path d="M4 7h16M4 12h16M4 17h16"></path>
@@ -142,11 +198,12 @@ function isActive(href: string): boolean {
             <a
               href={item.href}
               class:list={[
-                'rounded-lg px-3 py-2 text-sm font-medium',
+                'theme-control px-3 py-2 text-sm font-medium',
                 active
                   ? 'bg-[var(--bg-elevated)] text-[var(--text-primary)]'
                   : 'text-[var(--text-secondary)]',
               ]}
+              aria-current={active ? 'page' : undefined}
             >
               {item.label}
             </a>
@@ -154,16 +211,98 @@ function isActive(href: string): boolean {
         })
       }
     </div>
+    <div class="mt-3 border-t border-[var(--border-subtle)] pt-3">
+      <div class="mb-2 flex items-center justify-between text-[11px] text-[var(--text-muted)]">
+        <span>界面主题</span>
+        <span>系统主题可自动跟随明暗</span>
+      </div>
+      <div class="grid grid-cols-4 gap-1.5" aria-label="移动端主题选择">
+        {
+          themeOptions.map((option) => (
+            <button
+              type="button"
+              data-mobile-theme-option={option.value}
+              aria-pressed="false"
+              class="theme-control cursor-pointer border border-[var(--border-subtle)] px-1 py-2 text-[11px] font-medium text-[var(--text-secondary)] transition-colors"
+            >
+              {option.shortLabel}
+            </button>
+          ))
+        }
+      </div>
+    </div>
   </nav>
 </header>
 
 <script is:inline>
   (function () {
-    const themeBtn = document.getElementById('theme-toggle-btn');
+    const root = document.getElementById('theme-menu-root');
+    const themeBtn = document.getElementById('theme-menu-btn');
+    const panel = document.getElementById('theme-menu-panel');
+    const label = document.getElementById('theme-menu-label');
+    const options = [...document.querySelectorAll('[data-theme-option]')];
+    const mobileOptions = [...document.querySelectorAll('[data-mobile-theme-option]')];
+    const labels = {
+      system: '跟随系统',
+      'snow-lab': 'Snow Lab',
+      obsidian: 'Obsidian',
+      pcb: 'PCB 丝印',
+    };
+
+    function updateThemeMenu() {
+      const pref = window.__snowTheme?.getPref() || 'system';
+      if (label) label.textContent = labels[pref] || labels.system;
+      options.forEach((option) => {
+        const active = option.dataset.themeOption === pref;
+        option.setAttribute('aria-checked', String(active));
+        option.classList.toggle('bg-[var(--bg-elevated)]', active);
+        option.querySelector('[data-theme-check]')?.classList.toggle('invisible', !active);
+      });
+      mobileOptions.forEach((option) => {
+        const active = option.dataset.mobileThemeOption === pref;
+        option.setAttribute('aria-pressed', String(active));
+        option.classList.toggle('border-[var(--accent-primary)]', active);
+        option.classList.toggle('bg-[var(--accent-primary-soft)]', active);
+        option.classList.toggle('text-[var(--accent-primary)]', active);
+        option.classList.toggle('border-[var(--border-subtle)]', !active);
+        option.classList.toggle('text-[var(--text-secondary)]', !active);
+      });
+    }
+
+    function closeThemeMenu(returnFocus) {
+      panel?.classList.add('hidden');
+      themeBtn?.setAttribute('aria-expanded', 'false');
+      if (returnFocus) themeBtn?.focus();
+    }
+
     themeBtn?.addEventListener('click', () => {
-      const isDark = document.documentElement.classList.toggle('dark');
-      localStorage.setItem('snow930-theme', isDark ? 'dark' : 'light');
+      const opening = panel?.classList.contains('hidden');
+      panel?.classList.toggle('hidden', !opening);
+      themeBtn.setAttribute('aria-expanded', String(Boolean(opening)));
     });
+
+    options.forEach((option) => {
+      option.addEventListener('click', () => {
+        window.__snowTheme?.setPref(option.dataset.themeOption);
+        updateThemeMenu();
+        closeThemeMenu(true);
+      });
+    });
+    mobileOptions.forEach((option) => {
+      option.addEventListener('click', () => {
+        window.__snowTheme?.setPref(option.dataset.mobileThemeOption);
+        updateThemeMenu();
+      });
+    });
+
+    document.addEventListener('click', (event) => {
+      if (root && !root.contains(event.target)) closeThemeMenu(false);
+    });
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape' && !panel?.classList.contains('hidden')) closeThemeMenu(true);
+    });
+    window.addEventListener('snow-theme-change', updateThemeMenu);
+    updateThemeMenu();
 
     const menuBtn = document.getElementById('mobile-menu-btn');
     const mobileNav = document.getElementById('mobile-nav');

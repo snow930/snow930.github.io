@@ -44,14 +44,14 @@ function statusClass(status: string) {
         </p>
       </div>
       <div class="flex flex-wrap gap-3 text-sm font-semibold">
-        <a href="/guides/01-pre-flash-check/" class="rounded-lg bg-[var(--accent-cyan)] px-4 py-2.5 text-slate-950 hover:opacity-90">先读刷前核对 →</a>
-        <a href={SITE.snowmodUrl} target="_blank" rel="noopener noreferrer" class="rounded-lg border border-[var(--border-strong)] px-4 py-2.5 text-[var(--text-primary)] hover:bg-[var(--bg-elevated)]">GitHub 仓库 ↗</a>
+        <a href="/guides/01-pre-flash-check/" class="btn-primary px-4 py-2.5">先读刷前核对 →</a>
+        <a href={SITE.snowmodUrl} target="_blank" rel="noopener noreferrer" class="btn-secondary px-4 py-2.5">GitHub 仓库 ↗</a>
       </div>
     </section>
 
     <div class="mt-8"><MirrorToggle /></div>
 
-    <details class="surface-card mt-6 overflow-hidden rounded-2xl" open>
+    <details class="surface-card mt-6 overflow-hidden" open>
       <summary class="cursor-pointer list-none px-5 py-5 sm:px-6">
         <div class="flex items-center justify-between gap-4">
           <div>
@@ -59,7 +59,7 @@ function statusClass(status: string) {
             <h2 class="mt-1 text-xl font-bold text-[var(--text-primary)]">3 步防变砖选板向导</h2>
             <p class="mt-1 text-xs leading-5 text-[var(--text-secondary)]">根据主板、显卡 GOP 与系统环境，给出套件、默认版和 Win11 微码处理建议。</p>
           </div>
-          <span class="hidden rounded-full border border-[var(--accent-amber)]/35 bg-[var(--accent-amber-soft)] px-3 py-1 text-xs font-semibold text-[var(--accent-amber)] sm:inline">推荐先使用</span>
+          <span class="hidden theme-pill border border-[var(--accent-amber)]/35 bg-[var(--accent-amber-soft)] px-3 py-1 text-xs font-semibold text-[var(--accent-amber)] sm:inline">推荐先使用</span>
         </div>
       </summary>
       <div class="grid gap-6 border-t border-[var(--border-subtle)] p-5 sm:p-6 lg:grid-cols-[1fr_1.15fr]">
@@ -68,18 +68,18 @@ function statusClass(status: string) {
             <div class="mb-3 flex items-center gap-2 text-sm font-semibold text-[var(--text-primary)]"><span class="font-mono text-[var(--accent-cyan)]">01</span> 核对主板</div>
             <div class="grid gap-3 sm:grid-cols-[0.7fr_1.3fr]">
               <label class="text-xs text-[var(--text-secondary)]">品牌
-                <select id="wizard-brand" class="mt-1.5 w-full rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-elevated)] px-3 py-2.5 text-sm text-[var(--text-primary)]">
+                <select id="wizard-brand" class="mt-1.5 w-full theme-control border border-[var(--border-subtle)] bg-[var(--bg-elevated)] px-3 py-2.5 text-sm text-[var(--text-primary)]">
                   {brands.map((brand) => <option value={brand}>{brand}</option>)}
                 </select>
               </label>
               <label class="text-xs text-[var(--text-secondary)]">主板型号 / 方案
-                <select id="wizard-board" class="mt-1.5 w-full rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-elevated)] px-3 py-2.5 text-sm text-[var(--text-primary)]"></select>
+                <select id="wizard-board" class="mt-1.5 w-full theme-control border border-[var(--border-subtle)] bg-[var(--bg-elevated)] px-3 py-2.5 text-sm text-[var(--text-primary)]"></select>
               </label>
             </div>
           </div>
           <label class="block">
             <span class="mb-3 flex items-center gap-2 text-sm font-semibold text-[var(--text-primary)]"><span class="font-mono text-[var(--accent-cyan)]">02</span> 显卡是否支持 UEFI GOP</span>
-            <select id="wizard-gpu" class="w-full rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-elevated)] px-3 py-2.5 text-sm text-[var(--text-primary)]">
+            <select id="wizard-gpu" class="w-full theme-control border border-[var(--border-subtle)] bg-[var(--bg-elevated)] px-3 py-2.5 text-sm text-[var(--text-primary)]">
               <option value="gop">支持 UEFI GOP（GTX 900/10/16、RTX 20/30/40/50、RX 5000+、Intel Arc）</option>
               <option value="legacy">老显卡 / 矿卡 / 无 GOP（GTX 600/700、CMP 30/40/50HX、P104 等）</option>
               <option value="unknown">不确定，优先兼容性与可回退性</option>
@@ -87,7 +87,7 @@ function statusClass(status: string) {
           </label>
           <label class="block">
             <span class="mb-3 flex items-center gap-2 text-sm font-semibold text-[var(--text-primary)]"><span class="font-mono text-[var(--accent-cyan)]">03</span> 当前操作系统</span>
-            <select id="wizard-os" class="w-full rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-elevated)] px-3 py-2.5 text-sm text-[var(--text-primary)]">
+            <select id="wizard-os" class="w-full theme-control border border-[var(--border-subtle)] bg-[var(--bg-elevated)] px-3 py-2.5 text-sm text-[var(--text-primary)]">
               <option value="win11">Windows 11</option>
               <option value="win10">Windows 10</option>
               <option value="linux">Linux / PVE / 飞牛</option>
@@ -95,22 +95,22 @@ function statusClass(status: string) {
           </label>
         </div>
 
-        <div class="rounded-xl border border-[var(--accent-cyan)]/25 bg-[var(--accent-cyan-soft)] p-5" aria-live="polite">
+        <div class="theme-control border border-[var(--accent-cyan)]/25 bg-[var(--accent-cyan-soft)] p-5" aria-live="polite">
           <div class="text-xs font-semibold text-[var(--accent-cyan)]">实时推荐结果</div>
           <h3 id="wizard-result-title" class="mt-2 text-lg font-bold text-[var(--text-primary)]"></h3>
           <p id="wizard-result-subtitle" class="mt-1 text-xs text-[var(--text-secondary)]"></p>
-          <div class="mt-4 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-3 text-xs leading-6 text-[var(--text-secondary)]">
+          <div class="mt-4 theme-control border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-3 text-xs leading-6 text-[var(--text-secondary)]">
             <div>脚本选择：<strong id="wizard-default-version" class="text-[var(--text-primary)]"></strong></div>
             <div>优先运行：<code id="wizard-script" class="text-[var(--accent-amber)]">FLASH_WINDOWS_*_BIOS_ONLY.bat</code></div>
             <div>镜像规格：<span id="wizard-images"></span></div>
           </div>
-          <div id="wizard-warning" class="mt-3 hidden rounded-lg border border-[var(--accent-amber)]/35 bg-[var(--accent-amber-soft)] p-3 text-xs leading-6 text-[var(--accent-amber)]"></div>
-          <div id="wizard-win11" class="mt-3 hidden rounded-lg border border-red-500/35 bg-red-500/10 p-3 text-xs leading-6 text-red-500 dark:text-red-300">
+          <div id="wizard-warning" class="mt-3 hidden theme-control border border-[var(--accent-amber)]/35 bg-[var(--accent-amber-soft)] p-3 text-xs leading-6 text-[var(--accent-amber)]"></div>
+          <div id="wizard-win11" class="mt-3 hidden theme-control border border-[var(--accent-amber)]/35 bg-[var(--accent-amber-soft)] p-3 text-xs leading-6 text-[var(--accent-amber)]">
             <strong>Windows 11 必做：</strong>刷写并进入系统后，运行套件中的 <code>WIN11_MCUPDATE_TOGGLE.bat</code> 禁用 Windows Update 微码更新，避免系统微码覆盖 Haswell-EP 全核睿频效果。
           </div>
           <div class="mt-4 flex flex-wrap gap-2.5">
-            <a id="wizard-kit" href={boards[0].kitUrl} data-gh-url={boards[0].kitUrl} target="_blank" rel="noopener noreferrer" class="rounded-lg bg-[var(--accent-cyan)] px-4 py-2.5 text-sm font-semibold text-slate-950 hover:opacity-90">下载完整刷写套件</a>
-            <a id="wizard-detail" href={`/boards/${boards[0].slug}/`} class="rounded-lg border border-[var(--border-strong)] bg-[var(--bg-surface)] px-4 py-2.5 text-sm font-semibold text-[var(--text-primary)]">查看该板详情 →</a>
+            <a id="wizard-kit" href={boards[0].kitUrl} data-gh-url={boards[0].kitUrl} target="_blank" rel="noopener noreferrer" class="btn-primary px-4 py-2.5 text-sm">下载完整刷写套件</a>
+            <a id="wizard-detail" href={`/boards/${boards[0].slug}/`} class="btn-secondary px-4 py-2.5 text-sm">查看该板详情 →</a>
           </div>
         </div>
       </div>
@@ -125,11 +125,11 @@ function statusClass(status: string) {
         <div class="text-sm text-[var(--text-secondary)]"><strong id="board-match-count" class="font-mono text-[var(--accent-cyan)]">{boards.length}</strong> / {boards.length} 套匹配</div>
       </div>
 
-      <div class="surface-card rounded-2xl p-4 sm:p-5">
+      <div class="surface-card p-4 sm:p-5">
         <div class="grid gap-3 lg:grid-cols-[1.5fr_repeat(4,0.75fr)]">
           <label class="lg:col-span-5">
             <span class="sr-only">搜索固件</span>
-            <input id="board-search" type="search" placeholder="搜索 TF、DD41、X9MP2009、G3X99916、TFZH_V3R.ROM…" class="w-full rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-elevated)] px-4 py-2.5 text-sm text-[var(--text-primary)] outline-none placeholder:text-[var(--text-muted)] focus:border-[var(--accent-cyan)]" />
+            <input id="board-search" type="search" placeholder="搜索 TF、DD41、X9MP2009、G3X99916、TFZH_V3R.ROM…" class="w-full theme-control border border-[var(--border-subtle)] bg-[var(--bg-elevated)] px-4 py-2.5 text-sm text-[var(--text-primary)] outline-none placeholder:text-[var(--text-muted)] focus:border-[var(--accent-cyan)]" />
           </label>
           {[
             { id: 'filter-memory', label: '内存', values: ['全部', 'DDR3', 'DDR4', 'DDR3/DDR4'] },
@@ -139,16 +139,16 @@ function statusClass(status: string) {
           ].map((filter) => (
             <label>
               <span class="sr-only">{filter.label}</span>
-              <select id={filter.id} class="w-full rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-elevated)] px-3 py-2 text-xs text-[var(--text-primary)]">
+              <select id={filter.id} class="w-full theme-control border border-[var(--border-subtle)] bg-[var(--bg-elevated)] px-3 py-2 text-xs text-[var(--text-primary)]">
                 {filter.values.map((value, index) => <option value={value}>{filter.labels?.[index] ?? `${filter.label}：${value}`}</option>)}
               </select>
             </label>
           ))}
-          <button id="board-filter-reset" type="button" class="cursor-pointer rounded-lg border border-[var(--border-subtle)] px-3 py-2 text-xs font-semibold text-[var(--text-secondary)] hover:border-[var(--accent-cyan)] hover:text-[var(--accent-cyan)]">重置筛选</button>
+          <button id="board-filter-reset" type="button" class="cursor-pointer theme-control border border-[var(--border-subtle)] px-3 py-2 text-xs font-semibold text-[var(--text-secondary)] hover:border-[var(--accent-cyan)] hover:text-[var(--accent-cyan)]">重置筛选</button>
         </div>
         <div class="mt-4 flex flex-wrap gap-2" aria-label="按品牌筛选">
           {['全部', ...brands].map((brand) => (
-            <button type="button" data-brand-filter={brand} aria-pressed={brand === '全部'} class:list={['cursor-pointer rounded-full border px-3 py-1.5 text-xs font-medium transition-colors', brand === '全部' ? 'border-[var(--accent-cyan)] bg-[var(--accent-cyan-soft)] text-[var(--accent-cyan)]' : 'border-[var(--border-subtle)] text-[var(--text-secondary)] hover:border-[var(--border-strong)]']}>{brand}</button>
+            <button type="button" data-brand-filter={brand} aria-pressed={brand === '全部'} class:list={['cursor-pointer theme-pill border px-3 py-1.5 text-xs font-medium transition-colors', brand === '全部' ? 'border-[var(--accent-cyan)] bg-[var(--accent-cyan-soft)] text-[var(--accent-cyan)]' : 'border-[var(--border-subtle)] text-[var(--text-secondary)] hover:border-[var(--border-strong)]']}>{brand}</button>
           ))}
         </div>
       </div>
@@ -163,32 +163,32 @@ function statusClass(status: string) {
             data-rebar={board.rebarType}
             data-status={board.status}
             data-search={`${board.brand} ${board.brandEn} ${board.model} ${board.dir} ${board.fid} ${board.imagesText}`.toLowerCase()}
-            class="surface-card surface-card-interactive flex flex-col rounded-2xl p-5"
+            class="surface-card surface-card-interactive flex flex-col p-5"
           >
             <div class="flex items-start justify-between gap-3">
               <div>
                 <div class="text-xs font-semibold text-[var(--accent-cyan)]">{board.brand} · {board.brandEn}</div>
                 <h3 class="mt-1.5 text-lg font-bold tracking-tight text-[var(--text-primary)]">{board.model}</h3>
               </div>
-              {board.isRecommended && <span class="shrink-0 rounded-full bg-[var(--accent-amber-soft)] px-2 py-1 text-[10px] font-semibold text-[var(--accent-amber)]">推荐</span>}
+              {board.isRecommended && <span class="shrink-0 theme-pill bg-[var(--accent-amber-soft)] px-2 py-1 text-[10px] font-semibold text-[var(--accent-amber)]">推荐</span>}
             </div>
             {board.subtitle && <p class="mt-2 min-h-10 text-xs leading-5 text-[var(--text-secondary)]">{board.subtitle}</p>}
             <div class="mt-3 flex flex-wrap gap-1.5 text-[10px] font-medium">
-              <span class:list={['rounded-md border px-2 py-1', statusClass(board.status)]}>{board.statusLabel}</span>
-              <span class="rounded-md border border-[var(--border-subtle)] px-2 py-1 text-[var(--text-secondary)]">{board.rebarType} ReBAR</span>
-              <span class="rounded-md border border-[var(--border-subtle)] px-2 py-1 text-[var(--text-secondary)]">{board.memoryType}</span>
-              <span class="rounded-md border border-[var(--border-subtle)] px-2 py-1 text-[var(--text-secondary)]">{board.socketType}</span>
+              <span class:list={['theme-pill border px-2 py-1', statusClass(board.status)]}>{board.statusLabel}</span>
+              <span class="theme-pill border border-[var(--border-subtle)] px-2 py-1 text-[var(--text-secondary)]">{board.rebarType} ReBAR</span>
+              <span class="theme-pill border border-[var(--border-subtle)] px-2 py-1 text-[var(--text-secondary)]">{board.memoryType}</span>
+              <span class="theme-pill border border-[var(--border-subtle)] px-2 py-1 text-[var(--text-secondary)]">{board.socketType}</span>
             </div>
             <div class="mt-3 font-mono text-xs text-[var(--text-muted)]">$FID: <span class="text-[var(--text-primary)]">{board.fid || '上游未标注'}</span></div>
-            {board.warning && <p class="mt-3 line-clamp-2 rounded-lg border border-[var(--accent-amber)]/25 bg-[var(--accent-amber-soft)] px-3 py-2 text-[11px] leading-5 text-[var(--accent-amber)]">{board.warning}</p>}
+            {board.warning && <p class="mt-3 line-clamp-2 theme-control border border-[var(--accent-amber)]/25 bg-[var(--accent-amber-soft)] px-3 py-2 text-[11px] leading-5 text-[var(--accent-amber)]">{board.warning}</p>}
             <div class="mt-auto flex items-center gap-2 pt-5">
-              <a href={board.kitUrl} data-gh-url={board.kitUrl} target="_blank" rel="noopener noreferrer" class="rounded-lg bg-[var(--accent-cyan)] px-3 py-2 text-xs font-semibold text-slate-950 hover:opacity-90">刷写套件 ↓</a>
-              <a href={`/boards/${board.slug}/`} class="rounded-lg border border-[var(--border-subtle)] px-3 py-2 text-xs font-semibold text-[var(--text-secondary)] hover:border-[var(--border-strong)] hover:text-[var(--text-primary)]">详情与说明 →</a>
+              <a href={board.kitUrl} data-gh-url={board.kitUrl} target="_blank" rel="noopener noreferrer" class="btn-primary px-3 py-2 text-xs">刷写套件 ↓</a>
+              <a href={`/boards/${board.slug}/`} class="btn-secondary px-3 py-2 text-xs">详情与说明 →</a>
             </div>
           </article>
         ))}
       </div>
-      <div id="board-empty" class="surface-card mt-6 hidden rounded-2xl p-10 text-center">
+      <div id="board-empty" class="surface-card mt-6 hidden p-10 text-center">
         <h3 class="font-semibold text-[var(--text-primary)]">没有匹配的固件方案</h3>
         <p class="mt-2 text-sm text-[var(--text-secondary)]">请缩短关键词或重置筛选；不要在型号不确定时尝试互刷。</p>
       </div>
@@ -304,5 +304,9 @@ function statusClass(status: string) {
       filterBoards();
       search?.focus();
     });
+
+    const initialQuery = new URLSearchParams(window.location.search).get('q');
+    if (search && initialQuery) search.value = initialQuery;
+    filterBoards();
   </script>
 </BaseLayout>

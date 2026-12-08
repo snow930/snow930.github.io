@@ -11,7 +11,7 @@ const guides = (await getCollection('guides')).sort((a, b) => a.data.order - b.d
   description="从 PCB 与 $FID 核对、8/16 MB 安全刷写，到 A134C001 调压、原生 ReBAR 和 CH341A 回退的完整 X99 中文学习路线。"
 >
   <div class="mx-auto max-w-6xl px-4 py-10 sm:px-6 sm:py-14 space-y-14">
-    <header class="relative overflow-hidden rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-6 py-9 sm:px-10 sm:py-12">
+    <header class="surface-card relative overflow-hidden px-6 py-9 sm:px-10 sm:py-12">
       <div class="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-[var(--accent-cyan)] to-transparent opacity-70"></div>
       <div class="relative max-w-3xl space-y-5">
         <p class="font-mono text-xs font-semibold uppercase tracking-[0.18em] text-[var(--accent-cyan)]">
@@ -26,13 +26,13 @@ const guides = (await getCollection('guides')).sort((a, b) => a.data.order - b.d
         <div class="flex flex-wrap gap-3 pt-1">
           <a
             href="/guides/01-pre-flash-check/"
-            class="inline-flex items-center rounded-lg bg-[var(--accent-cyan)] px-4 py-2.5 text-sm font-semibold text-slate-950 hover:opacity-90 transition-opacity"
+            class="btn-primary inline-flex items-center px-4 py-2.5 text-sm font-semibold"
           >
             从第 1 步开始 →
           </a>
           <a
             href="/boards/"
-            class="inline-flex items-center rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-elevated)] px-4 py-2.5 text-sm font-semibold text-[var(--text-primary)] hover:border-[var(--accent-cyan)]/50 transition-colors"
+            class="btn-secondary inline-flex items-center px-4 py-2.5 text-sm font-semibold"
           >
             查询我的主板
           </a>
@@ -52,10 +52,10 @@ const guides = (await getCollection('guides')).sort((a, b) => a.data.order - b.d
       <ol class="grid grid-cols-1 gap-4 md:grid-cols-2">
         {guides.map((guide) => (
           <li>
-            <article class="surface-card surface-card-interactive group relative h-full overflow-hidden rounded-xl p-5 sm:p-6">
+            <article class="surface-card surface-card-interactive group relative h-full overflow-hidden p-5 sm:p-6">
               <a href={`/guides/${guide.id}/`} class="flex h-full flex-col gap-4">
                 <div class="flex items-center justify-between gap-3">
-                  <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-[var(--accent-cyan)]/30 bg-[var(--accent-cyan-soft)] font-mono text-sm font-bold text-[var(--accent-cyan)]">
+                  <span class="flex h-10 w-10 shrink-0 items-center justify-center theme-control border border-[var(--accent-cyan)]/30 bg-[var(--accent-cyan-soft)] font-mono text-sm font-bold text-[var(--accent-cyan)]">
                     {String(guide.data.order).padStart(2, '0')}
                   </span>
                   <span class="font-mono text-[11px] text-[var(--text-muted)]">{guide.data.readTime}</span>
@@ -98,12 +98,12 @@ const guides = (await getCollection('guides')).sort((a, b) => a.data.order - b.d
         <h2 id="continue-title" class="mt-2 text-2xl font-bold tracking-tight text-[var(--text-primary)]">找到固件，也把经验留给下一位玩家</h2>
       </div>
       <div class="grid grid-cols-1 gap-4 md:grid-cols-2">
-        <a href="/boards/" class="surface-card surface-card-interactive group rounded-xl p-6">
+        <a href="/boards/" class="surface-card surface-card-interactive group p-6">
           <div class="font-mono text-xs text-[var(--accent-cyan)]">BOARD CATALOG</div>
           <h3 class="mt-2 text-lg font-bold text-[var(--text-primary)] group-hover:text-[var(--accent-cyan)] transition-colors">主板与固件目录 →</h3>
           <p class="mt-2 text-sm leading-relaxed text-[var(--text-secondary)]">按品牌、型号和硬件版本找到匹配基底，核对验证状态、镜像容量和下载入口。</p>
         </a>
-        <a href="/community/" class="surface-card surface-card-interactive group rounded-xl p-6">
+        <a href="/community/" class="surface-card surface-card-interactive group p-6">
           <div class="font-mono text-xs text-[var(--accent-cyan)]">COMMUNITY</div>
           <h3 class="mt-2 text-lg font-bold text-[var(--text-primary)] group-hover:text-[var(--accent-cyan)] transition-colors">同好社区与排障交流 →</h3>
           <p class="mt-2 text-sm leading-relaxed text-[var(--text-secondary)]">分享跑分和稳定参数，或带上 PCB、$FID、错误码与 GPU-Z 截图，让问题更容易被定位。</p>

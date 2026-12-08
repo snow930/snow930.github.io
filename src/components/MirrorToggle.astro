@@ -5,14 +5,14 @@ interface Props {
 const { compact = false } = Astro.props;
 ---
 
-<div class:list={['flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between', compact ? 'text-xs' : 'rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-3 text-sm']}>
+<div class:list={['flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between', compact ? 'text-xs' : 'rounded-[var(--radius-card)] border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-3 text-sm']}>
   <div>
     <span class="font-semibold text-[var(--text-primary)]">下载通道</span>
     <span class="ml-2 text-xs text-[var(--text-muted)]" data-mirror-status>GitHub 官方直链</span>
   </div>
-  <div class="inline-flex w-fit rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-elevated)] p-1" aria-label="下载镜像切换">
-    <button type="button" data-mirror-choice="official" class="cursor-pointer rounded-md px-3 py-1.5 text-xs font-medium transition-colors">GitHub 官方直链</button>
-    <button type="button" data-mirror-choice="proxy" class="cursor-pointer rounded-md px-3 py-1.5 text-xs font-medium transition-colors">ghfast.top 国内加速</button>
+  <div class="inline-flex w-fit theme-control border border-[var(--border-subtle)] bg-[var(--bg-elevated)] p-1" aria-label="下载镜像切换">
+    <button type="button" data-mirror-choice="official" class="cursor-pointer theme-control px-3 py-1.5 text-xs font-medium transition-colors">GitHub 官方直链</button>
+    <button type="button" data-mirror-choice="proxy" class="cursor-pointer theme-control px-3 py-1.5 text-xs font-medium transition-colors">ghfast.top 国内加速</button>
   </div>
 </div>
 
