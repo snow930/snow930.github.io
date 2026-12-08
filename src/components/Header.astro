@@ -12,7 +12,7 @@ function isActive(href: string): boolean {
 <header
   class="sticky top-0 z-40 border-b border-[var(--border-subtle)] bg-[var(--bg-canvas)]/92 backdrop-blur-md"
 >
-  <div class="mx-auto flex h-16 max-w-6xl items-center justify-between gap-4 px-4 sm:px-6">
+  <div class="mx-auto flex h-16 max-w-7xl items-center justify-between gap-2 px-4 sm:px-6">
     <a
       href="/"
       class="flex items-center gap-2.5 text-[var(--text-primary)] font-bold tracking-tight hover:opacity-90 transition-opacity"
@@ -24,8 +24,8 @@ function isActive(href: string): boolean {
         <span class="text-[var(--accent-cyan)]">&gt;</span><span class="text-[var(--accent-amber)]">_</span>
       </span>
       <span class="text-base tracking-tight">{SITE.brand}</span>
-      <span class="hidden sm:inline-block text-xs font-mono text-[var(--text-muted)] font-normal">
-        / tech-hub
+      <span class="hidden xl:inline-block text-xs font-mono text-[var(--text-muted)] font-normal">
+        / Snow X99
       </span>
     </a>
 
@@ -37,7 +37,7 @@ function isActive(href: string): boolean {
             <a
               href={item.href}
               class:list={[
-                'rounded-lg px-3.5 py-2 text-sm font-medium transition-colors',
+                'rounded-lg px-2 py-2 text-xs lg:px-3 lg:text-sm font-medium whitespace-nowrap transition-colors',
                 active
                   ? 'bg-[var(--bg-elevated)] text-[var(--text-primary)]'
                   : 'text-[var(--text-secondary)] hover:bg-[var(--bg-elevated)]/70 hover:text-[var(--text-primary)]',
@@ -64,7 +64,7 @@ function isActive(href: string): boolean {
         </svg>
         <span class="hidden sm:inline">搜索</span>
         <kbd
-          class="hidden sm:inline-block rounded bg-[var(--bg-elevated)] px-1.5 py-0.5 font-mono text-[10px] text-[var(--text-muted)]"
+          class="hidden lg:inline-block rounded bg-[var(--bg-elevated)] px-1.5 py-0.5 font-mono text-[10px] text-[var(--text-muted)]"
         >
           Ctrl K
         </kbd>
@@ -104,7 +104,7 @@ function isActive(href: string): boolean {
         href={SITE.githubProfileUrl}
         target="_blank"
         rel="noopener noreferrer"
-        class="hidden sm:inline-flex h-8 w-8 items-center justify-center rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-surface)] text-[var(--text-secondary)] hover:border-[var(--border-strong)] hover:text-[var(--text-primary)] transition-colors"
+        class="hidden lg:inline-flex h-8 w-8 items-center justify-center rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-surface)] text-[var(--text-secondary)] hover:border-[var(--border-strong)] hover:text-[var(--text-primary)] transition-colors"
         aria-label="访问 GitHub 主页"
         title="GitHub 主页"
       >

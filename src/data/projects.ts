@@ -19,18 +19,19 @@ export interface CuratedProject {
 
 export const CURATED_PROJECTS: CuratedProject[] = [
   {
-    id: 'x99-tf-bios',
-    name: 'X99-TF-Bilingual-Modded-BIOS',
-    title: '华南金牌 X99 系列双语魔改 BIOS 套件',
+    id: 'snowmod-x99bios',
+    name: 'SnowMod-X99BIOS',
+    title: 'Snow X99 定制 BIOS 系列（10 品牌 / 38 款主板）',
     category: 'x99',
     summary:
-      '基于 V3.0 与 V6.0 两代官方基底深度定制的 X99-TF 固件套件（同时拓展支持 X99-XD3 / X99-T / 火神革命 X99）：整合中英双语菜单、全动态鸡血、IA/CLR 独立电压调节与原生 PciBus ReBAR 跨代移植。',
+      '面向 Intel LGA2011-3 X99 平台的开源定制固件系列，覆盖 10 个品牌、38 款主板与 39 套方案，整合全量双语、A134C001 全动态鸡血、IA/CLR/SA 调压、隐藏菜单与原生 PciBus ReBAR。',
     highlights: [
-      '提供 X99-TF V3.0 稳定版、V6.0 原生 ReBAR 移植版及多款 X99 衍生板型支持',
-      '保留 E5 v4 微码，新增 TPM2 / SmartFan IV / S5 定时开机等特性',
-      '配套 Windows 下仅刷 8 MB BIOS 区的安全升级与无损回退脚本',
+      '39 套方案均提供甜点默认版与 _DEF 原版默认版，兼顾纯 UEFI ReBAR 和老显卡兼容',
+      '单路与双路专属 MpAll 调压驱动，配套隐藏超频及内存时序菜单',
+      '提供 8MB BIOS_ONLY、16MB FULL、FPT、原厂 bak 备份与 Win11 微码开关',
     ],
-    repo: 'X99-TF-Bilingual-Modded-BIOS',
+    repo: 'SnowMod-X99BIOS',
+    docsUrl: '/boards/',
     blogSlug: 'x99-tf-modded-bios-guide',
     status: '持续维护',
     featured: true,

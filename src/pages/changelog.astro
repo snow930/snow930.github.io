@@ -1,0 +1,449 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { getSnowModPortalData } from '../lib/snowmod';
+
+const { releases, boards } = await getSnowModPortalData();
+
+const releaseEntries = releases.map((release) => ({
+  release,
+  board:
+    boards.find((item) => item.slug === release.boardSlug) ??
+    boards.find((item) => item.releaseTag === release.tagName),
+}));
+
+const recommendedBoards = boards.filter((board) => board.isRecommended);
+const remainingBoards = boards.filter((board) => !board.isRecommended);
+const statusGroups = [...new Set(remainingBoards.map((board) => board.status))].map((status) => {
+  const items = remainingBoards.filter((board) => board.status === status);
+  return {
+    id: `status-${status}`,
+    title: items[0]?.statusLabel ?? status,
+    description: '以下套件按当前发布状态归类，刷写前请核对主板型号与 Release 说明。',
+    boards: items,
+  };
+});
+const fallbackGroups = [
+  ...(recommendedBoards.length > 0
+    ? [
+        {
+          id: 'recommended-boards',
+          title: '推荐套件',
+          description: '优先列出的推荐配置；仍需以具体主板、硬件 revision 与发布说明为准。',
+          boards: recommendedBoards,
+        },
+      ]
+    : []),
+  ...statusGroups,
+];
+
+function markdownSummary(markdown = '', maxLength = 220): string {
+  const text = markdown
+    .replace(/```[\s\S]*?```/g, ' ')
+    .replace(/~~~[\s\S]*?~~~/g, ' ')
+    .replace(/!\[([^\]]*)\]\([^)]*\)/g, '$1')
+    .replace(/\[([^\]]+)\]\([^)]*\)/g, '$1')
+    .replace(/\[([^\]]+)\]\[[^\]]*\]/g, '$1')
+    .replace(/<[^>]+>/g, ' ')
+    .replace(/^\s{0,3}(?:#{1,6}|>|[-+*]|\d+\.)\s+/gm, '')
+    .replace(/^\s*\|?(?:\s*:?-+:?\s*\|?)+\s*$/gm, ' ')
+    .replace(/[|*_~`]/g, '')
+    .replace(/\s+/g, ' ')
+    .trim();
+
+  if (!text) return '该版本未附文字说明，请查看 GitHub Release 与套件资产。';
+  return text.length > maxLength ? `${text.slice(0, maxLength).trimEnd()}…` : text;
+}
+
+function formatDate(value: string): string {
+  const date = new Date(value);
+  if (Number.isNaN(date.getTime())) return value;
+  return new Intl.DateTimeFormat('zh-CN', {
+    year: 'numeric',
+    month: '2-digit',
+    day: '2-digit',
+    timeZone: 'UTC',
+  }).format(date);
+}
+
+function formatSize(bytes: number): string {
+  if (!Number.isFinite(bytes) || bytes <= 0) return '大小未知';
+  const units = ['B', 'KB', 'MB', 'GB'];
+  const unitIndex = Math.min(Math.floor(Math.log(bytes) / Math.log(1024)), units.length - 1);
+  const size = bytes / 1024 ** unitIndex;
+  return `${size.toFixed(unitIndex === 0 ? 0 : size >= 10 ? 1 : 2)} ${units[unitIndex]}`;
+}
+---
+
+<BaseLayout
+  title="SnowMod 更新日志"
+  description="SnowMod v5 架构演进、全系 _DEF 与 38 款主板 39 套 BIOS 覆盖里程碑，以及 GitHub Releases 更新、下载资产和镜像直链。"
+>
+  <div class="mx-auto max-w-6xl px-4 py-10 sm:px-6 sm:py-14">
+    <header class="border-b border-[var(--border-subtle)] pb-9" data-pagefind-body>
+      <div class="font-mono text-xs font-semibold uppercase tracking-[0.2em] text-[var(--accent-cyan)]">
+        SnowMod / Changelog
+      </div>
+      <h1 class="mt-4 text-3xl font-extrabold tracking-tight text-[var(--text-primary)] sm:text-4xl">
+        SnowMod 更新日志
+      </h1>
+      <p class="mt-4 max-w-3xl text-base leading-relaxed text-[var(--text-secondary)]">
+        汇总架构与覆盖里程碑，并将 GitHub Releases、主板档案和下载资产放在同一条时间线上。
+        版本说明以 GitHub 原始发布页为准，刷写前请备份原 BIOS 并确认主板型号。
+      </p>
+
+      <div class="mt-8 grid gap-4 md:grid-cols-3">
+        <section class="surface-card rounded-xl p-5">
+          <div class="font-mono text-xs text-[var(--accent-cyan)]">ARCHITECTURE / V5</div>
+          <h2 class="mt-2 text-lg font-bold text-[var(--text-primary)]">SnowMod v5 架构演进</h2>
+          <p class="mt-2 text-sm leading-7 text-[var(--text-secondary)]">
+            主力方案升级至 <code>A134C001</code> v5，提供 IA / CLR / SA 三路负压、默认 <code>[-]</code> 符号与 PCU CSR 同步，并完善双路 MpAll 伴随驱动。
+          </p>
+        </section>
+        <section class="surface-card rounded-xl p-5">
+          <div class="font-mono text-xs text-[var(--accent-amber)]">DEFAULT / _DEF</div>
+          <h2 class="mt-2 text-lg font-bold text-[var(--text-primary)]">全系 _DEF 上线</h2>
+          <p class="mt-2 text-sm leading-7 text-[var(--text-secondary)]">
+            38 款主板、39 套方案均提供 <code>_DEF</code> 原版默认版：保留全部魔改功能，同时恢复原厂 CSM 等默认设置，服务老显卡与无 GOP 环境。
+          </p>
+        </section>
+        <section class="surface-card rounded-xl p-5">
+          <div class="font-mono text-xs text-[var(--accent-emerald)]">COVERAGE / 38 + 39</div>
+          <h2 class="mt-2 text-lg font-bold text-[var(--text-primary)]">38 款 / 39 套覆盖</h2>
+          <p class="mt-2 text-sm leading-7 text-[var(--text-secondary)]">
+            已形成 38 款主板、39 套 BIOS 套件的覆盖里程碑；同型号不同套件仍需分别核对，不可混刷。
+          </p>
+        </section>
+      </div>
+    </header>
+
+    <section class="mt-8 surface-card rounded-xl p-4 sm:p-5" aria-labelledby="mirror-heading">
+      <div class="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+        <div>
+          <h2 id="mirror-heading" class="text-sm font-bold text-[var(--text-primary)]">下载线路</h2>
+          <p id="mirror-status" class="mt-1 text-xs text-[var(--text-muted)]" aria-live="polite">
+            当前：GitHub 官方直链
+          </p>
+        </div>
+        <div class="inline-flex w-fit rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-elevated)] p-1" role="group" aria-label="GitHub 下载镜像">
+          <button
+            type="button"
+            data-mirror="official"
+            aria-pressed="true"
+            class="rounded-md px-3 py-2 text-xs font-semibold text-[var(--text-secondary)] transition-colors hover:text-[var(--text-primary)] aria-pressed:bg-[var(--bg-surface)] aria-pressed:text-[var(--accent-cyan)] aria-pressed:shadow-sm"
+          >
+            GitHub 官方直链
+          </button>
+          <button
+            type="button"
+            data-mirror="proxy"
+            aria-pressed="false"
+            class="rounded-md px-3 py-2 text-xs font-semibold text-[var(--text-secondary)] transition-colors hover:text-[var(--text-primary)] aria-pressed:bg-[var(--bg-surface)] aria-pressed:text-[var(--accent-cyan)] aria-pressed:shadow-sm"
+          >
+            ghfast.top 镜像
+          </button>
+        </div>
+      </div>
+      <p class="mt-3 text-xs leading-6 text-[var(--text-muted)]">
+        镜像仅改写本页 GitHub 链接，选择会保存在当前浏览器。若镜像不可用，可随时切回官方直链。
+      </p>
+    </section>
+
+    <section class="mt-12" aria-labelledby="releases-heading">
+      <div class="flex flex-col gap-5 border-b border-[var(--border-subtle)] pb-6 sm:flex-row sm:items-end sm:justify-between">
+        <div>
+          <div class="font-mono text-xs uppercase tracking-wider text-[var(--text-muted)]">GitHub Releases</div>
+          <h2 id="releases-heading" class="mt-2 text-2xl font-extrabold text-[var(--text-primary)]">版本时间线</h2>
+          <p id="release-count" class="mt-2 text-xs text-[var(--text-muted)]" aria-live="polite">
+            {releases.length > 0 ? `共 ${releases.length} 个版本，按发布时间由新到旧排列` : `Release 数据暂时不可用；可搜索 ${boards.length} 套回退固件`}
+          </p>
+        </div>
+        <label class="block w-full sm:max-w-sm">
+          <span class="sr-only">按主板、目录或 Release 标签搜索</span>
+          <input
+            id="release-search"
+            type="search"
+            placeholder="搜索主板、目录或 Release 标签…"
+            autocomplete="off"
+            aria-controls="release-timeline"
+            class="w-full rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-4 py-2.5 text-sm text-[var(--text-primary)] outline-none transition-colors placeholder:text-[var(--text-muted)] focus:border-[var(--accent-cyan)] focus:ring-2 focus:ring-[var(--accent-cyan-soft)]"
+          />
+        </label>
+      </div>
+
+      {releases.length > 0 ? (
+        <div id="release-timeline" data-mode="releases" class="mt-8 space-y-6">
+          {releaseEntries.map(({ release, board }) => {
+            const searchText = [
+              release.tagName,
+              release.name,
+              release.boardSlug,
+              release.boardTitle,
+              board?.slug,
+              board?.brand,
+              board?.model,
+              board?.dir,
+              board?.releaseTag,
+            ]
+              .filter(Boolean)
+              .join(' ')
+              .toLocaleLowerCase();
+
+            return (
+              <article
+                id={`release-${release.tagName}`}
+                class="release-entry surface-card rounded-xl p-5 sm:p-6"
+                data-release-entry
+                data-search={searchText}
+              >
+                <div class="flex flex-col gap-4 border-b border-[var(--border-subtle)] pb-5 sm:flex-row sm:items-start sm:justify-between">
+                  <div class="min-w-0">
+                    <div class="flex flex-wrap items-center gap-2 text-xs text-[var(--text-muted)]">
+                      <time datetime={release.publishedAt} class="font-mono">{formatDate(release.publishedAt)}</time>
+                      <span aria-hidden="true">·</span>
+                      <span>{release.totalDownloads.toLocaleString('zh-CN')} 次下载</span>
+                    </div>
+                    <h3 class="mt-2 break-words text-xl font-bold text-[var(--text-primary)]">
+                      <a href={`#release-${release.tagName}`} class="hover:text-[var(--accent-cyan)]">
+                        {release.name || release.tagName}
+                      </a>
+                    </h3>
+                    <div class="mt-2 flex flex-wrap items-center gap-2">
+                      <span class="rounded bg-[var(--bg-elevated)] px-2 py-1 font-mono text-xs text-[var(--accent-cyan)]">{release.tagName}</span>
+                      {board?.isRecommended && (
+                        <span class="rounded bg-[var(--accent-emerald-soft)] px-2 py-1 text-xs font-semibold text-[var(--accent-emerald)]">推荐</span>
+                      )}
+                    </div>
+                  </div>
+                  <a
+                    href={release.htmlUrl}
+                    data-gh-url={release.htmlUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="inline-flex w-fit shrink-0 items-center rounded-lg border border-[var(--border-subtle)] px-3 py-2 text-xs font-semibold text-[var(--text-secondary)] transition-colors hover:border-[var(--accent-cyan)] hover:text-[var(--accent-cyan)]"
+                  >
+                    查看 GitHub Release ↗
+                  </a>
+                </div>
+
+                <p class="mt-5 text-sm leading-7 text-[var(--text-secondary)]">{markdownSummary(release.body)}</p>
+
+                {board && (
+                  <section class="mt-5 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-elevated)] p-4" aria-label="匹配的主板档案">
+                    <div class="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+                      <div>
+                        <div class="font-mono text-[11px] uppercase tracking-wider text-[var(--text-muted)]">Matched board / {board.slug}</div>
+                        <h4 class="mt-1 font-bold text-[var(--text-primary)]">{board.brand} {board.model}</h4>
+                        <p class="mt-1 text-xs leading-6 text-[var(--text-secondary)]">
+                          {release.boardTitle ?? board.dir} · {board.statusLabel} · <code>{board.releaseTag}</code>
+                        </p>
+                      </div>
+                      <a
+                        href={board.kitUrl}
+                        data-gh-url={board.kitUrl.startsWith('https://github.com/') ? board.kitUrl : undefined}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class="inline-flex w-fit shrink-0 items-center rounded-lg bg-[var(--accent-cyan-soft)] px-3 py-2 text-xs font-semibold text-[var(--accent-cyan)] hover:underline"
+                      >
+                        打开对应套件 ↗
+                      </a>
+                    </div>
+                  </section>
+                )}
+
+                <div class="mt-5">
+                  <h4 class="text-xs font-bold uppercase tracking-wider text-[var(--text-muted)]">
+                    下载资产 / {release.assets.length}
+                  </h4>
+                  {release.assets.length > 0 ? (
+                    <ul class="mt-3 space-y-2">
+                      {release.assets.map((asset) => (
+                        <li class="flex flex-col gap-3 rounded-lg border border-[var(--border-subtle)] p-3 sm:flex-row sm:items-center sm:justify-between">
+                          <div class="min-w-0">
+                            <a
+                              href={asset.browserDownloadUrl}
+                              data-gh-url={asset.browserDownloadUrl}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              download
+                              class="break-all font-mono text-sm font-semibold text-[var(--accent-cyan)] hover:underline"
+                            >
+                              {asset.name}
+                            </a>
+                            <div class="mt-1 text-xs text-[var(--text-muted)]">
+                              {formatSize(asset.size)} · {asset.downloadCount.toLocaleString('zh-CN')} 次下载
+                            </div>
+                          </div>
+                          <a
+                            href={asset.browserDownloadUrl}
+                            data-gh-url={asset.browserDownloadUrl}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            class="inline-flex w-fit shrink-0 rounded-md border border-[var(--border-subtle)] px-3 py-1.5 text-xs font-semibold text-[var(--text-secondary)] hover:border-[var(--accent-cyan)] hover:text-[var(--accent-cyan)]"
+                          >
+                            直接下载 ↗
+                          </a>
+                        </li>
+                      ))}
+                    </ul>
+                  ) : (
+                    <p class="mt-3 text-xs text-[var(--text-muted)]">此 Release 暂无附件，请打开发布页查看说明。</p>
+                  )}
+                </div>
+              </article>
+            );
+          })}
+          <div id="release-search-empty" hidden class="surface-card rounded-xl p-8 text-center">
+            <h3 class="font-bold text-[var(--text-primary)]">没有匹配的版本</h3>
+            <p class="mt-2 text-sm text-[var(--text-secondary)]">请尝试主板型号、board slug 或完整 Release tag。</p>
+          </div>
+        </div>
+      ) : (
+        <div id="release-timeline" data-mode="boards" class="mt-8">
+          <div class="rounded-xl border border-[var(--accent-amber)] bg-[var(--accent-amber-soft)] p-5">
+            <h3 class="font-bold text-[var(--text-primary)]">Release 暂时无法读取，套件索引仍可使用</h3>
+            <p class="mt-2 text-sm leading-7 text-[var(--text-secondary)]">
+              下面保留 39 套覆盖成果的主板档案，按推荐与发布状态分组。套件链接仍可通过上方线路切换；版本日期、摘要和资产列表请以 GitHub 发布页为准。
+            </p>
+          </div>
+
+          {fallbackGroups.length > 0 ? (
+            <div class="mt-8 space-y-10">
+              {fallbackGroups.map((group) => (
+                <section aria-labelledby={group.id}>
+                  <h3 id={group.id} class="text-xl font-bold text-[var(--text-primary)]">{group.title}</h3>
+                  <p class="mt-2 text-sm text-[var(--text-secondary)]">{group.description}</p>
+                  <div class="mt-4 grid gap-4 md:grid-cols-2">
+                    {group.boards.map((board) => (
+                      <article
+                        class="release-entry surface-card rounded-xl p-5"
+                        data-release-entry
+                        data-search={`${board.brand} ${board.model} ${board.slug} ${board.dir} ${board.releaseTag} ${board.statusLabel}`.toLocaleLowerCase()}
+                      >
+                        <div class="flex flex-wrap items-center gap-2">
+                          <span class="rounded bg-[var(--bg-elevated)] px-2 py-1 text-xs font-semibold text-[var(--text-secondary)]">{board.statusLabel}</span>
+                          {board.isRecommended && (
+                            <span class="rounded bg-[var(--accent-emerald-soft)] px-2 py-1 text-xs font-semibold text-[var(--accent-emerald)]">推荐</span>
+                          )}
+                        </div>
+                        <h4 class="mt-3 text-lg font-bold text-[var(--text-primary)]">{board.brand} {board.model}</h4>
+                        <dl class="mt-3 space-y-1.5 text-xs leading-6 text-[var(--text-secondary)]">
+                          <div><dt class="inline text-[var(--text-muted)]">Board：</dt><dd class="inline font-mono">{board.slug}</dd></div>
+                          <div><dt class="inline text-[var(--text-muted)]">Release：</dt><dd class="inline font-mono">{board.releaseTag}</dd></div>
+                          <div><dt class="inline text-[var(--text-muted)]">目录：</dt><dd class="inline font-mono">{board.dir}</dd></div>
+                        </dl>
+                        <div class="mt-4 flex flex-wrap items-center gap-2">
+                          <a
+                            href={board.kitUrl}
+                            data-gh-url={board.kitUrl.startsWith('https://github.com/') ? board.kitUrl : undefined}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            class="inline-flex rounded-lg bg-[var(--accent-cyan-soft)] px-3 py-2 text-xs font-semibold text-[var(--accent-cyan)] hover:underline"
+                          >
+                            下载刷写套件 ↗
+                          </a>
+                          <a href={`/boards/${board.slug}/`} class="inline-flex rounded-lg border border-[var(--border-subtle)] px-3 py-2 text-xs font-semibold text-[var(--text-secondary)] hover:text-[var(--accent-cyan)]">主板详情 →</a>
+                        </div>
+                      </article>
+                    ))}
+                  </div>
+                </section>
+              ))}
+            </div>
+          ) : (
+            <p class="mt-6 surface-card rounded-xl p-6 text-sm leading-7 text-[var(--text-secondary)]">
+              主板索引也暂时不可用。站点已记录 38 款 / 39 套覆盖里程碑，请稍后刷新，或前往 SnowMod 的 GitHub Releases 核对套件。
+            </p>
+          )}
+          <div id="release-search-empty" hidden class="surface-card mt-6 rounded-xl p-8 text-center">
+            <h3 class="font-bold text-[var(--text-primary)]">没有匹配的套件</h3>
+            <p class="mt-2 text-sm text-[var(--text-secondary)]">请尝试品牌、主板型号、目录或 Release 标签。</p>
+          </div>
+        </div>
+      )}
+    </section>
+  </div>
+
+  <style>
+    .release-entry {
+      scroll-margin-top: 6rem;
+    }
+
+    [hidden] {
+      display: none !important;
+    }
+  </style>
+
+  <script>
+    type Mirror = 'official' | 'proxy';
+
+    const MIRROR_KEY = 'snowmod-mirror';
+    const mirrorButtons = document.querySelectorAll<HTMLButtonElement>('[data-mirror]');
+    const mirrorStatus = document.getElementById('mirror-status');
+
+    function storedMirror(): Mirror {
+      try {
+        return localStorage.getItem(MIRROR_KEY) === 'proxy' ? 'proxy' : 'official';
+      } catch {
+        return 'official';
+      }
+    }
+
+    function applyMirror(mirror: Mirror, persist = false) {
+      document.querySelectorAll<HTMLAnchorElement>('[data-gh-url]').forEach((link) => {
+        const originalUrl = link.dataset.ghUrl;
+        if (!originalUrl) return;
+        link.href = mirror === 'proxy' ? `https://ghfast.top/${originalUrl}` : originalUrl;
+      });
+
+      mirrorButtons.forEach((button) => {
+        button.setAttribute('aria-pressed', String(button.dataset.mirror === mirror));
+      });
+      if (mirrorStatus) {
+        mirrorStatus.textContent = mirror === 'proxy'
+          ? '当前：ghfast.top 镜像（https://ghfast.top/ + 原始 GitHub URL）'
+          : '当前：GitHub 官方直链';
+      }
+
+      if (persist) {
+        try {
+          localStorage.setItem(MIRROR_KEY, mirror);
+        } catch {
+          // 浏览器禁用存储时，镜像切换仍在当前页面生效。
+        }
+      }
+    }
+
+    mirrorButtons.forEach((button) => {
+      button.addEventListener('click', () => {
+        applyMirror(button.dataset.mirror === 'proxy' ? 'proxy' : 'official', true);
+      });
+    });
+    applyMirror(storedMirror());
+
+    const searchInput = document.getElementById('release-search') as HTMLInputElement | null;
+    const releaseItems = document.querySelectorAll<HTMLElement>('[data-release-entry]');
+    const searchEmpty = document.getElementById('release-search-empty');
+    const releaseCount = document.getElementById('release-count');
+    const timelineMode = document.getElementById('release-timeline')?.dataset.mode;
+
+    searchInput?.addEventListener('input', () => {
+      const query = searchInput.value.trim().toLocaleLowerCase();
+      let visibleCount = 0;
+
+      releaseItems.forEach((item) => {
+        const matches = !query || (item.dataset.search ?? '').includes(query);
+        item.hidden = !matches;
+        if (matches) visibleCount += 1;
+      });
+
+      if (searchEmpty) searchEmpty.hidden = visibleCount !== 0;
+      if (releaseCount) {
+        releaseCount.textContent = query
+          ? `找到 ${visibleCount} / ${releaseItems.length} 个匹配条目`
+          : timelineMode === 'releases'
+            ? `共 ${releaseItems.length} 个版本，按发布时间由新到旧排列`
+            : `共 ${releaseItems.length} 套回退固件，按推荐与状态分组`;
+      }
+    });
+  </script>
+</BaseLayout>

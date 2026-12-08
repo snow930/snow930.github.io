@@ -1,0 +1,308 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import MirrorToggle from '../../components/MirrorToggle.astro';
+import { getSnowModPortalData } from '../../lib/snowmod';
+import { SITE } from '../../config/site';
+
+const { boards, stats } = await getSnowModPortalData();
+const brands = [...new Set(boards.map((board) => board.brand))];
+const wizardBoards = boards.map((board) => ({
+  slug: board.slug,
+  dir: board.dir,
+  brand: board.brand,
+  model: board.model,
+  fid: board.fid,
+  kitUrl: board.kitUrl,
+  rom8mUrl: board.rom8mUrl,
+  rom16mUrl: board.rom16mUrl,
+  only8MB: board.only8MB,
+  imagesText: board.imagesText,
+  warning: board.warning,
+  statusLabel: board.statusLabel,
+}));
+const serializedWizardBoards = JSON.stringify(wizardBoards).replace(/</g, '\\u003c');
+
+function statusClass(status: string) {
+  if (status === 'verified') return 'border-[var(--accent-emerald)]/35 bg-[var(--accent-emerald-soft)] text-[var(--accent-emerald)]';
+  if (status === 'community') return 'border-[var(--accent-cyan)]/35 bg-[var(--accent-cyan-soft)] text-[var(--accent-cyan)]';
+  return 'border-[var(--accent-amber)]/35 bg-[var(--accent-amber-soft)] text-[var(--accent-amber)]';
+}
+---
+
+<BaseLayout
+  title="Snow X99 固件库 · 10 品牌 / 38 款主板 / 39 套方案"
+  description="按品牌、DDR3/DDR4、单双路、ReBAR 方案、$FID 与验证状态检索 SnowMod-X99BIOS 固件，使用三步选板向导获取安全刷写建议。"
+  canonicalPath="/boards/"
+>
+  <div class="mx-auto max-w-7xl px-4 py-10 sm:px-6 sm:py-14" data-pagefind-body>
+    <section class="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
+      <div class="max-w-3xl">
+        <div class="mb-3 font-mono text-xs font-semibold uppercase tracking-[0.2em] text-[var(--accent-cyan)]">SnowMod firmware archive</div>
+        <h1 class="text-3xl font-extrabold tracking-tight text-[var(--text-primary)] sm:text-4xl">找到完全匹配你主板的 Snow X99 方案</h1>
+        <p class="mt-4 text-sm leading-7 text-[var(--text-secondary)] sm:text-base">
+          覆盖 {stats.totalBrands} 个品牌、{stats.totalBoards} 款主板、{stats.totalSuites} 套方案。先核对 PCB 丝印与 <code class="font-mono text-[var(--accent-amber)]">$FID</code>，再下载固件；每套均含甜点默认版与 <code class="font-mono">_DEF</code> 原版默认版。
+        </p>
+      </div>
+      <div class="flex flex-wrap gap-3 text-sm font-semibold">
+        <a href="/guides/01-pre-flash-check/" class="rounded-lg bg-[var(--accent-cyan)] px-4 py-2.5 text-slate-950 hover:opacity-90">先读刷前核对 →</a>
+        <a href={SITE.snowmodUrl} target="_blank" rel="noopener noreferrer" class="rounded-lg border border-[var(--border-strong)] px-4 py-2.5 text-[var(--text-primary)] hover:bg-[var(--bg-elevated)]">GitHub 仓库 ↗</a>
+      </div>
+    </section>
+
+    <div class="mt-8"><MirrorToggle /></div>
+
+    <details class="surface-card mt-6 overflow-hidden rounded-2xl" open>
+      <summary class="cursor-pointer list-none px-5 py-5 sm:px-6">
+        <div class="flex items-center justify-between gap-4">
+          <div>
+            <div class="text-xs font-semibold text-[var(--accent-amber)]">SAFE FLASH WIZARD</div>
+            <h2 class="mt-1 text-xl font-bold text-[var(--text-primary)]">3 步防变砖选板向导</h2>
+            <p class="mt-1 text-xs leading-5 text-[var(--text-secondary)]">根据主板、显卡 GOP 与系统环境，给出套件、默认版和 Win11 微码处理建议。</p>
+          </div>
+          <span class="hidden rounded-full border border-[var(--accent-amber)]/35 bg-[var(--accent-amber-soft)] px-3 py-1 text-xs font-semibold text-[var(--accent-amber)] sm:inline">推荐先使用</span>
+        </div>
+      </summary>
+      <div class="grid gap-6 border-t border-[var(--border-subtle)] p-5 sm:p-6 lg:grid-cols-[1fr_1.15fr]">
+        <div class="space-y-5">
+          <div>
+            <div class="mb-3 flex items-center gap-2 text-sm font-semibold text-[var(--text-primary)]"><span class="font-mono text-[var(--accent-cyan)]">01</span> 核对主板</div>
+            <div class="grid gap-3 sm:grid-cols-[0.7fr_1.3fr]">
+              <label class="text-xs text-[var(--text-secondary)]">品牌
+                <select id="wizard-brand" class="mt-1.5 w-full rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-elevated)] px-3 py-2.5 text-sm text-[var(--text-primary)]">
+                  {brands.map((brand) => <option value={brand}>{brand}</option>)}
+                </select>
+              </label>
+              <label class="text-xs text-[var(--text-secondary)]">主板型号 / 方案
+                <select id="wizard-board" class="mt-1.5 w-full rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-elevated)] px-3 py-2.5 text-sm text-[var(--text-primary)]"></select>
+              </label>
+            </div>
+          </div>
+          <label class="block">
+            <span class="mb-3 flex items-center gap-2 text-sm font-semibold text-[var(--text-primary)]"><span class="font-mono text-[var(--accent-cyan)]">02</span> 显卡是否支持 UEFI GOP</span>
+            <select id="wizard-gpu" class="w-full rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-elevated)] px-3 py-2.5 text-sm text-[var(--text-primary)]">
+              <option value="gop">支持 UEFI GOP（GTX 900/10/16、RTX 20/30/40/50、RX 5000+、Intel Arc）</option>
+              <option value="legacy">老显卡 / 矿卡 / 无 GOP（GTX 600/700、CMP 30/40/50HX、P104 等）</option>
+              <option value="unknown">不确定，优先兼容性与可回退性</option>
+            </select>
+          </label>
+          <label class="block">
+            <span class="mb-3 flex items-center gap-2 text-sm font-semibold text-[var(--text-primary)]"><span class="font-mono text-[var(--accent-cyan)]">03</span> 当前操作系统</span>
+            <select id="wizard-os" class="w-full rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-elevated)] px-3 py-2.5 text-sm text-[var(--text-primary)]">
+              <option value="win11">Windows 11</option>
+              <option value="win10">Windows 10</option>
+              <option value="linux">Linux / PVE / 飞牛</option>
+            </select>
+          </label>
+        </div>
+
+        <div class="rounded-xl border border-[var(--accent-cyan)]/25 bg-[var(--accent-cyan-soft)] p-5" aria-live="polite">
+          <div class="text-xs font-semibold text-[var(--accent-cyan)]">实时推荐结果</div>
+          <h3 id="wizard-result-title" class="mt-2 text-lg font-bold text-[var(--text-primary)]"></h3>
+          <p id="wizard-result-subtitle" class="mt-1 text-xs text-[var(--text-secondary)]"></p>
+          <div class="mt-4 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-3 text-xs leading-6 text-[var(--text-secondary)]">
+            <div>脚本选择：<strong id="wizard-default-version" class="text-[var(--text-primary)]"></strong></div>
+            <div>优先运行：<code id="wizard-script" class="text-[var(--accent-amber)]">FLASH_WINDOWS_*_BIOS_ONLY.bat</code></div>
+            <div>镜像规格：<span id="wizard-images"></span></div>
+          </div>
+          <div id="wizard-warning" class="mt-3 hidden rounded-lg border border-[var(--accent-amber)]/35 bg-[var(--accent-amber-soft)] p-3 text-xs leading-6 text-[var(--accent-amber)]"></div>
+          <div id="wizard-win11" class="mt-3 hidden rounded-lg border border-red-500/35 bg-red-500/10 p-3 text-xs leading-6 text-red-500 dark:text-red-300">
+            <strong>Windows 11 必做：</strong>刷写并进入系统后，运行套件中的 <code>WIN11_MCUPDATE_TOGGLE.bat</code> 禁用 Windows Update 微码更新，避免系统微码覆盖 Haswell-EP 全核睿频效果。
+          </div>
+          <div class="mt-4 flex flex-wrap gap-2.5">
+            <a id="wizard-kit" href={boards[0].kitUrl} data-gh-url={boards[0].kitUrl} target="_blank" rel="noopener noreferrer" class="rounded-lg bg-[var(--accent-cyan)] px-4 py-2.5 text-sm font-semibold text-slate-950 hover:opacity-90">下载完整刷写套件</a>
+            <a id="wizard-detail" href={`/boards/${boards[0].slug}/`} class="rounded-lg border border-[var(--border-strong)] bg-[var(--bg-surface)] px-4 py-2.5 text-sm font-semibold text-[var(--text-primary)]">查看该板详情 →</a>
+          </div>
+        </div>
+      </div>
+    </details>
+
+    <section class="mt-10" aria-labelledby="board-filter-heading">
+      <div class="mb-5 flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
+        <div>
+          <h2 id="board-filter-heading" class="text-2xl font-bold tracking-tight text-[var(--text-primary)]">全部固件方案</h2>
+          <p class="mt-1 text-xs text-[var(--text-muted)]">支持主板名、<code>$FID</code>、目录名和 ROM 文件名组合检索。</p>
+        </div>
+        <div class="text-sm text-[var(--text-secondary)]"><strong id="board-match-count" class="font-mono text-[var(--accent-cyan)]">{boards.length}</strong> / {boards.length} 套匹配</div>
+      </div>
+
+      <div class="surface-card rounded-2xl p-4 sm:p-5">
+        <div class="grid gap-3 lg:grid-cols-[1.5fr_repeat(4,0.75fr)]">
+          <label class="lg:col-span-5">
+            <span class="sr-only">搜索固件</span>
+            <input id="board-search" type="search" placeholder="搜索 TF、DD41、X9MP2009、G3X99916、TFZH_V3R.ROM…" class="w-full rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-elevated)] px-4 py-2.5 text-sm text-[var(--text-primary)] outline-none placeholder:text-[var(--text-muted)] focus:border-[var(--accent-cyan)]" />
+          </label>
+          {[
+            { id: 'filter-memory', label: '内存', values: ['全部', 'DDR3', 'DDR4', 'DDR3/DDR4'] },
+            { id: 'filter-socket', label: '路数', values: ['全部', '单路', '双路'] },
+            { id: 'filter-rebar', label: 'ReBAR', values: ['全部', '原生', 'ReBarDxe', '双版'] },
+            { id: 'filter-status', label: '状态', values: ['全部', 'verified', 'community', 'untested'], labels: ['全部状态', '已实机验证', '社区已实测', '待实测'] },
+          ].map((filter) => (
+            <label>
+              <span class="sr-only">{filter.label}</span>
+              <select id={filter.id} class="w-full rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-elevated)] px-3 py-2 text-xs text-[var(--text-primary)]">
+                {filter.values.map((value, index) => <option value={value}>{filter.labels?.[index] ?? `${filter.label}：${value}`}</option>)}
+              </select>
+            </label>
+          ))}
+          <button id="board-filter-reset" type="button" class="cursor-pointer rounded-lg border border-[var(--border-subtle)] px-3 py-2 text-xs font-semibold text-[var(--text-secondary)] hover:border-[var(--accent-cyan)] hover:text-[var(--accent-cyan)]">重置筛选</button>
+        </div>
+        <div class="mt-4 flex flex-wrap gap-2" aria-label="按品牌筛选">
+          {['全部', ...brands].map((brand) => (
+            <button type="button" data-brand-filter={brand} aria-pressed={brand === '全部'} class:list={['cursor-pointer rounded-full border px-3 py-1.5 text-xs font-medium transition-colors', brand === '全部' ? 'border-[var(--accent-cyan)] bg-[var(--accent-cyan-soft)] text-[var(--accent-cyan)]' : 'border-[var(--border-subtle)] text-[var(--text-secondary)] hover:border-[var(--border-strong)]']}>{brand}</button>
+          ))}
+        </div>
+      </div>
+
+      <div id="board-grid" class="mt-6 grid gap-4 md:grid-cols-2 xl:grid-cols-3">
+        {boards.map((board) => (
+          <article
+            data-board-card
+            data-brand={board.brand}
+            data-memory={board.memoryType}
+            data-socket={board.socketType}
+            data-rebar={board.rebarType}
+            data-status={board.status}
+            data-search={`${board.brand} ${board.brandEn} ${board.model} ${board.dir} ${board.fid} ${board.imagesText}`.toLowerCase()}
+            class="surface-card surface-card-interactive flex flex-col rounded-2xl p-5"
+          >
+            <div class="flex items-start justify-between gap-3">
+              <div>
+                <div class="text-xs font-semibold text-[var(--accent-cyan)]">{board.brand} · {board.brandEn}</div>
+                <h3 class="mt-1.5 text-lg font-bold tracking-tight text-[var(--text-primary)]">{board.model}</h3>
+              </div>
+              {board.isRecommended && <span class="shrink-0 rounded-full bg-[var(--accent-amber-soft)] px-2 py-1 text-[10px] font-semibold text-[var(--accent-amber)]">推荐</span>}
+            </div>
+            {board.subtitle && <p class="mt-2 min-h-10 text-xs leading-5 text-[var(--text-secondary)]">{board.subtitle}</p>}
+            <div class="mt-3 flex flex-wrap gap-1.5 text-[10px] font-medium">
+              <span class:list={['rounded-md border px-2 py-1', statusClass(board.status)]}>{board.statusLabel}</span>
+              <span class="rounded-md border border-[var(--border-subtle)] px-2 py-1 text-[var(--text-secondary)]">{board.rebarType} ReBAR</span>
+              <span class="rounded-md border border-[var(--border-subtle)] px-2 py-1 text-[var(--text-secondary)]">{board.memoryType}</span>
+              <span class="rounded-md border border-[var(--border-subtle)] px-2 py-1 text-[var(--text-secondary)]">{board.socketType}</span>
+            </div>
+            <div class="mt-3 font-mono text-xs text-[var(--text-muted)]">$FID: <span class="text-[var(--text-primary)]">{board.fid || '上游未标注'}</span></div>
+            {board.warning && <p class="mt-3 line-clamp-2 rounded-lg border border-[var(--accent-amber)]/25 bg-[var(--accent-amber-soft)] px-3 py-2 text-[11px] leading-5 text-[var(--accent-amber)]">{board.warning}</p>}
+            <div class="mt-auto flex items-center gap-2 pt-5">
+              <a href={board.kitUrl} data-gh-url={board.kitUrl} target="_blank" rel="noopener noreferrer" class="rounded-lg bg-[var(--accent-cyan)] px-3 py-2 text-xs font-semibold text-slate-950 hover:opacity-90">刷写套件 ↓</a>
+              <a href={`/boards/${board.slug}/`} class="rounded-lg border border-[var(--border-subtle)] px-3 py-2 text-xs font-semibold text-[var(--text-secondary)] hover:border-[var(--border-strong)] hover:text-[var(--text-primary)]">详情与说明 →</a>
+            </div>
+          </article>
+        ))}
+      </div>
+      <div id="board-empty" class="surface-card mt-6 hidden rounded-2xl p-10 text-center">
+        <h3 class="font-semibold text-[var(--text-primary)]">没有匹配的固件方案</h3>
+        <p class="mt-2 text-sm text-[var(--text-secondary)]">请缩短关键词或重置筛选；不要在型号不确定时尝试互刷。</p>
+      </div>
+    </section>
+  </div>
+
+  <script id="snowmod-wizard-data" type="application/json" set:html={serializedWizardBoards}></script>
+  <script>
+    const boardData = JSON.parse(document.getElementById('snowmod-wizard-data')?.textContent || '[]');
+    const brandSelect = document.getElementById('wizard-brand') as HTMLSelectElement | null;
+    const boardSelect = document.getElementById('wizard-board') as HTMLSelectElement | null;
+    const gpuSelect = document.getElementById('wizard-gpu') as HTMLSelectElement | null;
+    const osSelect = document.getElementById('wizard-os') as HTMLSelectElement | null;
+
+    function selectedBoard() {
+      return boardData.find((board: { slug: string }) => board.slug === boardSelect?.value) || boardData[0];
+    }
+
+    function currentMirrorMode() {
+      try { return localStorage.getItem('snowmod-mirror') === 'proxy' ? 'proxy' : 'official'; } catch { return 'official'; }
+    }
+
+    function updateWizard() {
+      const board = selectedBoard();
+      if (!board || !boardSelect) return;
+      const legacyGpu = gpuSelect?.value !== 'gop';
+      const setText = (id: string, value: string) => { const element = document.getElementById(id); if (element) element.textContent = value; };
+      setText('wizard-result-title', `${board.brand} ${board.model}`);
+      setText('wizard-result-subtitle', `${board.statusLabel} · $FID: ${board.fid || '上游未标注'} · ${board.dir}`);
+      setText('wizard-default-version', legacyGpu ? '_DEF 原版默认版（保留原厂 CSM 默认设置）' : '甜点默认版（纯 UEFI + ReBAR 开箱启用）');
+      setText('wizard-images', `${board.only8MB ? '仅 8MB *_8M.bin' : '优先 8MB *_8M.bin；16MB *.ROM 仅用于整片恢复'} · ${board.imagesText}`);
+      const kit = document.getElementById('wizard-kit') as HTMLAnchorElement | null;
+      if (kit) {
+        kit.dataset.ghUrl = board.kitUrl;
+        kit.href = currentMirrorMode() === 'proxy' ? `https://ghfast.top/${board.kitUrl}` : board.kitUrl;
+      }
+      const detail = document.getElementById('wizard-detail') as HTMLAnchorElement | null;
+      if (detail) detail.href = `/boards/${board.slug}/`;
+      const warning = document.getElementById('wizard-warning');
+      if (warning) { warning.textContent = board.warning; warning.classList.toggle('hidden', !board.warning); }
+      document.getElementById('wizard-win11')?.classList.toggle('hidden', osSelect?.value !== 'win11');
+    }
+
+    function fillBoards() {
+      if (!boardSelect || !brandSelect) return;
+      const previous = boardSelect.value;
+      const matching = boardData.filter((board: { brand: string }) => board.brand === brandSelect.value);
+      boardSelect.replaceChildren(...matching.map((board: { slug: string; model: string; fid: string; dir: string }) => {
+        const option = document.createElement('option');
+        option.value = board.slug;
+        option.textContent = `${board.model}${board.fid ? ` · ${board.fid}` : ''}`;
+        option.title = board.dir;
+        return option;
+      }));
+      if (matching.some((board: { slug: string }) => board.slug === previous)) boardSelect.value = previous;
+      updateWizard();
+    }
+
+    brandSelect?.addEventListener('change', fillBoards);
+    boardSelect?.addEventListener('change', updateWizard);
+    gpuSelect?.addEventListener('change', updateWizard);
+    osSelect?.addEventListener('change', updateWizard);
+    document.addEventListener('snowmod:mirror', () => {
+      const kit = document.getElementById('wizard-kit') as HTMLAnchorElement | null;
+      const url = kit?.dataset.ghUrl;
+      if (kit && url) kit.href = currentMirrorMode() === 'proxy' ? `https://ghfast.top/${url}` : url;
+    });
+    fillBoards();
+
+    const cards = [...document.querySelectorAll<HTMLElement>('[data-board-card]')];
+    const search = document.getElementById('board-search') as HTMLInputElement | null;
+    const memory = document.getElementById('filter-memory') as HTMLSelectElement | null;
+    const socket = document.getElementById('filter-socket') as HTMLSelectElement | null;
+    const rebar = document.getElementById('filter-rebar') as HTMLSelectElement | null;
+    const status = document.getElementById('filter-status') as HTMLSelectElement | null;
+    const brandButtons = [...document.querySelectorAll<HTMLButtonElement>('[data-brand-filter]')];
+    let activeBrand = '全部';
+
+    function filterBoards() {
+      const keyword = (search?.value || '').trim().toLowerCase();
+      let count = 0;
+      cards.forEach((card) => {
+        const visible = (activeBrand === '全部' || card.dataset.brand === activeBrand)
+          && (!keyword || (card.dataset.search || '').includes(keyword))
+          && (!memory || memory.value === '全部' || card.dataset.memory === memory.value)
+          && (!socket || socket.value === '全部' || card.dataset.socket === socket.value)
+          && (!rebar || rebar.value === '全部' || card.dataset.rebar === rebar.value)
+          && (!status || status.value === '全部' || card.dataset.status === status.value);
+        card.classList.toggle('hidden', !visible);
+        if (visible) count += 1;
+      });
+      const counter = document.getElementById('board-match-count');
+      if (counter) counter.textContent = String(count);
+      document.getElementById('board-empty')?.classList.toggle('hidden', count !== 0);
+      brandButtons.forEach((button) => {
+        const active = button.dataset.brandFilter === activeBrand;
+        button.setAttribute('aria-pressed', String(active));
+        button.classList.toggle('border-[var(--accent-cyan)]', active);
+        button.classList.toggle('bg-[var(--accent-cyan-soft)]', active);
+        button.classList.toggle('text-[var(--accent-cyan)]', active);
+        button.classList.toggle('border-[var(--border-subtle)]', !active);
+        button.classList.toggle('text-[var(--text-secondary)]', !active);
+      });
+    }
+
+    search?.addEventListener('input', filterBoards);
+    [memory, socket, rebar, status].forEach((select) => select?.addEventListener('change', filterBoards));
+    brandButtons.forEach((button) => button.addEventListener('click', () => { activeBrand = button.dataset.brandFilter || '全部'; filterBoards(); }));
+    document.getElementById('board-filter-reset')?.addEventListener('click', () => {
+      activeBrand = '全部';
+      if (search) search.value = '';
+      [memory, socket, rebar, status].forEach((select) => { if (select) select.value = '全部'; });
+      filterBoards();
+      search?.focus();
+    });
+  </script>
+</BaseLayout>

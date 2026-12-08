@@ -3,9 +3,11 @@ name: Deploy snow930 Tech Portal to GitHub Pages
 on:
   push:
     branches: ["main"]
+  repository_dispatch:
+    types: [snowmod-updated]
   schedule:
-    # 每天 UTC 00:00（北京时间 08:00）自动重建，确保 GitHub 项目 Stars / Discussions 数据保持最新
-    - cron: "0 0 * * *"
+    # 每天 UTC 02:00（北京时间 10:00）自动重建，同步固件 Release、Stars 与 Discussions
+    - cron: "0 2 * * *"
   workflow_dispatch:
 
 permissions:

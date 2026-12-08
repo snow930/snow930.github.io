@@ -1,0 +1,137 @@
+---
+import { getCollection, render, type CollectionEntry } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Comments from '../../components/Comments.astro';
+import { formatDateCN } from '../../lib/github';
+
+export async function getStaticPaths() {
+  const guides = (await getCollection('guides')).sort((a, b) => a.data.order - b.data.order);
+
+  return guides.map((guide, index) => ({
+    params: { slug: guide.id },
+    props: {
+      guide,
+      prevGuide: guides[index - 1] ?? null,
+      nextGuide: guides[index + 1] ?? null,
+    },
+  }));
+}
+
+interface Props {
+  guide: CollectionEntry<'guides'>;
+  prevGuide: CollectionEntry<'guides'> | null;
+  nextGuide: CollectionEntry<'guides'> | null;
+}
+
+const { guide, prevGuide, nextGuide } = Astro.props;
+const { Content, headings } = await render(guide);
+const tocHeadings = headings.filter((heading) => heading.depth >= 2 && heading.depth <= 3);
+---
+
+<BaseLayout title={guide.data.title} description={guide.data.description}>
+  <div class="mx-auto max-w-6xl px-4 py-10 sm:px-6 sm:py-14">
+    <div class="mb-6 flex flex-wrap items-center justify-between gap-3">
+      <a
+        href="/guides/"
+        class="inline-flex items-center gap-1.5 text-xs font-medium text-[var(--text-muted)] hover:text-[var(--accent-cyan)] transition-colors"
+      >
+        ← 返回教程中心
+      </a>
+      <span class="font-mono text-[11px] text-[var(--text-muted)]">
+        LEARNING PATH {String(guide.data.order).padStart(2, '0')} / 04
+      </span>
+    </div>
+
+    <div class="grid grid-cols-1 gap-10 lg:grid-cols-12">
+      <article class="min-w-0 lg:col-span-9" data-pagefind-body>
+        <header class="space-y-4 border-b border-[var(--border-subtle)] pb-7">
+          <div class="flex flex-wrap items-center gap-2.5 text-xs text-[var(--text-muted)]">
+            <span class="rounded-md border border-[var(--accent-cyan)]/30 bg-[var(--accent-cyan-soft)] px-2.5 py-1 font-mono text-[11px] font-semibold text-[var(--accent-cyan)]">
+              {guide.data.badge}
+            </span>
+            <span class="font-mono">更新于 {formatDateCN(guide.data.updatedDate)}</span>
+            <span class="font-mono">· {guide.data.readTime}</span>
+          </div>
+
+          <h1 class="text-2xl sm:text-3xl lg:text-4xl font-extrabold tracking-tight text-[var(--text-primary)] leading-tight">
+            {guide.data.title}
+          </h1>
+
+          <p class="text-base leading-relaxed text-[var(--text-secondary)]">
+            {guide.data.description}
+          </p>
+
+          <div class="flex flex-wrap items-center gap-2 pt-1 text-xs text-[var(--text-muted)]">
+            <span class="h-1.5 w-1.5 rounded-full bg-[var(--accent-emerald)]"></span>
+            先备份、再修改；一次只改变一个变量。
+          </div>
+        </header>
+
+        <div class="prose prose-slate dark:prose-invert portal-prose max-w-none pt-8">
+          <Content />
+        </div>
+
+        {(prevGuide || nextGuide) && (
+          <nav
+            class="mt-12 grid grid-cols-1 gap-4 border-t border-[var(--border-subtle)] pt-8 sm:grid-cols-2"
+            aria-label="教程步骤导航"
+          >
+            <div>
+              {prevGuide && (
+                <a
+                  href={`/guides/${prevGuide.id}/`}
+                  class="surface-card surface-card-interactive group block h-full rounded-xl p-4"
+                >
+                  <div class="font-mono text-xs text-[var(--text-muted)]">← 上一步 · {String(prevGuide.data.order).padStart(2, '0')}</div>
+                  <div class="mt-1 text-sm font-semibold leading-snug text-[var(--text-primary)] group-hover:text-[var(--accent-cyan)] transition-colors">
+                    {prevGuide.data.title}
+                  </div>
+                </a>
+              )}
+            </div>
+            <div>
+              {nextGuide && (
+                <a
+                  href={`/guides/${nextGuide.id}/`}
+                  class="surface-card surface-card-interactive group block h-full rounded-xl p-4 sm:text-right"
+                >
+                  <div class="font-mono text-xs text-[var(--text-muted)]">下一步 · {String(nextGuide.data.order).padStart(2, '0')} →</div>
+                  <div class="mt-1 text-sm font-semibold leading-snug text-[var(--text-primary)] group-hover:text-[var(--accent-cyan)] transition-colors">
+                    {nextGuide.data.title}
+                  </div>
+                </a>
+              )}
+            </div>
+          </nav>
+        )}
+
+        <Comments topicTitle={guide.data.title} path={`/guides/${guide.id}/`} />
+      </article>
+
+      {tocHeadings.length > 0 && (
+        <aside class="hidden lg:col-span-3 lg:block">
+          <div class="sticky top-24 surface-card rounded-xl p-4 space-y-3">
+            <div class="font-mono text-xs font-semibold uppercase tracking-wider text-[var(--text-muted)]">
+              本步目录
+            </div>
+            <ul class="space-y-2 text-xs">
+              {tocHeadings.map((heading) => (
+                <li class:list={[heading.depth === 3 && 'pl-3']}>
+                  <a
+                    href={`#${heading.slug}`}
+                    class="block leading-snug text-[var(--text-secondary)] hover:text-[var(--accent-cyan)] transition-colors"
+                  >
+                    {heading.text}
+                  </a>
+                </li>
+              ))}
+            </ul>
+            <div class="border-t border-[var(--border-subtle)] pt-3">
+              <a href="/boards/" class="text-xs font-medium text-[var(--accent-cyan)] hover:underline">查找匹配主板固件 →</a>
+            </div>
+          </div>
+        </aside>
+      )}
+    </div>
+  </div>
+</BaseLayout>

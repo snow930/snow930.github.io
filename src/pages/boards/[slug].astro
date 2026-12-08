@@ -1,0 +1,189 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import MirrorToggle from '../../components/MirrorToggle.astro';
+import Comments from '../../components/Comments.astro';
+import { getSnowModPortalData, type EnrichedBoardEntry } from '../../lib/snowmod';
+import { formatDateCN } from '../../lib/github';
+import { SITE } from '../../config/site';
+
+export async function getStaticPaths() {
+  const { boards } = await getSnowModPortalData();
+  return boards.map((board) => ({ params: { slug: board.slug }, props: { board } }));
+}
+
+interface Props {
+  board: EnrichedBoardEntry;
+}
+
+const { board } = Astro.props;
+const pageTitle = `${board.brand} ${board.model} Snow X99 定制 BIOS`;
+const discussionTitle = `[X99 实测打卡] ${board.brand} ${board.model} (${board.fid || board.dir})`;
+const discussionUrl = new URL(SITE.newDiscussionUrl);
+discussionUrl.searchParams.set('title', discussionTitle);
+discussionUrl.searchParams.set('body', [
+  '## 实测平台',
+  `- 主板：${board.brand} ${board.model} / ${board.dir}`,
+  `- $FID：${board.fid || '未标注'}`,
+  `- 固件页：https://snow930.github.io/boards/${board.slug}/`,
+  `- Release：${board.releaseTag}`,
+  '- CPU / 内存：',
+  '- 显卡 / VBIOS：',
+  '- 系统与引导方式：',
+  '- 使用版本：甜点默认版 / _DEF 原版默认版',
+  '',
+  '## 实测结果',
+  '- 是否正常点亮：',
+  '- 全核睿频与 IA/CLR/SA 调压：',
+  '- GPU-Z Resizable BAR：',
+  '- 其他说明与截图：',
+].join('\n'));
+
+function statusClass(status: string) {
+  if (status === 'verified') return 'border-[var(--accent-emerald)]/35 bg-[var(--accent-emerald-soft)] text-[var(--accent-emerald)]';
+  if (status === 'community') return 'border-[var(--accent-cyan)]/35 bg-[var(--accent-cyan-soft)] text-[var(--accent-cyan)]';
+  return 'border-[var(--accent-amber)]/35 bg-[var(--accent-amber-soft)] text-[var(--accent-amber)]';
+}
+
+function renderTechnicalText(value: string) {
+  const escaped = value.replace(/[&<>"']/g, (character) => ({
+    '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#039;',
+  })[character] || character);
+  return escaped.replace(/`([^`]+)`/g, '<code class="rounded bg-[var(--bg-elevated)] px-1.5 py-0.5 font-mono text-[0.9em] text-[var(--accent-cyan)]">$1</code>');
+}
+
+const releaseUrl = `${SITE.snowmodReleasesUrl}/tag/${encodeURIComponent(board.releaseTag)}`;
+---
+
+<BaseLayout title={pageTitle} description={`${board.brand} ${board.model} Snow X99 固件下载、$FID、ReBAR 实现、基底与刷写注意事项。${board.warning}`} canonicalPath={`/boards/${board.slug}/`}>
+  <article class="mx-auto max-w-6xl px-4 py-8 sm:px-6 sm:py-12" data-pagefind-body>
+    <nav class="mb-7 flex flex-wrap items-center gap-2 text-xs text-[var(--text-muted)]" aria-label="面包屑">
+      <a href="/" class="hover:text-[var(--accent-cyan)]">首页</a><span>/</span>
+      <a href="/boards/" class="hover:text-[var(--accent-cyan)]">固件库</a><span>/</span>
+      <span class="text-[var(--text-secondary)]">{board.brand} {board.model}</span>
+    </nav>
+
+    <header class="grid gap-7 lg:grid-cols-[1fr_auto] lg:items-start">
+      <div>
+        <div class="flex flex-wrap items-center gap-2 text-xs font-semibold">
+          <span class="text-[var(--accent-cyan)]">{board.brand} · {board.brandEn}</span>
+          {board.isRecommended && <span class="rounded-full bg-[var(--accent-amber-soft)] px-2.5 py-1 text-[var(--accent-amber)]">推荐方案</span>}
+        </div>
+        <h1 class="mt-3 text-3xl font-extrabold tracking-tight text-[var(--text-primary)] sm:text-4xl">{board.model}</h1>
+        {board.subtitle && <p class="mt-3 text-sm leading-7 text-[var(--text-secondary)]">{board.subtitle}</p>}
+        <div class="mt-5 flex flex-wrap gap-2 text-xs font-medium">
+          <span class:list={['rounded-lg border px-3 py-1.5', statusClass(board.status)]}>{board.status === 'verified' ? '✅' : board.status === 'community' ? '✅' : '⚠️'} {board.statusLabel}</span>
+          <span class="rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-3 py-1.5 text-[var(--text-secondary)]">{board.rebarType} ReBAR</span>
+          <span class="rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-3 py-1.5 text-[var(--text-secondary)]">{board.memoryType}</span>
+          <span class="rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-3 py-1.5 text-[var(--text-secondary)]">{board.socketType}</span>
+        </div>
+      </div>
+      <div class="surface-card rounded-xl p-4 lg:min-w-64">
+        <div class="text-xs text-[var(--text-muted)]">板卡识别码</div>
+        <div class="mt-1 font-mono text-lg font-semibold text-[var(--accent-cyan)]">$FID: {board.fid || '上游未标注'}</div>
+        <div class="mt-3 break-all font-mono text-[11px] leading-5 text-[var(--text-muted)]">{board.dir}</div>
+      </div>
+    </header>
+
+    {board.warning && (
+      <div class="mt-7 rounded-xl border border-[var(--accent-amber)]/40 bg-[var(--accent-amber-soft)] p-4 text-sm leading-7 text-[var(--accent-amber)]" role="alert">
+        <strong>⚠️ 刷写红线与验证提示：</strong>{board.warning}
+      </div>
+    )}
+
+    <div class="mt-8 grid gap-6 lg:grid-cols-[1.35fr_0.65fr]">
+      <section class="surface-card rounded-2xl p-5 sm:p-6" aria-labelledby="download-heading">
+        <div class="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
+          <div>
+            <div class="font-mono text-xs font-semibold uppercase tracking-wider text-[var(--accent-cyan)]">Official release</div>
+            <h2 id="download-heading" class="mt-1 text-xl font-bold text-[var(--text-primary)]">固件与一键刷写套件</h2>
+          </div>
+          <span class="font-mono text-xs text-[var(--text-muted)]">{board.releaseTag}</span>
+        </div>
+        <div class="mt-5"><MirrorToggle compact /></div>
+        <div class="mt-5 grid gap-3">
+          <a href={board.kitUrl} data-gh-url={board.kitUrl} target="_blank" rel="noopener noreferrer" class="flex items-center justify-between rounded-xl bg-[var(--accent-cyan)] px-5 py-4 font-semibold text-slate-950 transition-opacity hover:opacity-90">
+            <span><span class="block text-sm">下载完整刷写套件</span><span class="mt-1 block font-mono text-[11px] opacity-75">*-flash-kit.zip · 含 FPT / 双默认版 / 刷写脚本</span></span><span>↓</span>
+          </a>
+          <div class:list={['grid gap-3', board.only8MB ? '' : 'sm:grid-cols-2']}>
+            {board.rom8mUrl && (
+              <a href={board.rom8mUrl} data-gh-url={board.rom8mUrl} target="_blank" rel="noopener noreferrer" class="rounded-xl border border-[var(--border-strong)] px-4 py-3 text-sm font-semibold text-[var(--text-primary)] hover:bg-[var(--bg-elevated)]">
+                下载 8MB 纯 BIOS 区 <span class="mt-1 block font-mono text-[10px] font-normal text-[var(--text-muted)]">*_8M.bin · 推荐优先</span>
+              </a>
+            )}
+            {board.rom16mUrl && !board.only8MB && (
+              <a href={board.rom16mUrl} data-gh-url={board.rom16mUrl} target="_blank" rel="noopener noreferrer" class="rounded-xl border border-[var(--border-strong)] px-4 py-3 text-sm font-semibold text-[var(--text-primary)] hover:bg-[var(--bg-elevated)]">
+                下载 16MB 整片 <span class="mt-1 block font-mono text-[10px] font-normal text-[var(--text-muted)]">*.ROM · 整片恢复使用</span>
+              </a>
+            )}
+          </div>
+        </div>
+        <div class="mt-5 rounded-xl bg-[var(--bg-elevated)] p-4 text-xs leading-6 text-[var(--text-secondary)]">
+          <strong class="text-[var(--text-primary)]">镜像文件：</strong><span class="font-mono">{board.imagesText}</span>
+          <p class="mt-2">脚本运行时可选<strong class="text-[var(--text-primary)]">甜点默认版</strong>或 <code>_DEF</code> 原版默认版。老显卡、无 GOP 矿卡、MBR 系统或不确定环境时请选择 <code>_DEF</code>。</p>
+        </div>
+        <div class="mt-4 flex flex-wrap items-center gap-x-5 gap-y-2 text-xs text-[var(--text-muted)]">
+          <a href={releaseUrl} target="_blank" rel="noopener noreferrer" class="text-[var(--accent-cyan)] hover:underline">GitHub Release ↗</a>
+          <a href={board.readmeUrl} target="_blank" rel="noopener noreferrer" class="hover:text-[var(--accent-cyan)]">上游说明 ↗</a>
+          <a href={board.treeUrl} target="_blank" rel="noopener noreferrer" class="hover:text-[var(--accent-cyan)]">完整目录 ↗</a>
+        </div>
+      </section>
+
+      <aside class="surface-card h-fit rounded-2xl p-5">
+        <h2 class="text-sm font-bold text-[var(--text-primary)]">Release 构建期数据</h2>
+        <dl class="mt-4 space-y-4 text-xs">
+          <div><dt class="text-[var(--text-muted)]">最新发布日期</dt><dd class="mt-1 font-mono text-[var(--text-primary)]">{board.latestReleaseDate ? formatDateCN(board.latestReleaseDate) : '离线快照 · 联网构建时同步'}</dd></div>
+          <div><dt class="text-[var(--text-muted)]">套件下载量</dt><dd class="mt-1 font-mono text-[var(--text-primary)]">{board.latestReleaseDate ? board.kitDownloads.toLocaleString('zh-CN') : '联网构建时统计'}</dd></div>
+          <div><dt class="text-[var(--text-muted)]">该 Release 全资产下载</dt><dd class="mt-1 font-mono text-[var(--text-primary)]">{board.latestReleaseDate ? board.totalReleaseDownloads.toLocaleString('zh-CN') : '联网构建时统计'}</dd></div>
+        </dl>
+        {board.releaseName && <p class="mt-4 border-t border-[var(--border-subtle)] pt-4 text-xs leading-5 text-[var(--text-secondary)]">{board.releaseName}</p>}
+      </aside>
+    </div>
+
+    <section class="mt-10" aria-labelledby="technical-heading">
+      <div class="mb-5">
+        <div class="font-mono text-xs font-semibold uppercase tracking-[0.2em] text-[var(--accent-cyan)]">Technical breakdown</div>
+        <h2 id="technical-heading" class="mt-1 text-2xl font-bold tracking-tight text-[var(--text-primary)]">技术实现与调优清单</h2>
+      </div>
+      <div class="grid gap-4 lg:grid-cols-2">
+        <div class="surface-card rounded-xl p-5">
+          <h3 class="text-sm font-semibold text-[var(--accent-cyan)]">原厂基底与微码状态</h3>
+          <p class="mt-3 text-sm leading-7 text-[var(--text-secondary)]" set:html={renderTechnicalText(board.baseBios || '详细基底信息请查看上游目录 README。')} />
+        </div>
+        <div class="surface-card rounded-xl p-5">
+          <h3 class="text-sm font-semibold text-[var(--accent-cyan)]">ReBAR 实现</h3>
+          <p class="mt-3 text-sm leading-7 text-[var(--text-secondary)]" set:html={renderTechnicalText(board.rebarDetail || `${board.rebarType} 方案；请配合 Above 4G Decoding 与纯 UEFI 环境验证。`)} />
+        </div>
+        <div class="surface-card rounded-xl p-5 lg:col-span-2">
+          <h3 class="text-sm font-semibold text-[var(--accent-cyan)]">关键魔改亮点</h3>
+          <p class="mt-3 text-sm leading-7 text-[var(--text-secondary)]" set:html={renderTechnicalText(board.highlights || '包含 Snow X99 双语界面、动态睿频调压、隐藏菜单解锁及一键刷写支持；详见上游目录说明。')} />
+        </div>
+      </div>
+      <div class="mt-4 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-5 text-sm leading-7 text-[var(--text-secondary)]">
+        <strong class="text-[var(--text-primary)]">关于 <code>_DEF</code> 伴随版：</strong>完整保留双语字库、<code>A134C001</code> / 双路调压、微码精简、ReBAR 与隐藏菜单等全部功能，仅将四重默认存储恢复为原厂默认，便于老显卡和无 GOP 环境先安全亮机。
+      </div>
+    </section>
+
+    <section class="mt-10 rounded-2xl border border-[var(--accent-emerald)]/25 bg-[var(--accent-emerald-soft)] p-5 sm:p-6" aria-labelledby="checklist-heading">
+      <h2 id="checklist-heading" class="text-xl font-bold text-[var(--text-primary)]">3 步安全刷写检查</h2>
+      <ol class="mt-5 grid gap-4 md:grid-cols-3">
+        <li class="rounded-xl bg-[var(--bg-surface)] p-4"><span class="font-mono text-xs text-[var(--accent-emerald)]">01 / 核对</span><p class="mt-2 text-sm leading-6 text-[var(--text-secondary)]">核对 PCB 丝印、硬件版本与 <code>$FID</code>，保留 <code>bak/</code> 原厂底包；未实机方案备好 CH341A。</p></li>
+        <li class="rounded-xl bg-[var(--bg-surface)] p-4"><span class="font-mono text-xs text-[var(--accent-emerald)]">02 / 刷写</span><p class="mt-2 text-sm leading-6 text-[var(--text-secondary)]">优先管理员运行 <code>FLASH_WINDOWS_*_BIOS_ONLY.bat</code> 仅刷 8MB BIOS 区；按显卡环境选择默认版。</p></li>
+        <li class="rounded-xl bg-[var(--bg-surface)] p-4"><span class="font-mono text-xs text-[var(--accent-emerald)]">03 / 验证</span><p class="mt-2 text-sm leading-6 text-[var(--text-secondary)]">重启载入 BIOS 默认设置；Windows 11 运行 <code>WIN11_MCUPDATE_TOGGLE.bat</code>，再用 GPU-Z 验证 ReBAR。</p></li>
+      </ol>
+      <div class="mt-5 flex flex-wrap gap-3 text-xs font-semibold">
+        <a href="/guides/02-flashing-guide/" class="text-[var(--accent-cyan)] hover:underline">阅读一键刷写实战 →</a>
+        <a href="/guides/04-troubleshooting-recovery/" class="text-[var(--accent-cyan)] hover:underline">故障排查与救砖 →</a>
+      </div>
+    </section>
+
+    <section class="mt-10 flex flex-col gap-5 rounded-2xl border border-[var(--accent-cyan)]/30 bg-[var(--accent-cyan-soft)] p-5 sm:flex-row sm:items-center sm:justify-between sm:p-6">
+      <div>
+        <h2 class="text-lg font-bold text-[var(--text-primary)]">已经在这块主板上点亮？</h2>
+        <p class="mt-1 text-sm leading-6 text-[var(--text-secondary)]">提交 CPU、显卡、默认版选择与 GPU-Z 截图，帮助其他玩家确认兼容性。</p>
+      </div>
+      <a href={discussionUrl.toString()} target="_blank" rel="noopener noreferrer" class="inline-flex shrink-0 items-center justify-center rounded-lg bg-[var(--accent-cyan)] px-4 py-2.5 text-sm font-semibold text-slate-950 hover:opacity-90">✅ 我已点亮，去 Discussions 实测打卡 ↗</a>
+    </section>
+
+    <Comments topicTitle={discussionTitle} path={`/boards/${board.slug}/`} />
+  </article>
+</BaseLayout>

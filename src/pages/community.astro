@@ -4,8 +4,40 @@ import DiscussionCard from '../components/DiscussionCard.astro';
 import Comments from '../components/Comments.astro';
 import { CATEGORY_LIST, SITE } from '../config/site';
 import { fetchPortalDiscussions } from '../lib/github';
+import { getSnowModPortalData } from '../lib/snowmod';
 
 const discussions = await fetchPortalDiscussions(12);
+const { boards } = await getSnowModPortalData();
+const untestedBoards = boards.filter((board) => board.status === 'untested');
+
+function createDiscussionUrl(title: string, body: string) {
+  const url = new URL(SITE.newDiscussionUrl);
+  const params = new URLSearchParams(url.search);
+  params.set('title', title);
+  params.set('body', body);
+  url.search = params.toString();
+  return url.toString();
+}
+
+const adaptationHref = createDiscussionUrl(
+  '[求适配] 主板品牌与型号 ($FID)',
+  `## 主板信息
+- 品牌与型号：
+- FID（如已有）：
+- PCB 型号与版本：请提供 PCB 丝印及清晰照片
+- CPU / 内存 / 显卡配置：
+
+## 原厂 BIOS
+- 原厂 BIOS 版本与下载地址：
+- 原厂 BIOS 文件：请打包为 .zip 后上传
+- 当前 BIOS 存在的问题：
+
+## 备份与适配需求
+- 是否已使用编程器完整备份：
+- 备份文件：请打包为 .zip 后上传，刷写前务必保留原厂备份
+- 希望适配的功能：
+- 其他说明与日志：`
+);
 ---
 
 <BaseLayout
@@ -115,6 +147,133 @@ const discussions = await fetchPortalDiscussions(12);
             );
           })
         }
+      </div>
+    </section>
+
+    <!-- Untested Board Recruitment -->
+    <section
+      class="rounded-xl border border-[var(--accent-amber)]/35 bg-[var(--accent-amber-soft)] p-5 sm:p-6 space-y-5"
+      aria-labelledby="untested-boards-title"
+    >
+      <div class="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
+        <div class="space-y-2">
+          <h2
+            id="untested-boards-title"
+            class="text-xl font-bold tracking-tight text-[var(--text-primary)]"
+          >
+            ⚠️ 待实测主板招募墙
+          </h2>
+          <p class="max-w-2xl text-sm text-[var(--text-secondary)] leading-relaxed">
+            以下主板仍缺真实设备实测。欢迎手持对应型号的玩家提交点亮、稳定性与功能验证结果，共同完善适配记录。
+          </p>
+        </div>
+        <a
+          href={adaptationHref}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="inline-flex shrink-0 items-center justify-center gap-2 rounded-lg bg-[var(--accent-amber)] px-4 py-2.5 text-sm font-semibold text-slate-950 hover:opacity-90 transition-opacity"
+        >
+          提交原厂 BIOS 求适配 ↗
+        </a>
+      </div>
+
+      {
+        untestedBoards.length > 0 ? (
+          <div class="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
+            {untestedBoards.map((board) => {
+              const firmwareUrl = new URL(`/boards/${board.slug}/`, SITE.url).toString();
+              const checkInHref = createDiscussionUrl(
+                `[X99 实测打卡] ${board.brand} ${board.model} (${board.fid || board.dir})`,
+                `## 主板与固件
+- 主板：${board.brand} ${board.model}
+- FID：${board.fid || board.dir}
+- 固件页：${firmwareUrl}
+${board.warning ? `- 注意事项：${board.warning}\n` : ''}
+## 实测配置
+- CPU：
+- 内存：品牌 / 型号 / 容量 / 频率 / 插槽
+- 显卡：
+- 电源与散热：
+
+## 实测结果
+- 刷写方式与原厂 BIOS 备份情况：
+- 点亮结果：
+- 全核睿频 / 降压 / ReBAR 等功能验证：
+- 稳定性测试与跑分：
+- 问题与日志：可将 BIOS 备份、配置或日志打包为 .zip 上传`
+              );
+
+              return (
+                <article class="rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-4 space-y-3">
+                  <div class="flex items-start justify-between gap-3">
+                    <div class="min-w-0">
+                      <h3 class="text-sm font-bold text-[var(--text-primary)] leading-snug">
+                        {board.brand} {board.model}
+                      </h3>
+                      <p class="mt-1 break-all font-mono text-xs text-[var(--text-muted)]">
+                        FID：{board.fid || board.dir}
+                      </p>
+                    </div>
+                    <span class="shrink-0 rounded-md border border-[var(--accent-amber)]/30 px-2 py-0.5 text-[11px] font-medium text-[var(--accent-amber)]">
+                      待实测
+                    </span>
+                  </div>
+                  {board.warning && (
+                    <p class="text-xs text-[var(--text-secondary)] leading-relaxed">{board.warning}</p>
+                  )}
+                  <a
+                    href={checkInHref}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="inline-flex w-full items-center justify-center rounded-lg border border-[var(--accent-cyan)]/35 bg-[var(--accent-cyan-soft)] px-3 py-2 text-xs font-semibold text-[var(--accent-cyan)] hover:opacity-90 transition-opacity"
+                  >
+                    去打卡点亮 ↗
+                  </a>
+                </article>
+              );
+            })}
+          </div>
+        ) : (
+          <p class="rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-4 text-sm text-[var(--text-secondary)]">
+            当前列出的主板均已完成实测，欢迎到讨论区分享更多使用经验。
+          </p>
+        )
+      }
+    </section>
+
+    <!-- Support Callout -->
+    <section
+      class="rounded-xl border border-[var(--accent-emerald)]/30 bg-[var(--bg-surface)] p-5 sm:p-6"
+      aria-labelledby="support-title"
+    >
+      <div class="flex flex-col gap-5 sm:flex-row sm:items-center sm:justify-between">
+        <div class="max-w-3xl space-y-2">
+          <p class="font-mono text-xs uppercase tracking-wider text-[var(--accent-emerald)]">Support</p>
+          <h2 id="support-title" class="text-lg font-bold text-[var(--text-primary)]">
+            赞助支持项目持续维护
+          </h2>
+          <p class="text-sm text-[var(--text-secondary)] leading-relaxed">
+            所有 BIOS 均 <strong class="text-[var(--text-primary)]">100% 免费开源</strong>。赞助完全自愿，不与下载、更新、适配服务或任何权限绑定；你的支持仅用于鼓励持续维护与硬件实测。
+          </p>
+        </div>
+        <div class="flex shrink-0 flex-col gap-3 sm:items-end">
+          <a
+            href="https://afdian.com/a/snow930"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex items-center justify-center rounded-lg bg-[var(--accent-emerald)] px-4 py-2.5 text-sm font-semibold text-slate-950 hover:opacity-90 transition-opacity"
+          >
+            爱发电赞助支持 ↗
+          </a>
+          <a
+            href="https://github.com/snow930/SnowMod-X99BIOS/blob/main/docs/SUPPORT.md"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="text-xs font-medium text-[var(--accent-cyan)] hover:underline underline-offset-4"
+          >
+            查看 Support / 赞助说明 ↗
+          </a>
+        </div>
       </div>
     </section>
 

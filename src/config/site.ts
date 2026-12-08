@@ -11,12 +11,16 @@ export interface CategoryMeta {
 
 export const SITE = {
   brand: 'snow930',
-  title: 'snow930 · 个人技术门户',
+  title: 'snow930 · Snow X99 BIOS 门户与个人技术站',
   description:
-    'snow930 的个人技术门户与同好交流平台：聚焦 X99 硬件与 BIOS 定制、TVBoxNG、本地大模型实测与效率插件开发。',
+    'SnowMod-X99BIOS 官方教程、10 品牌 38 款主板固件库、更新公告与社区实测，同时分享 X99 硬件、本地大模型、TVBoxNG 与效率工具。',
   url: 'https://snow930.github.io',
   githubUser: 'snow930',
   portalRepo: 'snow930/snow930.github.io',
+  snowmodRepo: 'snow930/SnowMod-X99BIOS',
+  snowmodUrl: 'https://github.com/snow930/SnowMod-X99BIOS',
+  snowmodReleasesUrl: 'https://github.com/snow930/SnowMod-X99BIOS/releases',
+  afdianUrl: 'https://afdian.com/a/snow930',
   githubProfileUrl: 'https://github.com/snow930',
   discussionsUrl: 'https://github.com/snow930/snow930.github.io/discussions',
   newDiscussionUrl: 'https://github.com/snow930/snow930.github.io/discussions/new?category=general',
@@ -29,10 +33,12 @@ export const SITE = {
 
 export const NAV_ITEMS = [
   { label: '首页', href: '/' },
-  { label: '项目', href: '/projects/' },
+  { label: '固件库', href: '/boards/' },
+  { label: '教程中心', href: '/guides/' },
+  { label: '更新公告', href: '/changelog/' },
+  { label: '社区实测', href: '/community/' },
   { label: '专栏', href: '/blog/' },
-  { label: '同好社区', href: '/community/' },
-  { label: '关于', href: '/about/' },
+  { label: '项目', href: '/projects/' },
 ] as const;
 
 export const CATEGORIES: Record<CategoryId, CategoryMeta> = {

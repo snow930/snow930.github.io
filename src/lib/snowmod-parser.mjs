@@ -1,0 +1,198 @@
+const REPOSITORY_URL = 'https://github.com/snow930/SnowMod-X99BIOS';
+
+const RECOMMENDED_DIRS = new Set([
+  'Huananzhi-X99-TF-V3.0-ReBAR-Native',
+  'Huananzhi-X99-AD3',
+  'Huananzhi-X99-QD4',
+  'Jingyue-X99M-PLUS-D3-V4.1',
+  'Jingyue-X99-TI-D3-PLUS-TI-D4-PLUS',
+  'Angxun-X99-XD3',
+  'Angxun-X99-DD31-V1.1',
+  'HSGM-X99-PF7',
+]);
+
+const DUAL_SOCKET_DIRS = new Set([
+  'Jingyue-X99-8D3-2.5G',
+  'Angxun-X99-DD31-V1.1',
+  'Angxun-X99-DD41-V1.0',
+  'Jingsha-X99-8D3',
+]);
+
+const EIGHT_MB_ONLY_DIRS = new Set(['Kingbox-X99-Ultra-D4', 'Kingbox-X99-D3']);
+
+function slugify(dir) {
+  return dir.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+}
+
+function cleanInline(value = '') {
+  return value
+    .replace(/\[([^\]]+)\]\[[^\]]+\]/g, '$1')
+    .replace(/\[([^\]]+)\]\([^)]*\)/g, '$1')
+    .replace(/<br\s*\/?\s*>/gi, ' ')
+    .replace(/\*\*/g, '')
+    .replace(/`/g, '')
+    .replace(/\s+/g, ' ')
+    .trim();
+}
+
+function inferMemoryType(dir, model, details) {
+  if (/D3M4|TI-D3-PLUS-TI-D4-PLUS/i.test(dir)) return 'DDR3/DDR4';
+  // T8 V2.0 的上游详情明确标注为老款 DDR3，其余 T8 为 DDR4。
+  if (/Huananzhi-X99-T8-V2\.0/i.test(dir)) return 'DDR3';
+  const source = `${dir} ${model}`;
+  if (/(?:^|[- ])D4|DD41|CD4|QD4|D4M4|Ultra-D4|F-X9D|X99-K9|X99-PF7|X99-P3|X99-TF|X99-T8|X99-F8/i.test(source)) {
+    return 'DDR4';
+  }
+  if (/D3|DD31|XD3|2D3|8D3|AD3|BD3|P8D3|D8I|DM3|EV3|D3MAX/i.test(source)) return 'DDR3';
+  if (/Jingsha-X99-V1\.0/i.test(dir) || /DDR3/i.test(details)) return 'DDR3';
+  if (/DDR4/i.test(details)) return 'DDR4';
+  throw new Error(`无法推断内存类型：${dir}`);
+}
+
+function extractFid(subtitle, details) {
+  const explicit = details.match(/\$FID\s*=\s*([A-Z0-9-]+)/i);
+  if (explicit) return explicit[1].toUpperCase();
+  const combined = `${subtitle}\n${details}`;
+  const code = combined.match(
+    /(?<![A-Z0-9])(G3X9\d+|KLX9\d+|H81X9\d+|A9EV\d+|XP8D3\d+|FX9D\d+|X9[A-Z0-9-]*\d{3,}[A-Z0-9-]*)(?![A-Z0-9-])/i
+  );
+  return code ? code[1].toUpperCase() : '';
+}
+
+function buildWarning(dir, status, only8MB) {
+  const warnings = [];
+  if (
+    dir === 'Huananzhi-X99-TF-V3.0-ReBAR-Native' ||
+    dir === 'Huananzhi-X99-TF-V3.0' ||
+    dir === 'Huananzhi-X99-T8-V6.0'
+  ) {
+    warnings.push('华南 X99-TF V1/V2/V3 与 V6.0 硬件设计不同，严禁互刷；请按 PCB 版本选择专用方案。');
+  }
+  if (dir === 'Huananzhi-X99-AD3' || dir === 'Huananzhi-X99-AD3-V3.0') {
+    warnings.push('X99-AD3 V1/V2（10 相供电）与 V3.0（6 相供电）不可互刷，请核对 PCB 版本与供电规格。');
+  }
+  if (only8MB) {
+    warnings.push('本方案仅提供 8MB 纯 BIOS 区，无 16MB 整片 ROM；请仅使用 *_BIOS_ONLY.bat。');
+  }
+  if (status === 'untested') {
+    warnings.push('尚未在实机完整验证；刷前请备份原厂固件，并建议备好 CH341A 编程器。');
+  }
+  return warnings.join(' ');
+}
+
+function parseReferences(markdown) {
+  const references = new Map();
+  const pattern = /^\[([^\]]+)\]:\s+(https:\/\/github\.com\/snow930\/SnowMod-X99BIOS\/releases\/download\/\S+)\s*$/gm;
+  for (const match of markdown.matchAll(pattern)) references.set(match[1], match[2]);
+  return references;
+}
+
+function parseDetails(markdown) {
+  const details = new Map();
+  const headerPattern = /^\*\*(?:⭐\s*)?([^*]+)\*\*.*?\[`([^/`]+)\/`\].*$/gm;
+  const headers = [...markdown.matchAll(headerPattern)];
+  headers.forEach((header, index) => {
+    const bodyStart = (header.index ?? 0) + header[0].length;
+    const bodyEnd = index + 1 < headers.length ? headers[index + 1].index ?? markdown.length : markdown.indexOf('</details>', bodyStart);
+    const body = markdown.slice(bodyStart, bodyEnd < 0 ? markdown.length : bodyEnd).trim();
+    const dir = header[2];
+    const getLine = (label) => {
+      const match = body.match(new RegExp(`^- ${label}[：:]\\s*(.+)$`, 'm'));
+      return match ? cleanInline(match[1]) : '';
+    };
+    const imageMatch = header[0].match(/镜像\s+(.+)$/);
+    details.set(dir, {
+      body,
+      header: header[0],
+      imagesText: imageMatch ? cleanInline(imageMatch[1]) : '',
+      baseBios: getLine('基底'),
+      rebarDetail: getLine('ReBAR'),
+      highlights: getLine('亮点') || getLine('状态'),
+    });
+  });
+  return details;
+}
+
+/** 将上游 README 的表格、详情区块和 Release 引用合并为完整固件目录。 */
+export function parseSnowModReadme(markdown) {
+  const tableSection = markdown.split('### 📋 支持主板一览')[1]?.split('<details>')[0];
+  if (!tableSection) throw new Error('未找到“支持主板一览”表格');
+
+  const references = parseReferences(markdown);
+  const detailMap = parseDetails(markdown);
+  const boards = [];
+  let brand = '';
+  let brandEn = '';
+
+  for (const line of tableSection.split(/\r?\n/)) {
+    if (!line.startsWith('|') || /^\|\s*:?-/.test(line) || line.includes('主板型号与说明')) continue;
+    const cells = line.trim().replace(/^\||\|$/g, '').split('|').map((cell) => cell.trim());
+    if (cells.length !== 5 || !cells[1].includes('README.md')) continue;
+
+    if (cells[0]) {
+      const brandMatch = cells[0].match(/\*\*([^*]+)\*\*<br>\(([^)]+)\)/i);
+      if (!brandMatch) throw new Error(`无法解析品牌：${cells[0]}`);
+      brand = brandMatch[1];
+      brandEn = brandMatch[2];
+    }
+
+    const modelMatch = cells[1].match(/\[\*\*([^*]+)\*\*(?:（([^）]*)）)?\]\(([^/]+)\/README\.md\)/);
+    if (!modelMatch) throw new Error(`无法解析主板行：${line}`);
+    const [, model, subtitle = '', dir] = modelMatch;
+    const detail = detailMap.get(dir);
+    if (!detail) throw new Error(`缺少主板详情：${dir}`);
+
+    const kitReference = cells[4].match(/\[刷写套件\]\[([^\]]+)\]/)?.[1];
+    const kitUrl = kitReference ? references.get(kitReference) : undefined;
+    if (!kitUrl) throw new Error(`缺少刷写套件链接：${dir}`);
+
+    const rom8mReference = detail.body.match(/8MB 镜像\]\[([^\]]+)\]/)?.[1];
+    const rom16mReference = detail.body.match(/16MB 镜像\]\[([^\]]+)\]/)?.[1];
+    const status = cells[3].includes('已实机验证')
+      ? 'verified'
+      : cells[3].includes('社区已实测')
+        ? 'community'
+        : 'untested';
+    const statusLabel = status === 'verified' ? '已实机验证' : status === 'community' ? '社区已实测' : '未实机测试';
+    const only8MB = EIGHT_MB_ONLY_DIRS.has(dir);
+    const rebarType = cells[2].includes('双版') || (cells[2].includes('原生') && cells[2].includes('ReBarDxe'))
+      ? '双版'
+      : cells[2].includes('ReBarDxe')
+        ? 'ReBarDxe'
+        : '原生';
+
+    boards.push({
+      slug: slugify(dir),
+      dir,
+      brand,
+      brandEn,
+      model,
+      subtitle: cleanInline(subtitle),
+      fid: extractFid(subtitle, `${detail.header}\n${detail.body}`),
+      memoryType: inferMemoryType(dir, model, `${detail.header}\n${detail.body}`),
+      socketType: DUAL_SOCKET_DIRS.has(dir) ? '双路' : '单路',
+      rebarType,
+      status,
+      statusLabel,
+      isRecommended: RECOMMENDED_DIRS.has(dir),
+      only8MB,
+      hasDefCompanion: true,
+      warning: buildWarning(dir, status, only8MB),
+      releaseTag: decodeURIComponent(kitUrl.match(/\/releases\/download\/([^/]+)\//)?.[1] ?? ''),
+      kitUrl,
+      rom8mUrl: rom8mReference ? references.get(rom8mReference) ?? null : null,
+      rom16mUrl: only8MB ? null : rom16mReference ? references.get(rom16mReference) ?? null : null,
+      readmeUrl: `${REPOSITORY_URL}/blob/main/${dir}/README.md`,
+      treeUrl: `${REPOSITORY_URL}/tree/main/${dir}`,
+      imagesText: detail.imagesText,
+      baseBios: detail.baseBios,
+      rebarDetail: detail.rebarDetail,
+      highlights: detail.highlights,
+    });
+  }
+
+  if (boards.length !== 39) throw new Error(`主板数量应为 39，实际解析到 ${boards.length}`);
+  if (new Set(boards.map((board) => board.slug)).size !== boards.length) throw new Error('主板 slug 存在重复');
+  if (new Set(boards.map((board) => board.brand)).size !== 10) throw new Error('品牌数量不是 10');
+  return boards;
+}

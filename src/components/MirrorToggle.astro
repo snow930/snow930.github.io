@@ -1,0 +1,63 @@
+---
+interface Props {
+  compact?: boolean;
+}
+const { compact = false } = Astro.props;
+---
+
+<div class:list={['flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between', compact ? 'text-xs' : 'rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-3 text-sm']}>
+  <div>
+    <span class="font-semibold text-[var(--text-primary)]">下载通道</span>
+    <span class="ml-2 text-xs text-[var(--text-muted)]" data-mirror-status>GitHub 官方直链</span>
+  </div>
+  <div class="inline-flex w-fit rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-elevated)] p-1" aria-label="下载镜像切换">
+    <button type="button" data-mirror-choice="official" class="cursor-pointer rounded-md px-3 py-1.5 text-xs font-medium transition-colors">GitHub 官方直链</button>
+    <button type="button" data-mirror-choice="proxy" class="cursor-pointer rounded-md px-3 py-1.5 text-xs font-medium transition-colors">ghfast.top 国内加速</button>
+  </div>
+</div>
+
+<script>
+  const mirrorButtons = document.querySelectorAll<HTMLButtonElement>('[data-mirror-choice]');
+  const mirrorStatuses = document.querySelectorAll<HTMLElement>('[data-mirror-status]');
+
+  function currentMirror(): 'official' | 'proxy' {
+    try {
+      return localStorage.getItem('snowmod-mirror') === 'proxy' ? 'proxy' : 'official';
+    } catch {
+      return 'official';
+    }
+  }
+
+  function applyMirror(mode: 'official' | 'proxy') {
+    document.querySelectorAll<HTMLAnchorElement>('[data-gh-url]').forEach((link) => {
+      const officialUrl = link.dataset.ghUrl;
+      if (officialUrl) link.href = mode === 'proxy' ? `https://ghfast.top/${officialUrl}` : officialUrl;
+    });
+    mirrorButtons.forEach((button) => {
+      const active = button.dataset.mirrorChoice === mode;
+      button.setAttribute('aria-pressed', String(active));
+      button.classList.toggle('bg-[var(--bg-surface)]', active);
+      button.classList.toggle('text-[var(--accent-cyan)]', active);
+      button.classList.toggle('shadow-sm', active);
+      button.classList.toggle('text-[var(--text-secondary)]', !active);
+    });
+    mirrorStatuses.forEach((status) => {
+      status.textContent = mode === 'proxy' ? '通过 ghfast.top 代理加速，文件仍来自官方 Release' : 'GitHub 官方直链';
+    });
+    document.dispatchEvent(new CustomEvent('snowmod:mirror', { detail: mode }));
+  }
+
+  mirrorButtons.forEach((button) => {
+    button.addEventListener('click', () => {
+      const mode = button.dataset.mirrorChoice === 'proxy' ? 'proxy' : 'official';
+      try {
+        localStorage.setItem('snowmod-mirror', mode);
+      } catch {
+        // 隐私模式禁用存储时仍可在当前页面临时切换。
+      }
+      applyMirror(mode);
+    });
+  });
+
+  applyMirror(currentMirror());
+</script>
