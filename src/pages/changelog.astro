@@ -2,7 +2,7 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { getSnowModPortalData } from '../lib/snowmod';
 
-const { releases, boards } = await getSnowModPortalData();
+const { releases, boards, stats } = await getSnowModPortalData();
 
 const releaseEntries = releases.map((release) => ({
   release,
@@ -76,7 +76,7 @@ function formatSize(bytes: number): string {
 
 <BaseLayout
   title="SnowMod 更新日志"
-  description="SnowMod v5 架构演进、全系 _DEF 与 38 款主板 39 套 BIOS 覆盖里程碑，以及 GitHub Releases 更新、下载资产和镜像直链。"
+  description={`SnowMod v5 架构演进、全系 _DEF 与 ${stats.totalBoards} 款主板 ${stats.totalSuites} 套 BIOS 覆盖里程碑，以及 GitHub Releases 更新、下载资产和镜像直链。`}
 >
   <div class="mx-auto max-w-6xl px-4 py-10 sm:px-6 sm:py-14">
     <header class="border-b border-[var(--border-subtle)] pb-9" data-pagefind-body>
@@ -103,14 +103,14 @@ function formatSize(bytes: number): string {
           <div class="font-mono text-xs text-[var(--accent-amber)]">DEFAULT / _DEF</div>
           <h2 class="mt-2 text-lg font-bold text-[var(--text-primary)]">全系 _DEF 上线</h2>
           <p class="mt-2 text-sm leading-7 text-[var(--text-secondary)]">
-            38 款主板、39 套方案均提供 <code>_DEF</code> 原版默认版：保留全部魔改功能，同时恢复原厂 CSM 等默认设置，服务老显卡与无 GOP 环境。
+            {stats.totalBoards} 款主板、{stats.totalSuites} 套方案均提供 <code>_DEF</code> 原版默认版：保留全部魔改功能，同时恢复原厂 CSM 等默认设置，服务老显卡与无 GOP 环境。
           </p>
         </section>
         <section class="surface-card p-5">
-          <div class="font-mono text-xs text-[var(--accent-emerald)]">COVERAGE / 38 + 39</div>
-          <h2 class="mt-2 text-lg font-bold text-[var(--text-primary)]">38 款 / 39 套覆盖</h2>
+          <div class="font-mono text-xs text-[var(--accent-emerald)]">COVERAGE / {stats.totalBoards} + {stats.totalSuites}</div>
+          <h2 class="mt-2 text-lg font-bold text-[var(--text-primary)]">{stats.totalBoards} 款 / {stats.totalSuites} 套覆盖</h2>
           <p class="mt-2 text-sm leading-7 text-[var(--text-secondary)]">
-            已形成 38 款主板、39 套 BIOS 套件的覆盖里程碑；同型号不同套件仍需分别核对，不可混刷。
+            已形成 {stats.totalBoards} 款主板、{stats.totalSuites} 套 BIOS 套件的覆盖里程碑；同型号不同套件仍需分别核对，不可混刷。
           </p>
         </section>
       </div>
@@ -302,7 +302,7 @@ function formatSize(bytes: number): string {
           <div class="rounded-[var(--radius-card)] border border-[var(--accent-amber)] bg-[var(--accent-amber-soft)] p-5">
             <h3 class="font-bold text-[var(--text-primary)]">Release 暂时无法读取，套件索引仍可使用</h3>
             <p class="mt-2 text-sm leading-7 text-[var(--text-secondary)]">
-              下面保留 39 套覆盖成果的主板档案，按推荐与发布状态分组。套件链接仍可通过上方线路切换；版本日期、摘要和资产列表请以 GitHub 发布页为准。
+              下面保留 {stats.totalSuites} 套覆盖成果的主板档案，按推荐与发布状态分组。套件链接仍可通过上方线路切换；版本日期、摘要和资产列表请以 GitHub 发布页为准。
             </p>
           </div>
 
@@ -351,7 +351,7 @@ function formatSize(bytes: number): string {
             </div>
           ) : (
             <p class="mt-6 surface-card p-6 text-sm leading-7 text-[var(--text-secondary)]">
-              主板索引也暂时不可用。站点已记录 38 款 / 39 套覆盖里程碑，请稍后刷新，或前往 SnowMod 的 GitHub Releases 核对套件。
+              主板索引也暂时不可用。站点已记录 {stats.totalBoards} 款 / {stats.totalSuites} 套覆盖里程碑，请稍后刷新，或前往 SnowMod 的 GitHub Releases 核对套件。
             </p>
           )}
           <div id="release-search-empty" hidden class="surface-card mt-6 p-8 text-center">

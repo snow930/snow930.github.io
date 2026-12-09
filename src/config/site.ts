@@ -13,7 +13,7 @@ export const SITE = {
   brand: 'snow930',
   title: 'snow930 · Snow X99 BIOS 门户与个人技术站',
   description:
-    'SnowMod-X99BIOS 官方教程、10 品牌 38 款主板固件库、更新公告与社区实测，同时分享 X99 硬件、本地大模型、TVBoxNG 与效率工具。',
+    'SnowMod-X99BIOS 官方教程、多品牌 X99 主板固件库、更新公告与社区实测，同时分享 X99 硬件、本地大模型、TVBoxNG 与效率工具。',
   url: 'https://snow930.github.io',
   githubUser: 'snow930',
   portalRepo: 'snow930/snow930.github.io',

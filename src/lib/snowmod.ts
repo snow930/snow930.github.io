@@ -133,6 +133,10 @@ async function fetchWithFallback<T>(url: string, token: string, fallback: T): Pr
   }
 }
 
+function countDistinctBoards(entries: readonly BoardEntry[]): number {
+  return new Set(entries.map((board) => board.dir.replace(/-ReBAR-Native$/i, ''))).size;
+}
+
 async function fetchLiveBoards(token: string): Promise<BoardEntry[]> {
   try {
     const response = await fetch(README_URL, {
@@ -141,7 +145,7 @@ async function fetchLiveBoards(token: string): Promise<BoardEntry[]> {
     });
     if (!response.ok) return fallbackBoards;
     const boards = parseSnowModReadme(await response.text());
-    return boards.length === 39 ? boards : fallbackBoards;
+    return boards.length > 0 ? boards : fallbackBoards;
   } catch {
     return fallbackBoards;
   }
@@ -173,7 +177,7 @@ async function buildPortalData(): Promise<SnowModPortalData> {
       boards: fallbackBoards.map((board) => ({ ...board, kitDownloads: 0, totalReleaseDownloads: 0 })),
       releases: [],
       stats: {
-        totalBoards: 38,
+        totalBoards: countDistinctBoards(fallbackBoards),
         totalSuites: fallbackBoards.length,
         totalBrands: new Set(fallbackBoards.map((board) => board.brand)).size,
         verifiedCount: fallbackBoards.filter((board) => board.status === 'verified').length,
@@ -237,7 +241,7 @@ async function buildPortalData(): Promise<SnowModPortalData> {
     boards,
     releases,
     stats: {
-      totalBoards: 38,
+      totalBoards: countDistinctBoards(boards),
       totalSuites: boards.length,
       totalBrands: new Set(boards.map((board) => board.brand)).size,
       verifiedCount: boards.filter((board) => board.status === 'verified').length,
@@ -253,7 +257,7 @@ async function buildPortalData(): Promise<SnowModPortalData> {
 
 /**
  * 构建期读取 SnowMod 数据。仅设置 GITHUB_TOKEN 时访问 GitHub；
- * 未认证、限流、离线或上游结构异常时均回退到随仓库提交的 39 套快照。
+ * 未认证、限流、离线或上游结构异常时均回退到随仓库提交的本地快照。
  */
 export function getSnowModPortalData(): Promise<SnowModPortalData> {
   cachedPortalData ??= buildPortalData();

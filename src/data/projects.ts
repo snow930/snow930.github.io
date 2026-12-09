@@ -21,12 +21,12 @@ export const CURATED_PROJECTS: CuratedProject[] = [
   {
     id: 'snowmod-x99bios',
     name: 'SnowMod-X99BIOS',
-    title: 'Snow X99 定制 BIOS 系列（10 品牌 / 38 款主板）',
+    title: 'Snow X99 定制 BIOS 系列（多品牌 X99 主板）',
     category: 'x99',
     summary:
-      '面向 Intel LGA2011-3 X99 平台的开源定制固件系列，覆盖 10 个品牌、38 款主板与 39 套方案，整合中英对照与批注菜单、A134C001 全动态鸡血、IA/CLR/SA 调压、隐藏菜单与原生 PciBus ReBAR。',
+      '面向 Intel LGA2011-3 X99 平台的开源定制固件系列，覆盖多品牌 X99 主板与完整刷写方案，整合中英对照与批注菜单、A134C001 全动态鸡血、IA/CLR/SA 调压、隐藏菜单与原生 PciBus ReBAR。',
     highlights: [
-      '39 套方案均提供甜点默认版与 _DEF 原版默认版，兼顾纯 UEFI ReBAR 和老显卡兼容',
+      '全系方案均提供甜点默认版与 _DEF 原版默认版，兼顾纯 UEFI ReBAR 和老显卡兼容',
       '单路与双路专属 MpAll 调压驱动，配套隐藏超频及内存时序菜单',
       '提供 8MB BIOS_ONLY、16MB FULL、FPT、原厂 bak 备份与 Win11 微码开关',
     ],

@@ -29,6 +29,8 @@ function cleanInline(value = '') {
     .replace(/\[([^\]]+)\]\[[^\]]+\]/g, '$1')
     .replace(/\[([^\]]+)\]\([^)]*\)/g, '$1')
     .replace(/<br\s*\/?\s*>/gi, ' ')
+    .replace(/<[^>]+>/g, '')
+    .replace(/&amp;/gi, '&')
     .replace(/\*\*/g, '')
     .replace(/`/g, '')
     .replace(/\s+/g, ' ')
@@ -50,7 +52,7 @@ function inferMemoryType(dir, model, details) {
 }
 
 function extractFid(subtitle, details) {
-  const explicit = details.match(/\$FID\s*=\s*([A-Z0-9-]+)/i);
+  const explicit = details.match(/\$FID\s*[=:：]\s*([A-Z0-9-]+)/i);
   if (explicit) return explicit[1].toUpperCase();
   const combined = `${subtitle}\n${details}`;
   const code = combined.match(
@@ -64,6 +66,7 @@ function buildWarning(dir, status, only8MB) {
   if (
     dir === 'Huananzhi-X99-TF-V3.0-ReBAR-Native' ||
     dir === 'Huananzhi-X99-TF-V3.0' ||
+    dir === 'Huananzhi-X99-TF-V6.0' ||
     dir === 'Huananzhi-X99-T8-V6.0'
   ) {
     warnings.push('华南 X99-TF V1/V2/V3 与 V6.0 硬件设计不同，严禁互刷；请按 PCB 版本选择专用方案。');
@@ -113,6 +116,65 @@ function parseDetails(markdown) {
   return details;
 }
 
+function parseKitUrl(kitCell, references) {
+  const htmlLink = kitCell.match(/<a\s+href="([^"]+)"[^>]*>[\s\S]*?刷写套件[\s\S]*?<\/a>/i)?.[1];
+  if (htmlLink) return htmlLink.replace(/&amp;/gi, '&').trim();
+  const kitReference = kitCell.match(/\[刷写套件\]\[([^\]]+)\]/)?.[1];
+  return kitReference ? references.get(kitReference) : undefined;
+}
+
+function buildBoardEntry({ brand, brandEn, model, subtitle, dir, rebarCell, statusCell, kitUrl, detailMap, references }) {
+  const detail = detailMap.get(dir);
+  if (!detail) throw new Error(`缺少主板详情：${dir}`);
+  if (!kitUrl) throw new Error(`缺少刷写套件链接：${dir}`);
+
+  const rom8mReference = detail.body.match(/8MB 镜像\]\[([^\]]+)\]/)?.[1];
+  const rom16mReference = detail.body.match(/16MB 镜像\]\[([^\]]+)\]/)?.[1];
+  const status = statusCell.includes('已实机验证')
+    ? 'verified'
+    : statusCell.includes('社区已实测')
+      ? 'community'
+      : 'untested';
+  const statusLabel = status === 'verified' ? '已实机验证' : status === 'community' ? '社区已实测' : '未实机测试';
+  const only8MB = EIGHT_MB_ONLY_DIRS.has(dir);
+  const rebarText = cleanInline(rebarCell);
+  const rebarType = rebarText.includes('双版') || (rebarText.includes('原生') && rebarText.includes('ReBarDxe'))
+    ? '双版'
+    : rebarText.includes('ReBarDxe')
+      ? 'ReBarDxe'
+      : '原生';
+  const cleanedSubtitle = cleanInline(subtitle);
+
+  return {
+    slug: slugify(dir),
+    dir,
+    brand,
+    brandEn,
+    model: cleanInline(model),
+    subtitle: cleanedSubtitle,
+    fid: extractFid(cleanedSubtitle, `${detail.header}\n${detail.body}`),
+    memoryType: inferMemoryType(dir, cleanInline(model), `${detail.header}\n${detail.body}`),
+    socketType: DUAL_SOCKET_DIRS.has(dir) ? '双路' : '单路',
+    rebarType,
+    status,
+    statusLabel,
+    isRecommended: RECOMMENDED_DIRS.has(dir),
+    only8MB,
+    hasDefCompanion: true,
+    warning: buildWarning(dir, status, only8MB),
+    releaseTag: decodeURIComponent(kitUrl.match(/\/releases\/download\/([^/]+)\//)?.[1] ?? ''),
+    kitUrl,
+    rom8mUrl: rom8mReference ? references.get(rom8mReference) ?? null : null,
+    rom16mUrl: only8MB ? null : rom16mReference ? references.get(rom16mReference) ?? null : null,
+    readmeUrl: `${REPOSITORY_URL}/blob/main/${dir}/README.md`,
+    treeUrl: `${REPOSITORY_URL}/tree/main/${dir}`,
+    imagesText: detail.imagesText,
+    baseBios: detail.baseBios,
+    rebarDetail: detail.rebarDetail,
+    highlights: detail.highlights,
+  };
+}
+
 /** 将上游 README 的表格、详情区块和 Release 引用合并为完整固件目录。 */
 export function parseSnowModReadme(markdown) {
   const tableSection = markdown.split('### 📋 支持主板一览')[1]?.split('<details>')[0];
@@ -124,17 +186,46 @@ export function parseSnowModReadme(markdown) {
   let brand = '';
   let brandEn = '';
 
-  for (const line of tableSection.split(/\r?\n/)) {
-    const trimmed = line.trim();
-    if (trimmed.startsWith('#### ')) {
-      const headingMatch = trimmed.match(/^####\s+(.+?)\s+\(([^)]+)\)(?:（\d+）|\s*\(\d+\))?$/);
-      if (headingMatch) {
-        brand = headingMatch[1].trim();
-        brandEn = headingMatch[2].trim();
+  const blockPattern = /^####\s+(.+?)\s+\(([^)]+)\)(?:（\d+）|\s*\(\d+\))?\s*$|<tbody[^>]*>([\s\S]*?)<\/tbody>|^\|(.+)\|\s*$/gm;
+  for (const block of tableSection.matchAll(blockPattern)) {
+    if (block[1] && block[2]) {
+      brand = block[1].trim();
+      brandEn = block[2].trim();
+      continue;
+    }
+
+    if (block[3] !== undefined) {
+      if (!brand || !brandEn) throw new Error('缺少所属品牌：HTML 表格前未匹配到品牌标题');
+      for (const rowMatch of block[3].matchAll(/<tr[^>]*>([\s\S]*?)<\/tr>/gi)) {
+        const cells = [...rowMatch[1].matchAll(/<td[^>]*>([\s\S]*?)<\/td>/gi)].map((cell) => cell[1].trim());
+        if (cells.length < 4) continue;
+        const [modelCell, rebarCell, statusCell, kitCell] = cells;
+        const linkMatch = modelCell.match(/<a\s+href="([^"/]+)\/README\.md"[^>]*>([\s\S]*?)<\/a>/i);
+        if (!linkMatch) continue;
+        const [, dir, linkInner] = linkMatch;
+        const strongMatch = linkInner.match(/<strong>([\s\S]*?)<\/strong>(?:\s*（([\s\S]*)）)?/i);
+        const model = strongMatch ? strongMatch[1] : linkInner;
+        const subtitle = strongMatch?.[2] ?? '';
+        boards.push(
+          buildBoardEntry({
+            brand,
+            brandEn,
+            model,
+            subtitle,
+            dir,
+            rebarCell,
+            statusCell,
+            kitUrl: parseKitUrl(kitCell, references),
+            detailMap,
+            references,
+          })
+        );
       }
       continue;
     }
-    if (!trimmed.startsWith('|') || /^\|\s*:?-/.test(trimmed) || trimmed.includes('主板型号与说明')) continue;
+
+    const trimmed = block[0].trim();
+    if (/^\|\s*:?-/.test(trimmed) || trimmed.includes('主板型号与说明')) continue;
     const cells = trimmed.replace(/^\||\|$/g, '').split('|').map((cell) => cell.trim());
     if (cells.length < 4) continue;
 
@@ -148,7 +239,7 @@ export function parseSnowModReadme(markdown) {
       brand = brandMatch[1];
       brandEn = brandMatch[2];
     }
-    if (!brand || !brandEn) throw new Error(`缺少所属品牌：${line}`);
+    if (!brand || !brandEn) throw new Error(`缺少所属品牌：${trimmed}`);
 
     const modelCell = isSplitFormat ? cells[0] : cells[1];
     const rebarCell = isSplitFormat ? cells[1] : cells[2];
@@ -156,62 +247,27 @@ export function parseSnowModReadme(markdown) {
     const kitCell = isSplitFormat ? cells[3] : cells[4];
 
     const modelMatch = modelCell.match(/\[\*\*([^*]+)\*\*(?:（([^）]*)）)?\]\(([^/]+)\/README\.md\)/);
-    if (!modelMatch) throw new Error(`无法解析主板行：${line}`);
+    if (!modelMatch) throw new Error(`无法解析主板行：${trimmed}`);
     const [, model, subtitle = '', dir] = modelMatch;
-    const detail = detailMap.get(dir);
-    if (!detail) throw new Error(`缺少主板详情：${dir}`);
 
-    const kitReference = kitCell.match(/\[刷写套件\]\[([^\]]+)\]/)?.[1];
-    const kitUrl = kitReference ? references.get(kitReference) : undefined;
-    if (!kitUrl) throw new Error(`缺少刷写套件链接：${dir}`);
-
-    const rom8mReference = detail.body.match(/8MB 镜像\]\[([^\]]+)\]/)?.[1];
-    const rom16mReference = detail.body.match(/16MB 镜像\]\[([^\]]+)\]/)?.[1];
-    const status = statusCell.includes('已实机验证')
-      ? 'verified'
-      : statusCell.includes('社区已实测')
-        ? 'community'
-        : 'untested';
-    const statusLabel = status === 'verified' ? '已实机验证' : status === 'community' ? '社区已实测' : '未实机测试';
-    const only8MB = EIGHT_MB_ONLY_DIRS.has(dir);
-    const rebarType = rebarCell.includes('双版') || (rebarCell.includes('原生') && rebarCell.includes('ReBarDxe'))
-      ? '双版'
-      : rebarCell.includes('ReBarDxe')
-        ? 'ReBarDxe'
-        : '原生';
-
-    boards.push({
-      slug: slugify(dir),
-      dir,
-      brand,
-      brandEn,
-      model,
-      subtitle: cleanInline(subtitle),
-      fid: extractFid(subtitle, `${detail.header}\n${detail.body}`),
-      memoryType: inferMemoryType(dir, model, `${detail.header}\n${detail.body}`),
-      socketType: DUAL_SOCKET_DIRS.has(dir) ? '双路' : '单路',
-      rebarType,
-      status,
-      statusLabel,
-      isRecommended: RECOMMENDED_DIRS.has(dir),
-      only8MB,
-      hasDefCompanion: true,
-      warning: buildWarning(dir, status, only8MB),
-      releaseTag: decodeURIComponent(kitUrl.match(/\/releases\/download\/([^/]+)\//)?.[1] ?? ''),
-      kitUrl,
-      rom8mUrl: rom8mReference ? references.get(rom8mReference) ?? null : null,
-      rom16mUrl: only8MB ? null : rom16mReference ? references.get(rom16mReference) ?? null : null,
-      readmeUrl: `${REPOSITORY_URL}/blob/main/${dir}/README.md`,
-      treeUrl: `${REPOSITORY_URL}/tree/main/${dir}`,
-      imagesText: detail.imagesText,
-      baseBios: detail.baseBios,
-      rebarDetail: detail.rebarDetail,
-      highlights: detail.highlights,
-    });
+    boards.push(
+      buildBoardEntry({
+        brand,
+        brandEn,
+        model,
+        subtitle,
+        dir,
+        rebarCell,
+        statusCell,
+        kitUrl: parseKitUrl(kitCell, references),
+        detailMap,
+        references,
+      })
+    );
   }
 
-  if (boards.length !== 39) throw new Error(`主板数量应为 39，实际解析到 ${boards.length}`);
+  if (boards.length === 0) throw new Error('未解析到任何主板方案');
   if (new Set(boards.map((board) => board.slug)).size !== boards.length) throw new Error('主板 slug 存在重复');
-  if (new Set(boards.map((board) => board.brand)).size !== 10) throw new Error('品牌数量不是 10');
+  if (new Set(boards.map((board) => board.brand)).size === 0) throw new Error('未解析到任何品牌');
   return boards;
 }

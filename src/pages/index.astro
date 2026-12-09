@@ -62,9 +62,9 @@ const fallbackBoards = [...boards]
   .sort((a, b) => Number(b.isRecommended) - Number(a.isRecommended))
   .slice(0, 6);
 
-const totalBrands = stats.totalBrands || new Set(boards.map((board) => board.brand)).size || 10;
-const totalBoards = stats.totalBoards || boards.length || 38;
-const totalSuites = stats.totalSuites || boards.length || 39;
+const totalBrands = stats.totalBrands;
+const totalBoards = stats.totalBoards;
+const totalSuites = stats.totalSuites;
 const metrics = [
   { value: `${totalBrands} 品牌 / ${totalBoards} 主板`, label: '硬件覆盖' },
   { value: `${totalSuites} 套方案`, label: 'SnowMod 固件' },
@@ -142,7 +142,7 @@ const snowModRepoUrl = SITE.snowmodUrl;
 
 <BaseLayout
   title="Snow X99 定制 BIOS"
-  description="SnowMod Snow X99 定制 BIOS 门户：38 款主板、39 套方案，提供中英对照与批注菜单、全动态鸡血、三路负压、隐藏菜单、原生 ReBAR 与安全刷写教程。"
+  description={`SnowMod Snow X99 定制 BIOS 门户：${stats.totalBoards} 款主板、${stats.totalSuites} 套方案，提供中英对照与批注菜单、全动态鸡血、三路负压、隐藏菜单、原生 ReBAR 与安全刷写教程。`}
 >
   <div class="mx-auto max-w-6xl px-4 sm:px-6" data-pagefind-body>
     <section class="mx-auto flex max-w-5xl flex-col items-center py-14 text-center sm:py-20" aria-labelledby="snowmod-hero-title">
