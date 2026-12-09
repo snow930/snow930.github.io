@@ -1,5 +1,6 @@
 ---
 import { formatDateCN, type DiscussionItem } from '../lib/github';
+import GitHubIcon from './GitHubIcon.astro';
 
 interface Props {
   item: DiscussionItem;
@@ -44,6 +45,9 @@ const { item } = Astro.props;
   <div class="mt-3 flex items-center gap-4 font-mono text-xs text-[var(--text-muted)]">
     <span>💬 {item.commentCount} 条回复</span>
     <span>▲ {item.upvoteCount} 赞同</span>
-    <span class="ml-auto text-[var(--accent-cyan)]">进入帖子 ↗</span>
+    <span class="ml-auto inline-flex items-center gap-1 text-[var(--accent-cyan)]">
+      <GitHubIcon class="h-3.5 w-3.5" />
+      <span>进入帖子 ↗</span>
+    </span>
   </div>
 </a>

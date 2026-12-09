@@ -2,6 +2,7 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import DiscussionCard from '../components/DiscussionCard.astro';
 import Comments from '../components/Comments.astro';
+import GitHubIcon from '../components/GitHubIcon.astro';
 import { SITE } from '../config/site';
 import { fetchPortalDiscussions } from '../lib/github';
 import { getSnowModPortalData } from '../lib/snowmod';
@@ -65,7 +66,8 @@ const adaptationHref = createDiscussionUrl(
           rel="noopener noreferrer"
           class="btn-primary inline-flex items-center gap-2 px-4 py-2.5 text-sm font-semibold"
         >
-          去 X99 讨论区发帖 / 传附件 ↗
+          <GitHubIcon class="h-4 w-4" />
+          <span>去 X99 讨论区发帖 / 传附件 ↗</span>
         </a>
         <a
           href={SITE.snowmodDiscussionsUrl}
@@ -73,7 +75,8 @@ const adaptationHref = createDiscussionUrl(
           rel="noopener noreferrer"
           class="btn-secondary inline-flex items-center gap-2 px-4 py-2.5 text-sm font-medium"
         >
-          浏览 SnowMod-X99BIOS Discussions ↗
+          <GitHubIcon class="h-4 w-4" />
+          <span>浏览 SnowMod-X99BIOS Discussions ↗</span>
         </a>
       </div>
     </header>
@@ -101,7 +104,8 @@ const adaptationHref = createDiscussionUrl(
           rel="noopener noreferrer"
           class="btn-primary inline-flex shrink-0 items-center justify-center gap-2 px-4 py-2.5 text-sm font-semibold"
         >
-          提交原厂 BIOS 求适配 ↗
+          <GitHubIcon class="h-4 w-4" />
+          <span>提交原厂 BIOS 求适配 ↗</span>
         </a>
       </div>
 
@@ -161,9 +165,10 @@ ${board.warning ? `- 注意事项：${board.warning}\n` : ''}
                       href={checkInHref}
                       target="_blank"
                       rel="noopener noreferrer"
-                      class="btn-secondary inline-flex w-full items-center justify-center px-3 py-2 text-xs font-semibold"
+                      class="btn-secondary inline-flex w-full items-center justify-center gap-1.5 px-3 py-2 text-xs font-semibold"
                     >
-                      GitHub 打卡 / 传 .zip ↗
+                      <GitHubIcon class="h-3.5 w-3.5" />
+                      <span>GitHub 打卡 / 传 .zip ↗</span>
                     </a>
                   </div>
                 </article>
@@ -231,9 +236,10 @@ ${board.warning ? `- 注意事项：${board.warning}\n` : ''}
             href="https://github.com/snow930/SnowMod-X99BIOS/blob/main/docs/SUPPORT.md"
             target="_blank"
             rel="noopener noreferrer"
-            class="text-xs font-medium text-[var(--accent-cyan)] hover:underline underline-offset-4"
+            class="inline-flex items-center gap-1.5 text-xs font-medium text-[var(--accent-cyan)] hover:underline underline-offset-4"
           >
-            查看 Support / 赞助说明 ↗
+            <GitHubIcon class="h-3.5 w-3.5" />
+            <span>查看 Support / 赞助说明 ↗</span>
           </a>
         </div>
       </div>
@@ -255,9 +261,10 @@ ${board.warning ? `- 注意事项：${board.warning}\n` : ''}
             href={SITE.snowmodDiscussionsUrl}
             target="_blank"
             rel="noopener noreferrer"
-            class="text-xs font-medium text-[var(--accent-amber)] hover:underline underline-offset-4"
+            class="inline-flex items-center gap-1.5 text-xs font-medium text-[var(--accent-amber)] hover:underline underline-offset-4"
           >
-            前往 SnowMod-X99BIOS 讨论区 ↗
+            <GitHubIcon class="h-3.5 w-3.5" />
+            <span>前往 SnowMod-X99BIOS 讨论区 ↗</span>
           </a>
         </div>
       </div>
@@ -282,7 +289,8 @@ ${board.warning ? `- 注意事项：${board.warning}\n` : ''}
                 rel="noopener noreferrer"
                 class="btn-primary inline-flex items-center gap-1.5 px-4 py-2 text-xs font-semibold"
               >
-                发布第一篇 X99 交流帖 ↗
+                <GitHubIcon class="h-3.5 w-3.5" />
+                <span>发布第一篇 X99 交流帖 ↗</span>
               </a>
             </div>
           </div>

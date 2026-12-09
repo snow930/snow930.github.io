@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import GitHubIcon from '../components/GitHubIcon.astro';
 import { getSnowModPortalData } from '../lib/snowmod';
 
 const { releases, boards, stats } = await getSnowModPortalData();
@@ -219,9 +220,10 @@ function formatSize(bytes: number): string {
                     data-gh-url={release.htmlUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    class="btn-secondary inline-flex w-fit shrink-0 items-center px-3 py-2 text-xs font-semibold"
+                    class="btn-secondary inline-flex w-fit shrink-0 items-center gap-1.5 px-3 py-2 text-xs font-semibold"
                   >
-                    查看 GitHub Release ↗
+                    <GitHubIcon class="h-3.5 w-3.5" />
+                    <span>查看 GitHub Release ↗</span>
                   </a>
                 </div>
 

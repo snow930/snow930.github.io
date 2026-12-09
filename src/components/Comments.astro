@@ -1,5 +1,6 @@
 ---
 import { SITE } from '../config/site';
+import GitHubIcon from './GitHubIcon.astro';
 
 interface Props {
   topicTitle?: string;
@@ -34,7 +35,8 @@ const newThreadHref = discussionUrlObj.toString();
       rel="noopener noreferrer"
       class="btn-secondary inline-flex shrink-0 items-center gap-1.5 px-3.5 py-2 text-xs"
     >
-      上传 .zip / 日志附件并开帖 ↗
+      <GitHubIcon class="h-3.5 w-3.5" />
+      <span>上传 .zip / 日志附件并开帖 ↗</span>
     </a>
   </div>
 
@@ -63,9 +65,10 @@ const newThreadHref = discussionUrlObj.toString();
             href={newThreadHref}
             target="_blank"
             rel="noopener noreferrer"
-            class="btn-primary inline-flex shrink-0 items-center justify-center px-4 py-2.5 text-sm"
+            class="btn-primary inline-flex shrink-0 items-center justify-center gap-1.5 px-4 py-2.5 text-sm"
           >
-            打开讨论区 ↗
+            <GitHubIcon class="h-4 w-4" />
+            <span>打开讨论区 ↗</span>
           </a>
         </div>
 

@@ -5,6 +5,7 @@ import BrandMark from '../components/BrandMark.astro';
 import ProjectCard from '../components/ProjectCard.astro';
 import PostCard from '../components/PostCard.astro';
 import GitHubStarButton from '../components/GitHubStarButton.astro';
+import GitHubIcon from '../components/GitHubIcon.astro';
 import { SITE } from '../config/site';
 import { getEnrichedCuratedProjects } from '../lib/github';
 import { getSnowModPortalData } from '../lib/snowmod';
@@ -221,9 +222,11 @@ const snowModRepoUrl = SITE.snowmodUrl;
           href={SITE.snowmodGeneralDiscussionUrl}
           target="_blank"
           rel="noopener noreferrer"
-          class="px-1 py-1 font-medium text-[var(--text-secondary)] transition-colors hover:text-[var(--text-primary)]"
+          class="inline-flex items-center gap-1.5 px-1 py-1 font-medium text-[var(--text-secondary)] transition-colors hover:text-[var(--text-primary)]"
         >
-          社区发帖交流 <span class="ml-0.5" aria-hidden="true">↗</span>
+          <GitHubIcon class="h-3.5 w-3.5" />
+          <span>社区发帖交流</span>
+          <span aria-hidden="true">↗</span>
         </a>
         <span class="text-[var(--border-strong)]" aria-hidden="true">·</span>
         <a
@@ -277,7 +280,8 @@ const snowModRepoUrl = SITE.snowmodUrl;
                   rel="noopener noreferrer"
                   class="btn-primary inline-flex items-center justify-center gap-1.5 px-4 py-2.5 text-sm font-semibold"
                 >
-                  提交原厂 BIOS 求适配 ↗
+                  <GitHubIcon class="h-4 w-4" />
+                  <span>提交原厂 BIOS 求适配 ↗</span>
                 </a>
                 <a
                   href="/community/#untested-boards-title"

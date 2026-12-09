@@ -1,5 +1,6 @@
 ---
 import CategoryBadge from './CategoryBadge.astro';
+import GitHubIcon from './GitHubIcon.astro';
 import { formatDateCN, type EnrichedProject } from '../lib/github';
 
 interface Props {
@@ -83,7 +84,8 @@ const updatedLabel = formatDateCN(project.updatedAt);
             rel="noopener noreferrer"
             class="btn-secondary inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium"
           >
-            查看源码
+            {project.repoUrl.includes('github.com') && <GitHubIcon class="h-3.5 w-3.5" />}
+            <span>查看源码</span>
             <span aria-hidden="true">↗</span>
           </a>
         )

@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import GitHubIcon from '../components/GitHubIcon.astro';
 import { SITE } from '../config/site';
 
 const milestones = [
@@ -109,9 +110,10 @@ const techGroups = [
           href={`https://github.com/${SITE.portalRepo}`}
           target="_blank"
           rel="noopener noreferrer"
-          class="text-[var(--accent-cyan)] underline underline-offset-4"
+          class="inline-flex items-center gap-1 text-[var(--accent-cyan)] underline underline-offset-4"
         >
-          {SITE.portalRepo}
+          <GitHubIcon class="h-3.5 w-3.5" />
+          <span>{SITE.portalRepo}</span>
         </a>
         ，通过 GitHub Actions 自动构建并部署到 GitHub Pages，同时每日自动拉取公开项目元数据、同步最新 Discussions 并将 RSS 回流至 GitHub 个人主页。
       </p>
@@ -122,7 +124,8 @@ const techGroups = [
           rel="noopener noreferrer"
           class="btn-primary inline-flex items-center gap-1.5 px-4 py-2 text-xs"
         >
-          GitHub: @{SITE.githubUser} ↗
+          <GitHubIcon class="h-3.5 w-3.5" />
+          <span>GitHub: @{SITE.githubUser} ↗</span>
         </a>
         <a
           href="/community/"
