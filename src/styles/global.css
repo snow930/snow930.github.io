@@ -228,6 +228,33 @@
   background-color: var(--bg-elevated);
 }
 
+.btn-star {
+  background-color: var(--accent-amber-soft);
+  color: var(--accent-amber);
+  border: 1px solid color-mix(in srgb, var(--accent-amber) 45%, transparent);
+  border-radius: var(--radius-control);
+  font-weight: 600;
+  transition:
+    border-color 150ms ease,
+    background-color 150ms ease,
+    transform 150ms ease,
+    box-shadow 150ms ease;
+}
+
+.btn-star:hover {
+  background-color: color-mix(in srgb, var(--accent-amber) 18%, transparent);
+  border-color: var(--accent-amber);
+  box-shadow: 0 4px 16px -6px color-mix(in srgb, var(--accent-amber) 42%, transparent);
+}
+
+.btn-star:active {
+  transform: translateY(1px);
+}
+
+.btn-star-count {
+  border-left: 1px solid color-mix(in srgb, var(--accent-amber) 35%, transparent);
+}
+
 /* Shiki dual-theme support */
 .astro-code {
   border-radius: var(--radius-control);

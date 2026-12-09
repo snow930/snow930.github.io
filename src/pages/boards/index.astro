@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import MirrorToggle from '../../components/MirrorToggle.astro';
+import GitHubStarButton from '../../components/GitHubStarButton.astro';
 import { getSnowModPortalData } from '../../lib/snowmod';
 import { SITE } from '../../config/site';
 
@@ -45,7 +46,7 @@ function statusClass(status: string) {
       </div>
       <div class="flex flex-wrap gap-3 text-sm font-semibold">
         <a href="/guides/01-pre-flash-check/" class="btn-primary px-4 py-2.5">先读刷前核对 →</a>
-        <a href={SITE.snowmodUrl} target="_blank" rel="noopener noreferrer" class="btn-secondary px-4 py-2.5">GitHub 仓库 ↗</a>
+        <GitHubStarButton href={SITE.snowmodUrl} label="GitHub 求 Star" stars={stats.stars} size="md" />
       </div>
     </section>
 
