@@ -1,0 +1,150 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import GitHubIcon from '../components/GitHubIcon.astro';
+import { SITE } from '../config/site';
+
+const supportAreas = [
+  {
+    number: '01',
+    title: '固件研究与调优',
+    desc: '持续拆解各品牌 AMI Aptio V 原厂底包，适配 A134C001 v5 动态鸡血、三路负压与原生 ReBAR 移植。',
+  },
+  {
+    number: '02',
+    title: '实机测试与兼容验证',
+    desc: '覆盖更多 X99 单双路主板、DDR3/DDR4 平台、无 GOP 老显卡（_DEF 伴随版）与社区反馈问题定位。',
+  },
+  {
+    number: '03',
+    title: '中英双语菜单与文档',
+    desc: '维护全固件 0 缺字 SimSun 16px 点阵字库、中英对照与批注界面，以及防变砖图文教程与更新公告。',
+  },
+];
+---
+
+<BaseLayout
+  title="支持项目"
+  description="自愿支持 SnowMod-X99BIOS 与 snow930 开源技术项目持续维护（爱发电 Afdian / 微信支付扫码）。所有 BIOS 固件与资源均免费开放。"
+  canonicalPath="/support/"
+>
+  <div class="mx-auto max-w-4xl px-4 py-10 sm:px-6 sm:py-14 space-y-10" data-pagefind-body>
+    <header class="space-y-4 border-b border-[var(--border-subtle)] pb-8">
+      <p class="font-mono text-xs uppercase tracking-[0.2em] text-[var(--accent-amber)]">
+        Support the Project · SnowMod-X99BIOS
+      </p>
+      <h1 class="text-3xl sm:text-4xl font-extrabold tracking-tight text-[var(--text-primary)]">
+        ❤️ 支持项目
+      </h1>
+      <p class="text-base leading-relaxed text-[var(--text-secondary)]">
+        如果 <strong class="text-[var(--text-primary)]">SnowMod-X99BIOS</strong> 或本站教程、工具对您有所帮助，欢迎自愿支持项目的持续维护。支持将用于固件研究、硬件测试、兼容性验证、双语文档完善及后续维护。
+      </p>
+    </header>
+
+    <section class="grid grid-cols-1 gap-6 md:grid-cols-2" aria-label="支持方式">
+      <!-- 爱发电 Afdian -->
+      <article class="surface-card flex flex-col justify-between gap-6 p-6">
+        <div class="space-y-4">
+          <div class="flex items-center justify-between gap-3">
+            <span class="theme-pill border border-[var(--accent-primary)]/30 bg-[var(--accent-primary-soft)] px-3 py-1 font-mono text-xs font-semibold text-[var(--accent-primary)]">
+              Mainland China / 爱发电
+            </span>
+            <span class="font-mono text-xs text-[var(--text-muted)]">Afdian</span>
+          </div>
+          <h2 class="text-xl font-bold text-[var(--text-primary)]">爱发电 · Afdian</h2>
+          <p class="text-sm leading-7 text-[var(--text-secondary)]">
+            支持微信、支付宝在线发电赞助，适合希望留言支持或按需打赏的朋友。
+          </p>
+          <div class="theme-control border border-[var(--border-subtle)] bg-[var(--bg-elevated)] px-3.5 py-2.5 font-mono text-xs text-[var(--text-secondary)] break-all">
+            {SITE.afdianUrl}
+          </div>
+        </div>
+        <div class="flex flex-wrap gap-3 pt-2">
+          <a
+            href={SITE.afdianUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn-primary inline-flex items-center justify-center gap-1.5 px-5 py-2.5 text-sm font-semibold"
+          >
+            <span>前往爱发电支持</span>
+            <span aria-hidden="true">↗</span>
+          </a>
+        </div>
+      </article>
+
+      <!-- 微信支付 WeChat Pay -->
+      <article class="surface-card flex flex-col items-center justify-between gap-5 p-6 text-center">
+        <div class="w-full space-y-2 text-left">
+          <div class="flex items-center justify-between gap-3">
+            <span class="theme-pill border border-[var(--accent-emerald)]/30 bg-[var(--accent-emerald-soft)] px-3 py-1 font-mono text-xs font-semibold text-[var(--accent-emerald)]">
+              WeChat Pay / 微信支付
+            </span>
+            <span class="font-mono text-xs text-[var(--text-muted)]">QR Code</span>
+          </div>
+          <h2 class="pt-2 text-xl font-bold text-[var(--text-primary)]">微信支付扫码支持</h2>
+        </div>
+
+        <div class="rounded-xl border border-[var(--border-subtle)] bg-white p-3 shadow-sm">
+          <img
+            src="/support/wechat.png"
+            alt="微信支付赞助二维码 / WeChat Pay QR code"
+            width="240"
+            height="240"
+            loading="eager"
+            class="h-60 w-60 rounded-lg object-contain"
+          />
+        </div>
+
+        <p class="text-xs text-[var(--text-muted)]">
+          微信扫码自愿支持项目 · Scan with WeChat to support voluntarily
+        </p>
+      </article>
+    </section>
+
+    <section class="space-y-4" aria-labelledby="support-usage-heading">
+      <h2 id="support-usage-heading" class="text-lg font-bold text-[var(--text-primary)]">支持将用于哪些方面</h2>
+      <div class="grid grid-cols-1 gap-4 sm:grid-cols-3">
+        {
+          supportAreas.map((item) => (
+            <div class="surface-card p-5 space-y-2">
+              <div class="font-mono text-xs font-semibold text-[var(--accent-cyan)]">{item.number}</div>
+              <h3 class="text-sm font-bold text-[var(--text-primary)]">{item.title}</h3>
+              <p class="text-xs leading-6 text-[var(--text-secondary)]">{item.desc}</p>
+            </div>
+          ))
+        }
+      </div>
+    </section>
+
+    <section
+      class="rounded-[var(--radius-card)] border border-[var(--accent-emerald)]/35 bg-[var(--accent-emerald-soft)] p-5 sm:p-6 space-y-2.5"
+      aria-label="免费与自愿声明"
+    >
+      <h2 class="text-sm font-bold text-[var(--text-primary)]">开源免费与自愿声明</h2>
+      <p class="text-sm leading-7 text-[var(--text-secondary)]">
+        <strong class="text-[var(--text-primary)]">所有 BIOS 文件及项目资源均免费开放。</strong>
+        赞助完全自愿，不与下载权限、服务承诺或特殊权限绑定。也欢迎通过实机点亮反馈、提交原厂 BIOS 或点一个 GitHub Star 参与支持！
+      </p>
+      <p class="text-xs leading-6 text-[var(--text-muted)]">
+        All BIOS files and project resources remain freely accessible. Donations are entirely voluntary and do not grant additional downloads, support guarantees, or special privileges.
+      </p>
+    </section>
+
+    <div class="flex flex-wrap items-center gap-3 pt-1">
+      <a href="/boards/" class="btn-primary inline-flex items-center gap-1.5 px-4 py-2 text-xs font-semibold">
+        浏览固件库 →
+      </a>
+      <a href="/community/" class="btn-secondary inline-flex items-center gap-1.5 px-4 py-2 text-xs font-semibold">
+        实测打卡 / 社区交流 →
+      </a>
+      <a
+        href={`${SITE.snowmodUrl}/blob/main/docs/SUPPORT.md`}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="inline-flex items-center gap-1.5 theme-control border border-[var(--border-subtle)] px-4 py-2 text-xs font-medium text-[var(--text-secondary)] hover:text-[var(--text-primary)] transition-colors"
+      >
+        <GitHubIcon class="h-3.5 w-3.5" />
+        <span>仓库 SUPPORT.md ↗</span>
+      </a>
+    </div>
+  </div>
+</BaseLayout>

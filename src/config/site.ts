@@ -52,6 +52,7 @@ export const NAV_ITEMS: readonly NavItem[] = [
   { label: '社区实测', href: '/community/' },
   { label: '专栏', href: '/blog/' },
   { label: '项目', href: '/projects/' },
+  { label: '支持项目', href: '/support/' },
 ];
 
 export const CATEGORIES: Record<CategoryId, CategoryMeta> = {

@@ -235,6 +235,13 @@ const snowModRepoUrl = SITE.snowmodUrl;
         >
           查看更新公告 →
         </a>
+        <span class="text-[var(--border-strong)]" aria-hidden="true">·</span>
+        <a
+          href="/support/"
+          class="px-1 py-1 font-medium text-[var(--text-secondary)] transition-colors hover:text-[var(--text-primary)]"
+        >
+          ❤️ 支持项目 →
+        </a>
       </div>
 
       <div class="mt-12 flex w-full flex-col divide-y divide-[var(--border-subtle)] border-y border-[var(--border-subtle)] sm:flex-row sm:divide-x sm:divide-y-0">
@@ -497,6 +504,29 @@ const snowModRepoUrl = SITE.snowmodUrl;
             <div class="grid gap-4">
               {featuredProjects.map((project) => <ProjectCard project={project} />)}
             </div>
+          </div>
+        </div>
+
+        <div class="surface-card mt-10 flex flex-col gap-5 p-6 sm:flex-row sm:items-center sm:justify-between">
+          <div class="space-y-1.5">
+            <p class="font-mono text-xs uppercase tracking-[0.16em] text-[var(--accent-amber)]">Support the Project</p>
+            <h3 class="text-lg font-bold text-[var(--text-primary)]">❤️ 支持 Snow X99 持续维护</h3>
+            <p class="max-w-2xl text-xs leading-6 text-[var(--text-secondary)] sm:text-sm">
+              所有 BIOS 固件与教程均免费开放。如果本项目对你有所帮助，可通过爱发电或微信扫码自愿支持固件研究、实机验证与双语文档维护。
+            </p>
+          </div>
+          <div class="flex flex-wrap shrink-0 gap-3">
+            <a href="/support/" class="btn-primary inline-flex items-center justify-center px-4 py-2.5 text-xs font-semibold sm:text-sm">
+              微信扫码 / 支持详情 →
+            </a>
+            <a
+              href={SITE.afdianUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn-secondary inline-flex items-center justify-center px-4 py-2.5 text-xs font-semibold sm:text-sm"
+            >
+              爱发电赞助 ↗
+            </a>
           </div>
         </div>
       </section>
