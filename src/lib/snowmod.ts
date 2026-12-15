@@ -143,10 +143,19 @@ async function fetchLiveBoards(token: string): Promise<BoardEntry[]> {
       headers: getHeaders(token),
       signal: AbortSignal.timeout(15_000),
     });
-    if (!response.ok) return fallbackBoards;
+    if (!response.ok) {
+      console.warn(`[snowmod] GitHub README 请求失败（HTTP ${response.status}），回退到本地快照`);
+      return fallbackBoards;
+    }
     const boards = parseSnowModReadme(await response.text());
-    return boards.length > 0 ? boards : fallbackBoards;
-  } catch {
+    if (boards.length === 0) {
+      console.warn('[snowmod] GitHub README 解析结果为空，回退到本地快照');
+      return fallbackBoards;
+    }
+    console.log(`[snowmod] 已从 GitHub README 实时解析 ${boards.length} 套方案`);
+    return boards;
+  } catch (error) {
+    console.warn(`[snowmod] GitHub README 解析失败，回退到本地快照：${error instanceof Error ? error.message : String(error)}`);
     return fallbackBoards;
   }
 }

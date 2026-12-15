@@ -42,7 +42,7 @@ function inferMemoryType(dir, model, details) {
   // T8 V2.0 的上游详情明确标注为老款 DDR3，其余 T8 为 DDR4。
   if (/Huananzhi-X99-T8-V2\.0/i.test(dir)) return 'DDR3';
   const source = `${dir} ${model}`;
-  if (/(?:^|[- ])D4|DD41|CD4|QD4|D4M4|Ultra-D4|F-X9D|X99-K9|X99-PF7|X99-P3|X99-TF|X99-T8|X99-F8/i.test(source)) {
+  if (/(?:^|[- ])D4|DD41|CD4|QD4|D4M4|Ultra-D4|F-X9D|X99-K9|X99-PF7|X99-P3|X99-TF|X99-T8|X99-F8|XD4|X99-A3|X99-YF3/i.test(source)) {
     return 'DDR4';
   }
   if (/D3|DD31|XD3|2D3|8D3|AD3|BD3|P8D3|D8I|DM3|EV3|D3MAX/i.test(source)) return 'DDR3';
@@ -124,8 +124,16 @@ function parseKitUrl(kitCell, references) {
 }
 
 function buildBoardEntry({ brand, brandEn, model, subtitle, dir, rebarCell, statusCell, kitUrl, detailMap, references }) {
-  const detail = detailMap.get(dir);
-  if (!detail) throw new Error(`缺少主板详情：${dir}`);
+  // 新增主板可能只在支持列表中出现、尚未补写 <details> 详情块：
+  // 此时以空详情继续解析（页面会展示通用占位说明），避免整份 README 解析失败。
+  const detail = detailMap.get(dir) ?? {
+    body: '',
+    header: '',
+    imagesText: '',
+    baseBios: '',
+    rebarDetail: '',
+    highlights: '',
+  };
   if (!kitUrl) throw new Error(`缺少刷写套件链接：${dir}`);
 
   const rom8mReference = detail.body.match(/8MB 镜像\]\[([^\]]+)\]/)?.[1];
@@ -136,7 +144,7 @@ function buildBoardEntry({ brand, brandEn, model, subtitle, dir, rebarCell, stat
       ? 'community'
       : 'untested';
   const statusLabel = status === 'verified' ? '已实机验证' : status === 'community' ? '社区已实测' : '未实机测试';
-  const only8MB = EIGHT_MB_ONLY_DIRS.has(dir);
+  const only8MB = EIGHT_MB_ONLY_DIRS.has(dir) || /仅\s*8\s*MB/i.test(subtitle);
   const rebarText = cleanInline(rebarCell);
   const rebarType = rebarText.includes('双版') || (rebarText.includes('原生') && rebarText.includes('ReBarDxe'))
     ? '双版'
@@ -144,6 +152,7 @@ function buildBoardEntry({ brand, brandEn, model, subtitle, dir, rebarCell, stat
       ? 'ReBarDxe'
       : '原生';
   const cleanedSubtitle = cleanInline(subtitle);
+  const detailContext = `${detail.header}\n${detail.body}\n${cleanedSubtitle}`;
 
   return {
     slug: slugify(dir),
@@ -152,8 +161,8 @@ function buildBoardEntry({ brand, brandEn, model, subtitle, dir, rebarCell, stat
     brandEn,
     model: cleanInline(model),
     subtitle: cleanedSubtitle,
-    fid: extractFid(cleanedSubtitle, `${detail.header}\n${detail.body}`),
-    memoryType: inferMemoryType(dir, cleanInline(model), `${detail.header}\n${detail.body}`),
+    fid: extractFid(cleanedSubtitle, detailContext),
+    memoryType: inferMemoryType(dir, cleanInline(model), detailContext),
     socketType: DUAL_SOCKET_DIRS.has(dir) ? '双路' : '单路',
     rebarType,
     status,
