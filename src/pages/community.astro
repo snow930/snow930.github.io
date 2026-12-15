@@ -23,7 +23,9 @@ function createDiscussionUrl(baseUrl: string, title: string, body: string) {
 const adaptationHref = createDiscussionUrl(
   SITE.snowmodRequestDiscussionUrl,
   '[求适配] 主板品牌与型号 ($FID)',
-  `## 主板信息
+  `@snow930 新求适配，请查收：
+
+## 主板信息
 - 品牌与型号：
 - FID（如已有）：
 - PCB 型号与版本：请提供 PCB 丝印及清晰照片
@@ -95,7 +97,10 @@ const adaptationHref = createDiscussionUrl(
             ⚠️ 待实测主板招募墙
           </h2>
           <p class="max-w-2xl text-sm text-[var(--text-secondary)] leading-relaxed">
-            以下主板仍缺真实设备实测。欢迎手持对应型号的玩家提交点亮、稳定性与功能验证结果，共同完善适配记录。
+            以下 <strong class="font-mono text-[var(--text-primary)]">{untestedBoards.length}</strong> 款主板仍缺真实设备实测。欢迎手持对应型号的玩家提交点亮、稳定性与功能验证结果，共同完善适配记录。
+          </p>
+          <p class="text-xs text-[var(--text-muted)]">
+            数据源：<a href={SITE.snowmodUrl} target="_blank" rel="noopener noreferrer" class="text-[var(--accent-cyan)] hover:underline">SnowMod-X99BIOS 仓库 README</a> · GitHub Actions 自动同步（仓库更新 / 新讨论实时触发，另有每日定时重建）
           </p>
         </div>
         <a
@@ -117,7 +122,9 @@ const adaptationHref = createDiscussionUrl(
               const checkInHref = createDiscussionUrl(
                 SITE.snowmodCheckInDiscussionUrl,
                 `[X99 实测打卡] ${board.brand} ${board.model} (${board.fid || board.dir})`,
-                `## 主板与固件
+                `@snow930 新实测打卡，请查收：
+
+## 主板与固件
 - 主板：${board.brand} ${board.model}
 - FID：${board.fid || board.dir}
 - 固件页：${firmwareUrl}
@@ -265,7 +272,7 @@ ${board.warning ? `- 注意事项：${board.warning}\n` : ''}
             最新社区讨论（自动同步）
           </h2>
           <p class="mt-1 text-sm text-[var(--text-secondary)]">
-            每日通过 GitHub Actions 自动同步 <code>{SITE.snowmodRepo}</code> 最新 Discussions 帖子
+            仓库更新、新讨论及每日定时由 GitHub Actions 自动同步 <code>{SITE.snowmodRepo}</code> 最新 Discussions 帖子
           </p>
         </div>
         <div class="flex flex-wrap items-center gap-4">

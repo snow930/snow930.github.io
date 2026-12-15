@@ -22,6 +22,8 @@ const discussionTitle = `[X99 实测打卡] ${board.brand} ${board.model} (${boa
 const discussionUrl = new URL(SITE.snowmodCheckInDiscussionUrl);
 discussionUrl.searchParams.set('title', discussionTitle);
 discussionUrl.searchParams.set('body', [
+  '@snow930 新实测打卡，请查收：',
+  '',
   '## 实测平台',
   `- 主板：${board.brand} ${board.model} / ${board.dir}`,
   `- $FID：${board.fid || '未标注'}`,
@@ -213,7 +215,7 @@ const releaseUrl = `${SITE.snowmodReleasesUrl}/tag/${encodeURIComponent(board.re
       <div class="space-y-1.5">
         <h2 class="text-lg font-bold text-[var(--text-primary)]">已经在这块主板上点亮？免登录 / GitHub Discussions 一键打卡</h2>
         <p class="text-sm leading-6 text-[var(--text-secondary)]">
-          <strong>提示：</strong>免登录点击「📋 免登录一键打卡」（自动填入模板，下方填昵称即可留言并支持 <code>Ctrl+V</code> 粘贴/上传截图）；如有 GitHub 账号或需上传 <code>.zip</code> 备份/日志，点击「GitHub Discussions 一键打卡 ↗」（自动预填完整模板）。
+          <strong>提示：</strong>免登录点击「📋 免登录一键打卡」（自动填入模板，下方填昵称即可留言并支持 <code>Ctrl+V</code> 粘贴/上传截图）；如有 GitHub 账号或需上传 <code>.zip</code> 备份/日志，点击「GitHub Discussions 一键打卡 ↗」（自动预填完整模板，并 @snow930 提醒站长）。
         </p>
       </div>
       <div class="flex flex-wrap shrink-0 gap-2.5">
