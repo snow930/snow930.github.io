@@ -31,6 +31,8 @@ export const SITE = {
     'https://github.com/snow930/SnowMod-X99BIOS/discussions/new?category=%E9%80%82%E9%85%8D%E9%9C%80%E6%B1%82-board-requests',
   snowmodGeneralDiscussionUrl:
     'https://github.com/snow930/SnowMod-X99BIOS/discussions/new?category=%E7%BB%BC%E5%90%88-general',
+  /** Snow X99 / SnowMod 玩家 QQ 交流群 */
+  qqGroupNumber: '1137521727',
   /**
    * 填入部署好的 Waline 服务端地址（例如 https://waline.your-domain.com），
    * 或在 GitHub Repository Variables 中设置 PUBLIC_WALINE_SERVER_URL 即可自动启用免登录图文评论。

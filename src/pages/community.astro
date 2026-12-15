@@ -56,7 +56,7 @@ const adaptationHref = createDiscussionUrl(
         社区实测与讨论
       </h1>
       <p class="max-w-3xl text-base text-[var(--text-secondary)] leading-relaxed">
-        围绕 <strong class="text-[var(--text-primary)]">SnowMod-X99BIOS</strong> 固件实测、刷机排障、配置晒单与原厂 BIOS 求适配打造的交流中心。采用「站内免登录快评（Waline）+ SnowMod-X99BIOS GitHub Discussions 附件讨论」双轨模式，兼顾零门槛留言与大文件分享。
+        围绕 <strong class="text-[var(--text-primary)]">SnowMod-X99BIOS</strong> 固件实测、刷机排障、配置晒单与原厂 BIOS 求适配打造的交流中心。采用「站内免登录快评（Waline）+ SnowMod-X99BIOS GitHub Discussions 附件讨论」双轨模式，兼顾零门槛留言与大文件分享。 另有 Snow X99 玩家 QQ 交流群（<strong class="font-mono text-[var(--text-primary)]">{SITE.qqGroupNumber}</strong>）方便即时交流。
       </p>
 
       <div class="flex flex-wrap items-center gap-3 pt-1">
@@ -204,6 +204,18 @@ ${board.warning ? `- 注意事项：${board.warning}\n` : ''}
         </p>
         <p class="text-xs text-[var(--text-muted)]">
           小提示：分享 <code>.bin</code> / <code>.rom</code> 固件或原厂备份文件时，请先打包为 <code>.zip</code> 再拖入输入框。
+        </p>
+      </div>
+
+      <div class="surface-card p-6 space-y-3 md:col-span-2">
+        <div class="font-mono text-xs text-[var(--accent-emerald)]">方式 C · 即时群聊</div>
+        <h2 class="text-lg font-bold text-[var(--text-primary)]">
+          QQ 交流群：<span class="font-mono text-[var(--accent-emerald)]">{SITE.qqGroupNumber}</span>
+        </h2>
+        <p class="text-sm text-[var(--text-secondary)] leading-relaxed">
+          适合即时提问、刷机排障与日常交流。在 QQ 中搜索群号
+          <strong class="font-mono text-[var(--text-primary)]">{SITE.qqGroupNumber}</strong>
+          即可加入 Snow X99 玩家 QQ 交流群。
         </p>
       </div>
     </section>
