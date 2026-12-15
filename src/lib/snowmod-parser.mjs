@@ -16,6 +16,9 @@ const DUAL_SOCKET_DIRS = new Set([
   'Angxun-X99-DD31-V1.1',
   'Angxun-X99-DD41-V1.0',
   'Jingsha-X99-8D3',
+  // 华南金牌 X99-F8D 系列为双路主板（型号里也带“双路”，此前漏收导致页面显示“单路”）
+  'Huananzhi-X99-F8D-V2.0',
+  'Huananzhi-X99-F8D-PLUS-V1.3',
 ]);
 
 const EIGHT_MB_ONLY_DIRS = new Set(['Kingbox-X99-Ultra-D4', 'Kingbox-X99-D3']);
@@ -37,14 +40,29 @@ function cleanInline(value = '') {
     .trim();
 }
 
+// 已逐款核对的内存类型例外（上游 README 不逐款标注内存类型，纯型号正则不可靠）。
+// - 华南金牌 X99-TF / X99-TF V6.0、火神革命 X99-PF7：4×DDR3 + 4×DDR4（不可混插，官网规格）
+// - 华南金牌 X99-T8 V2.0 / V6.0：8×DDR3（官网规格）；昂迅 X99-P3 V5.23 / X99-A3 V1.2：DDR3（官网/RetroWeb）
+// - 科脑 X99-D3M4：DDR3（D4M4 才是 DDR4 版）；火神革命 X99-YF3：DDR3（商品规格 4×DDR3 RECC）
+// - 精粤 X99-TI D3 PLUS / TI D4 PLUS 共用一套固件：DDR3/DDR4
+const MEMORY_TYPE_OVERRIDES = new Map([
+  ['Huananzhi-X99-TF-V3.0-ReBAR-Native', 'DDR3/DDR4'],
+  ['Huananzhi-X99-TF-V6.0', 'DDR3/DDR4'],
+  ['HSGM-X99-PF7', 'DDR3/DDR4'],
+  ['Jingyue-X99-TI-D3-PLUS-TI-D4-PLUS', 'DDR3/DDR4'],
+  ['Huananzhi-X99-T8-V6.0', 'DDR3'],
+  ['Huananzhi-X99-T8-V2.0', 'DDR3'],
+  ['Angxun-X99-P3', 'DDR3'],
+  ['Angxun-X99-A3-V1.2', 'DDR3'],
+  ['Koenao-X99-D3M4', 'DDR3'],
+  ['HSGM-X99-YF3', 'DDR3'],
+]);
+
 function inferMemoryType(dir, model, details) {
-  if (/D3M4|TI-D3-PLUS-TI-D4-PLUS/i.test(dir)) return 'DDR3/DDR4';
-  // T8 V2.0 的上游详情明确标注为老款 DDR3，其余 T8 为 DDR4。
-  if (/Huananzhi-X99-T8-V2\.0/i.test(dir)) return 'DDR3';
+  const override = MEMORY_TYPE_OVERRIDES.get(dir);
+  if (override) return override;
   const source = `${dir} ${model}`;
-  if (/(?:^|[- ])D4|DD41|CD4|QD4|D4M4|Ultra-D4|F-X9D|X99-K9|X99-PF7|X99-P3|X99-TF|X99-T8|X99-F8|XD4|X99-A3|X99-YF3/i.test(source)) {
-    return 'DDR4';
-  }
+  if (/(?:^|[- ])D4|DD41|CD4|QD4|D4M4|Ultra-D4|F-X9D|X99-K9|X99-F8|XD4/i.test(source)) return 'DDR4';
   if (/D3|DD31|XD3|2D3|8D3|AD3|BD3|P8D3|D8I|DM3|EV3|D3MAX/i.test(source)) return 'DDR3';
   if (/Jingsha-X99-V1\.0/i.test(dir) || /DDR3/i.test(details)) return 'DDR3';
   if (/DDR4/i.test(details)) return 'DDR4';
@@ -56,7 +74,7 @@ function extractFid(subtitle, details) {
   if (explicit) return explicit[1].toUpperCase();
   const combined = `${subtitle}\n${details}`;
   const code = combined.match(
-    /(?<![A-Z0-9])(G3X9\d+|KLX9\d+|H81X9\d+|A9EV\d+|XP8D3\d+|FX9D\d+|X9[A-Z0-9-]*\d{3,}[A-Z0-9-]*)(?![A-Z0-9-])/i
+    /(?<![A-Z0-9])(G3X9\d+|KLX9\d+|H81X9\d+|A9EV\d+|XP8D3\d+|FX9D\d+|AGX\d+|X9[A-Z0-9-]*\d{3,}[A-Z0-9-]*)(?![A-Z0-9-])/i
   );
   return code ? code[1].toUpperCase() : '';
 }
