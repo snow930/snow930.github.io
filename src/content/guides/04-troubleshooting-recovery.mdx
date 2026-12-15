@@ -4,7 +4,7 @@ title: "故障排查与回退：黑屏、ReBAR、清 CMOS 和 CH341A"
 description: "按条件链处理无 GOP、DP 固件、双卡初始化与 ReBAR 问题，安全清 CMOS，并在软件刷写不可用时用 CH341A 和可靠备份恢复。"
 badge: "STEP 04 · 排障回退"
 readTime: "约 12 分钟"
-updatedDate: 2026-11-29
+updatedDate: 2026-12-15
 ---
 
 排障的目标不是“多试几个开关碰运气”，而是缩小故障层级：**显示输出 → BIOS 默认值 → UEFI/GPT 条件 → 显卡/VBIOS → 固件回退**。每次只改变一个条件，并记录结果。
@@ -36,15 +36,19 @@ updatedDate: 2026-11-29
 
 开启 CSM 后原生 ReBAR 条件通常不再成立，这是兼容性与 ReBAR 的取舍，不是主板故障。
 
-### DP 黑屏但 HDMI 正常
+### NVIDIA 700 / 900 / 10 系显卡用 DP 接口开机黑屏、进不了 BIOS（进系统后才亮屏）
 
-部分 GTX 700/900/10 系等老 N 卡的 DisplayPort 固件过旧，纯 UEFI 下可能 DP 无 BIOS 画面，而 HDMI 正常：
+**受影响显卡**：GeForce 10 系列（GT 1030 / GTX 1050–1080 Ti）、900 系列（GTX 950–980 Ti）、700 系列（GTX 745 / 750 / 750 Ti），以及 Maxwell / Pascal 架构的 TITAN 与 Quadro 显卡。
 
-1. 改接 HDMI，先进入 BIOS/系统确认其他功能正常。
-2. 使用显卡厂商或 NVIDIA 官方 **DisplayPort Firmware Update Tool** 检查并更新显卡 DP 固件。
-3. 更新后换回质量可靠的 DP 线，冷启动验证，不只在 Windows 中热插拔。
+**现象与原因**：SnowMod BIOS 默认启用纯 UEFI（关闭 CSM）。上述显卡若出厂未升级 DisplayPort 1.3/1.4 固件，在纯 UEFI 模式下连接 DP 1.3/1.4 显示器时，会出现自检与 BIOS 界面黑屏无信号（甚至卡启动），直到进入 Windows 加载驱动后才有画面。
 
-不要用主板 BIOS 回退去掩盖一个已经确认的显卡 DP 固件问题。
+**解决方法**：
+
+1. **先用其他接口进系统**：临时改插 **HDMI 或 DVI** 线（或更换显示器）进入 Windows。
+2. **刷写官方 DP 固件**：下载并运行 NVIDIA 官方工具 [NVIDIA Graphics Firmware Update Tool for DisplayPort 1.3 and 1.4 Displays (64-bit)](https://www.nvidia.com/en-us/drivers/nv-uefi-update-x64/)（支持 64 位 Windows 7 / 8 / 8.1 / 10 / 11；Quadro 驱动需 Release 370 及以上），按屏幕提示完成检测与更新。
+3. **重启恢复 DP 连接**：更新完成后重启并插回 DP 线，即可在纯 UEFI 模式下正常显示开机 Logo 与双语 BIOS 界面。
+
+> **提示**：不建议通过开启 CSM 或将 `Video OpROM` 改为 `Legacy` 来绕过此问题——这会让原生 ReBAR 的必要条件失效；若同时保留 `Above 4G Decoding`，还可能触发传统 VBE 回退，导致 SnowMod 双语 BIOS 的中文点阵字库显示为 `?` 乱码并丢失开机 Logo。直接升级显卡 DP 固件才是根治方案。
 
 ### 双卡：让带 GOP 的卡先初始化
 
