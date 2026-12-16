@@ -19,6 +19,10 @@ const DUAL_SOCKET_DIRS = new Set([
   // 华南金牌 X99-F8D 系列为双路主板（型号里也带“双路”，此前漏收导致页面显示“单路”）
   'Huananzhi-X99-F8D-V2.0',
   'Huananzhi-X99-F8D-PLUS-V1.3',
+  // 2026-12-16 新增批次：型号/README 明确标注“双路”的 F8D PLUS V1.2、T8D V2.4 与 8D4/2.5G V1.41
+  'Huananzhi-X99-F8D-PLUS-V1.2',
+  'Huananzhi-X99-T8D-V2.4',
+  'Jingyue-X99-8D4-2.5G-V1.41',
 ]);
 
 const EIGHT_MB_ONLY_DIRS = new Set(['Kingbox-X99-Ultra-D4', 'Kingbox-X99-D3']);
@@ -56,6 +60,12 @@ const MEMORY_TYPE_OVERRIDES = new Map([
   ['Angxun-X99-A3-V1.2', 'DDR3'],
   ['Koenao-X99-D3M4', 'DDR3'],
   ['HSGM-X99-YF3', 'DDR3'],
+  // 2026-12-16 新增批次（README 正文标注）：4MT PLUS V1.0 为 DDR3；TF V1.0 与 X99M PLUS V1.0 为 DDR3/DDR4 双兼容插槽
+  ['Huananzhi-X99-4MT-PLUS-V1.0', 'DDR3'],
+  ['Huananzhi-X99-TF-V1.0', 'DDR3/DDR4'],
+  ['Jingyue-X99M-PLUS-V1.0', 'DDR3/DDR4'],
+  // 巨械师 X99-K9-D3 的型号含 K9，会被上面的 X99-K9 规则误判为 DDR4；README 明确为 DDR3
+  ['Juxieshi-X99-K9-D3', 'DDR3'],
 ]);
 
 function inferMemoryType(dir, model, details) {
@@ -74,7 +84,7 @@ function extractFid(subtitle, details) {
   if (explicit) return explicit[1].toUpperCase();
   const combined = `${subtitle}\n${details}`;
   const code = combined.match(
-    /(?<![A-Z0-9])(G3X9\d+|KLX9\d+|H81X9\d+|A9EV\d+|XP8D3\d+|FX9D\d+|AGX\d+|X9[A-Z0-9-]*\d{3,}[A-Z0-9-]*)(?![A-Z0-9-])/i
+    /(?<![A-Z0-9])(G3X9\d+|KLX9\d+|H81X9\d+|A9EV\d+|XP8D3\d+|FX9D\d+|AGX\d+|HN\d{6,}|J\d{6,}|FLX\d{5,}|G\d{3}[A-Z]\d{3}|X9[A-Z0-9-]*\d{3,}[A-Z0-9-]*)(?![A-Z0-9-])/i
   );
   return code ? code[1].toUpperCase() : '';
 }
