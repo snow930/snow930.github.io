@@ -203,7 +203,7 @@ const releaseUrl = `${SITE.snowmodReleasesUrl}/tag/${encodeURIComponent(board.re
       <ol class="mt-5 grid gap-4 md:grid-cols-3">
         <li class="rounded-[var(--radius-control)] bg-[var(--bg-elevated)] p-4"><span class="font-mono text-xs text-[var(--accent-emerald)]">01 / 核对</span><p class="mt-2 text-sm leading-6 text-[var(--text-secondary)]">核对 PCB 丝印、硬件版本与 <code>$FID</code>，保留 <code>bak/</code> 原厂底包；未实机方案备好 CH341A。</p></li>
         <li class="rounded-[var(--radius-control)] bg-[var(--bg-elevated)] p-4"><span class="font-mono text-xs text-[var(--accent-emerald)]">02 / 刷写</span><p class="mt-2 text-sm leading-6 text-[var(--text-secondary)]">优先管理员运行 <code>FLASH_WINDOWS_*_BIOS_ONLY.bat</code> 仅刷 8MB BIOS 区；按显卡环境选择默认版。</p></li>
-        <li class="rounded-[var(--radius-control)] bg-[var(--bg-elevated)] p-4"><span class="font-mono text-xs text-[var(--accent-emerald)]">03 / 验证</span><p class="mt-2 text-sm leading-6 text-[var(--text-secondary)]">重启载入 BIOS 默认设置；Windows 11 运行 <code>WIN11_MCUPDATE_TOGGLE.bat</code>，再用 GPU-Z 验证 ReBAR。</p></li>
+        <li class="rounded-[var(--radius-control)] bg-[var(--bg-elevated)] p-4"><span class="font-mono text-xs text-[var(--accent-emerald)]">03 / 验证</span><p class="mt-2 text-sm leading-6 text-[var(--text-secondary)]">重启载入 BIOS 默认设置；Windows 10/11 运行 <code>WIN10_11_MCUPDATE_TOGGLE.bat</code>，再用 GPU-Z 验证 ReBAR。</p></li>
       </ol>
       <div class="mt-5 flex flex-wrap gap-3 text-xs font-semibold">
         <a href="/guides/02-flashing-guide/" class="text-[var(--accent-cyan)] hover:underline">阅读一键刷写实战 →</a>

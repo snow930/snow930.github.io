@@ -1,7 +1,7 @@
 ---
 order: 2
-title: "安全刷写：Windows 一键脚本、DOS、bak 与 Win11 微码"
-description: "按管理员权限运行配套脚本，正确区分 8 MB BIOS_ONLY 与 16 MB FULL，掌握 DOS X_*.bat、原厂 bak 备份和 WIN11_MCUPDATE_TOGGLE 的使用边界。"
+title: "安全刷写：Windows 一键脚本、DOS、bak 与 Win10/11 微码"
+description: "按管理员权限运行配套脚本，正确区分 8 MB BIOS_ONLY 与 16 MB FULL，掌握 DOS X_*.bat、原厂 bak 备份和 WIN10_11_MCUPDATE_TOGGLE 的使用边界。"
 badge: "STEP 02 · 安全刷写"
 readTime: "约 10 分钟"
 updatedDate: 2026-11-29
@@ -84,15 +84,15 @@ fptw64.exe -f BACKUP_BIOS_PRE_XXX.BIN -bios
 3. 检查启动盘顺序、风扇、温度、网卡和 NVMe 是否正常；刷后旧 NVRAM 残留不应被当成新固件功能故障。
 4. 甜点版检查 Above 4G/ReBAR/CSM；`_DEF` 则先验证 Legacy/CSM 亮机，再逐项开启新功能。
 
-## 6. Windows 11：`WIN11_MCUPDATE_TOGGLE.bat`
+## 6. Windows 10/11：`WIN10_11_MCUPDATE_TOGGLE.bat`
 
-部分定制固件需要避免 Windows 11 在启动时重新加载 Haswell-EP 微码，从而影响既定的微码清理与动态鸡血状态。此时才按对应 README 使用套件内的 **`WIN11_MCUPDATE_TOGGLE.bat`**：
+部分定制固件需要避免 Windows 10/11 在启动时重新加载 Haswell-EP 微码，从而影响既定的微码清理与动态鸡血状态。此时才按对应 README 使用套件内的 **`WIN10_11_MCUPDATE_TOGGLE.bat`**：
 
 1. 进入系统后右键管理员运行，先阅读脚本显示的当前状态与备份位置。
 2. 按 `Y` 启用项目提供的微码旁路，完成后重启。
 3. 需要还原 Windows 原版微码时，再次管理员运行并按 `R`，恢复后重启。
 
-该脚本不是通用“性能开关”，只用于 README 明确要求的 Windows 11 版本与固件方案。新版脚本通过同目录微软 WHQL 签名的 `mcupdate_AuthenticAMD.dll` 进行受控替换，并处理备份与权限。
+该脚本不是通用“性能开关”，只用于 README 明确要求的 Windows 10/11 版本与固件方案。新版脚本通过同目录微软 WHQL 签名的 `mcupdate_AuthenticAMD.dll` 进行受控替换，并处理备份与权限。
 
 **不要手动删除或替换 `System32\mcupdate_GenuineIntel.dll`。** 在 Win11 24H2/25H2 等环境中，粗暴删改系统微码文件可能导致蓝屏和自动修复循环。系统更新后若行为改变，先检查脚本状态，不要重复手工删文件。
 

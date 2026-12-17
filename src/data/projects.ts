@@ -28,7 +28,7 @@ export const CURATED_PROJECTS: CuratedProject[] = [
     highlights: [
       '全系方案均提供甜点默认版与 _DEF 原版默认版，兼顾纯 UEFI ReBAR 和老显卡兼容',
       '单路与双路专属 MpAll 调压驱动，配套隐藏超频及内存时序菜单',
-      '提供 8MB BIOS_ONLY、16MB FULL、FPT、原厂 bak 备份与 Win11 微码开关',
+      '提供 8MB BIOS_ONLY、16MB FULL、FPT、原厂 bak 备份与 Win10/11 微码开关',
     ],
     repo: 'SnowMod-X99BIOS',
     docsUrl: '/boards/',
