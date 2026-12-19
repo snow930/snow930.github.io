@@ -1,7 +1,9 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import GitHubIcon from '../components/GitHubIcon.astro';
+import MirrorToggle from '../components/MirrorToggle.astro';
 import { getSnowModPortalData } from '../lib/snowmod';
+import { defaultAcceleratedUrl } from '../lib/mirrors';
 
 const { releases, boards, stats } = await getSnowModPortalData();
 
@@ -117,37 +119,9 @@ function formatSize(bytes: number): string {
       </div>
     </header>
 
-    <section class="mt-8 surface-card p-4 sm:p-5" aria-labelledby="mirror-heading">
-      <div class="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-        <div>
-          <h2 id="mirror-heading" class="text-sm font-bold text-[var(--text-primary)]">下载线路</h2>
-          <p id="mirror-status" class="mt-1 text-xs text-[var(--text-muted)]" aria-live="polite">
-            当前：GitHub 官方直链
-          </p>
-        </div>
-        <div class="inline-flex w-fit theme-control border border-[var(--border-subtle)] bg-[var(--bg-elevated)] p-1" role="group" aria-label="GitHub 下载镜像">
-          <button
-            type="button"
-            data-mirror="official"
-            aria-pressed="true"
-            class="theme-control px-3 py-2 text-xs font-semibold text-[var(--text-secondary)] transition-colors hover:text-[var(--text-primary)] aria-pressed:bg-[var(--bg-surface)] aria-pressed:text-[var(--accent-cyan)] aria-pressed:shadow-sm"
-          >
-            GitHub 官方直链
-          </button>
-          <button
-            type="button"
-            data-mirror="proxy"
-            aria-pressed="false"
-            class="theme-control px-3 py-2 text-xs font-semibold text-[var(--text-secondary)] transition-colors hover:text-[var(--text-primary)] aria-pressed:bg-[var(--bg-surface)] aria-pressed:text-[var(--accent-cyan)] aria-pressed:shadow-sm"
-          >
-            ghfast.top 镜像
-          </button>
-        </div>
-      </div>
-      <p class="mt-3 text-xs leading-6 text-[var(--text-muted)]">
-        镜像仅改写本页 GitHub 链接，选择会保存在当前浏览器。若镜像不可用，可随时切回官方直链。
-      </p>
-    </section>
+    <div class="mt-8">
+      <MirrorToggle />
+    </div>
 
     <section class="mt-12" aria-labelledby="releases-heading">
       <div class="flex flex-col gap-5 border-b border-[var(--border-subtle)] pb-6 sm:flex-row sm:items-end sm:justify-between">
@@ -217,7 +191,6 @@ function formatSize(bytes: number): string {
                   </div>
                   <a
                     href={release.htmlUrl}
-                    data-gh-url={release.htmlUrl}
                     target="_blank"
                     rel="noopener noreferrer"
                     class="btn-secondary inline-flex w-fit shrink-0 items-center gap-1.5 px-3 py-2 text-xs font-semibold"
@@ -240,7 +213,7 @@ function formatSize(bytes: number): string {
                         </p>
                       </div>
                       <a
-                        href={board.kitUrl}
+                        href={defaultAcceleratedUrl(board.kitUrl)}
                         data-gh-url={board.kitUrl.startsWith('https://github.com/') ? board.kitUrl : undefined}
                         target="_blank"
                         rel="noopener noreferrer"
@@ -262,7 +235,7 @@ function formatSize(bytes: number): string {
                         <li class="flex flex-col gap-3 rounded-[var(--radius-control)] border border-[var(--border-subtle)] p-3 sm:flex-row sm:items-center sm:justify-between">
                           <div class="min-w-0">
                             <a
-                              href={asset.browserDownloadUrl}
+                              href={defaultAcceleratedUrl(asset.browserDownloadUrl)}
                               data-gh-url={asset.browserDownloadUrl}
                               target="_blank"
                               rel="noopener noreferrer"
@@ -276,7 +249,7 @@ function formatSize(bytes: number): string {
                             </div>
                           </div>
                           <a
-                            href={asset.browserDownloadUrl}
+                            href={defaultAcceleratedUrl(asset.browserDownloadUrl)}
                             data-gh-url={asset.browserDownloadUrl}
                             target="_blank"
                             rel="noopener noreferrer"
@@ -335,7 +308,7 @@ function formatSize(bytes: number): string {
                         </dl>
                         <div class="mt-4 flex flex-wrap items-center gap-2">
                           <a
-                            href={board.kitUrl}
+                            href={defaultAcceleratedUrl(board.kitUrl)}
                             data-gh-url={board.kitUrl.startsWith('https://github.com/') ? board.kitUrl : undefined}
                             target="_blank"
                             rel="noopener noreferrer"
@@ -376,52 +349,6 @@ function formatSize(bytes: number): string {
   </style>
 
   <script>
-    type Mirror = 'official' | 'proxy';
-
-    const MIRROR_KEY = 'snowmod-mirror';
-    const mirrorButtons = document.querySelectorAll<HTMLButtonElement>('[data-mirror]');
-    const mirrorStatus = document.getElementById('mirror-status');
-
-    function storedMirror(): Mirror {
-      try {
-        return localStorage.getItem(MIRROR_KEY) === 'proxy' ? 'proxy' : 'official';
-      } catch {
-        return 'official';
-      }
-    }
-
-    function applyMirror(mirror: Mirror, persist = false) {
-      document.querySelectorAll<HTMLAnchorElement>('[data-gh-url]').forEach((link) => {
-        const originalUrl = link.dataset.ghUrl;
-        if (!originalUrl) return;
-        link.href = mirror === 'proxy' ? `https://ghfast.top/${originalUrl}` : originalUrl;
-      });
-
-      mirrorButtons.forEach((button) => {
-        button.setAttribute('aria-pressed', String(button.dataset.mirror === mirror));
-      });
-      if (mirrorStatus) {
-        mirrorStatus.textContent = mirror === 'proxy'
-          ? '当前：ghfast.top 镜像（https://ghfast.top/ + 原始 GitHub URL）'
-          : '当前：GitHub 官方直链';
-      }
-
-      if (persist) {
-        try {
-          localStorage.setItem(MIRROR_KEY, mirror);
-        } catch {
-          // 浏览器禁用存储时，镜像切换仍在当前页面生效。
-        }
-      }
-    }
-
-    mirrorButtons.forEach((button) => {
-      button.addEventListener('click', () => {
-        applyMirror(button.dataset.mirror === 'proxy' ? 'proxy' : 'official', true);
-      });
-    });
-    applyMirror(storedMirror());
-
     const searchInput = document.getElementById('release-search') as HTMLInputElement | null;
     const releaseItems = document.querySelectorAll<HTMLElement>('[data-release-entry]');
     const searchEmpty = document.getElementById('release-search-empty');

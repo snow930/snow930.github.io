@@ -4,6 +4,7 @@ import MirrorToggle from '../../components/MirrorToggle.astro';
 import Comments from '../../components/Comments.astro';
 import GitHubIcon from '../../components/GitHubIcon.astro';
 import { getSnowModPortalData, type EnrichedBoardEntry } from '../../lib/snowmod';
+import { defaultAcceleratedUrl } from '../../lib/mirrors';
 import { formatDateCN } from '../../lib/github';
 import { SITE } from '../../config/site';
 
@@ -127,17 +128,17 @@ const releaseUrl = `${SITE.snowmodReleasesUrl}/tag/${encodeURIComponent(board.re
         </div>
         <div class="mt-5"><MirrorToggle compact /></div>
         <div class="mt-5 grid gap-3">
-          <a href={board.kitUrl} data-gh-url={board.kitUrl} target="_blank" rel="noopener noreferrer" class="btn-primary flex items-center justify-between px-5 py-4 font-semibold">
+          <a href={defaultAcceleratedUrl(board.kitUrl)} data-gh-url={board.kitUrl} target="_blank" rel="noopener noreferrer" class="btn-primary flex items-center justify-between px-5 py-4 font-semibold">
             <span><span class="block text-sm">下载完整刷写套件</span><span class="mt-1 block font-mono text-[11px] opacity-75">*-flash-kit.zip · 含 FPT / 双默认版 / 刷写脚本</span></span><span>↓</span>
           </a>
           <div class:list={['grid gap-3', board.only8MB ? '' : 'sm:grid-cols-2']}>
             {board.rom8mUrl && (
-              <a href={board.rom8mUrl} data-gh-url={board.rom8mUrl} target="_blank" rel="noopener noreferrer" class="btn-secondary px-4 py-3 text-sm font-semibold">
+              <a href={defaultAcceleratedUrl(board.rom8mUrl)} data-gh-url={board.rom8mUrl} target="_blank" rel="noopener noreferrer" class="btn-secondary px-4 py-3 text-sm font-semibold">
                 下载 8MB 纯 BIOS 区 <span class="mt-1 block font-mono text-[10px] font-normal text-[var(--text-muted)]">*_8M.bin · 推荐优先</span>
               </a>
             )}
             {board.rom16mUrl && !board.only8MB && (
-              <a href={board.rom16mUrl} data-gh-url={board.rom16mUrl} target="_blank" rel="noopener noreferrer" class="btn-secondary px-4 py-3 text-sm font-semibold">
+              <a href={defaultAcceleratedUrl(board.rom16mUrl)} data-gh-url={board.rom16mUrl} target="_blank" rel="noopener noreferrer" class="btn-secondary px-4 py-3 text-sm font-semibold">
                 下载 16MB 整片 <span class="mt-1 block font-mono text-[10px] font-normal text-[var(--text-muted)]">*.ROM · 整片恢复使用</span>
               </a>
             )}

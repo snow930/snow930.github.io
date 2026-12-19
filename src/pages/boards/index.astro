@@ -4,6 +4,7 @@ import MirrorToggle from '../../components/MirrorToggle.astro';
 import GitHubStarButton from '../../components/GitHubStarButton.astro';
 import GitHubIcon from '../../components/GitHubIcon.astro';
 import { getSnowModPortalData } from '../../lib/snowmod';
+import { defaultAcceleratedUrl } from '../../lib/mirrors';
 import { SITE } from '../../config/site';
 
 const { boards, stats } = await getSnowModPortalData();
@@ -112,7 +113,7 @@ function statusClass(status: string) {
             <strong>Windows 10/11 必做：</strong>刷写并进入系统后，运行套件中的 <code>WIN10_11_MCUPDATE_TOGGLE.bat</code> 禁用 Windows Update 微码更新，避免系统微码覆盖 Haswell-EP 全核睿频效果。
           </div>
           <div class="mt-4 flex flex-wrap gap-2.5">
-            <a id="wizard-kit" href={boards[0].kitUrl} data-gh-url={boards[0].kitUrl} target="_blank" rel="noopener noreferrer" class="btn-primary px-4 py-2.5 text-sm">下载完整刷写套件</a>
+            <a id="wizard-kit" href={defaultAcceleratedUrl(boards[0].kitUrl)} data-gh-url={boards[0].kitUrl} target="_blank" rel="noopener noreferrer" class="btn-primary px-4 py-2.5 text-sm">下载完整刷写套件</a>
             <a id="wizard-detail" href={`/boards/${boards[0].slug}/`} class="btn-secondary px-4 py-2.5 text-sm">查看该板详情 →</a>
             <a id="wizard-github" href={boards[0].treeUrl} target="_blank" rel="noopener noreferrer" class="btn-secondary inline-flex items-center gap-1.5 px-4 py-2.5 text-sm">
               <GitHubIcon class="h-4 w-4" />
@@ -190,7 +191,7 @@ function statusClass(status: string) {
             <div class="mt-3 font-mono text-xs text-[var(--text-muted)]">$FID: <span class="text-[var(--text-primary)]">{board.fid || '上游未标注'}</span></div>
             {board.warning && <p class="mt-3 line-clamp-2 theme-control border border-[var(--accent-amber)]/25 bg-[var(--accent-amber-soft)] px-3 py-2 text-[11px] leading-5 text-[var(--accent-amber)]">{board.warning}</p>}
             <div class="mt-auto flex flex-wrap items-center gap-2 pt-5">
-              <a href={board.kitUrl} data-gh-url={board.kitUrl} target="_blank" rel="noopener noreferrer" class="btn-primary px-3 py-2 text-xs">刷写套件 ↓</a>
+              <a href={defaultAcceleratedUrl(board.kitUrl)} data-gh-url={board.kitUrl} target="_blank" rel="noopener noreferrer" class="btn-primary px-3 py-2 text-xs">刷写套件 ↓</a>
               <a href={`/boards/${board.slug}/`} class="btn-secondary px-3 py-2 text-xs">详情与说明 →</a>
               <a href={board.treeUrl} target="_blank" rel="noopener noreferrer" title="打开 GitHub 对应型号页面" class="btn-secondary inline-flex items-center gap-1.5 px-3 py-2 text-xs">
                 <GitHubIcon class="h-3.5 w-3.5" />
@@ -210,6 +211,8 @@ function statusClass(status: string) {
 
   <script id="snowmod-wizard-data" type="application/json" set:html={serializedWizardBoards}></script>
   <script>
+    import { resolveDownloadUrl } from '../../lib/mirrors';
+
     const boardData = JSON.parse(document.getElementById('snowmod-wizard-data')?.textContent || '[]');
     const brandSelect = document.getElementById('wizard-brand') as HTMLSelectElement | null;
     const boardSelect = document.getElementById('wizard-board') as HTMLSelectElement | null;
@@ -218,10 +221,6 @@ function statusClass(status: string) {
 
     function selectedBoard() {
       return boardData.find((board: { slug: string }) => board.slug === boardSelect?.value) || boardData[0];
-    }
-
-    function currentMirrorMode() {
-      try { return localStorage.getItem('snowmod-mirror') === 'proxy' ? 'proxy' : 'official'; } catch { return 'official'; }
     }
 
     function updateWizard() {
@@ -236,7 +235,7 @@ function statusClass(status: string) {
       const kit = document.getElementById('wizard-kit') as HTMLAnchorElement | null;
       if (kit) {
         kit.dataset.ghUrl = board.kitUrl;
-        kit.href = currentMirrorMode() === 'proxy' ? `https://ghfast.top/${board.kitUrl}` : board.kitUrl;
+        kit.href = resolveDownloadUrl(board.kitUrl);
       }
       const detail = document.getElementById('wizard-detail') as HTMLAnchorElement | null;
       if (detail) detail.href = `/boards/${board.slug}/`;
@@ -269,7 +268,7 @@ function statusClass(status: string) {
     document.addEventListener('snowmod:mirror', () => {
       const kit = document.getElementById('wizard-kit') as HTMLAnchorElement | null;
       const url = kit?.dataset.ghUrl;
-      if (kit && url) kit.href = currentMirrorMode() === 'proxy' ? `https://ghfast.top/${url}` : url;
+      if (kit && url) kit.href = resolveDownloadUrl(url);
     });
     fillBoards();
 

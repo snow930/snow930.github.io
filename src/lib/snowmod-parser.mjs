@@ -23,6 +23,8 @@ const DUAL_SOCKET_DIRS = new Set([
   'Huananzhi-X99-F8D-PLUS-V1.2',
   'Huananzhi-X99-T8D-V2.4',
   'Jingyue-X99-8D4-2.5G-V1.41',
+  // 2026-12-19 新增批次：昂迅 X99-2D3 V1.0 为双路 C612 主板
+  'Angxun-X99-2D3-V1.0',
 ]);
 
 const EIGHT_MB_ONLY_DIRS = new Set(['Kingbox-X99-Ultra-D4', 'Kingbox-X99-D3']);
@@ -66,6 +68,9 @@ const MEMORY_TYPE_OVERRIDES = new Map([
   ['Jingyue-X99M-PLUS-V1.0', 'DDR3/DDR4'],
   // 巨械师 X99-K9-D3 的型号含 K9，会被上面的 X99-K9 规则误判为 DDR4；README 明确为 DDR3
   ['Juxieshi-X99-K9-D3', 'DDR3'],
+  // 2026-12-19 新增批次：TF V7.0 为 DDR3/DDR4 双槽兼容；CH8 V3.0 为 DDR4
+  ['Huananzhi-X99-TF-V7.0', 'DDR3/DDR4'],
+  ['Huananzhi-X99-CH8-V3.0', 'DDR4'],
 ]);
 
 function inferMemoryType(dir, model, details) {
@@ -95,9 +100,10 @@ function buildWarning(dir, status, only8MB) {
     dir === 'Huananzhi-X99-TF-V3.0-ReBAR-Native' ||
     dir === 'Huananzhi-X99-TF-V3.0' ||
     dir === 'Huananzhi-X99-TF-V6.0' ||
+    dir === 'Huananzhi-X99-TF-V7.0' ||
     dir === 'Huananzhi-X99-T8-V6.0'
   ) {
-    warnings.push('华南 X99-TF V1/V2/V3 与 V6.0 硬件设计不同，严禁互刷；请按 PCB 版本选择专用方案。');
+    warnings.push('华南 X99-TF V1/V2/V3 与 V6.0/V7.0 硬件设计不同，严禁互刷；请按 PCB 版本选择专用方案。');
   }
   if (dir === 'Huananzhi-X99-AD3' || dir === 'Huananzhi-X99-AD3-V3.0') {
     warnings.push('X99-AD3 V1/V2（10 相供电）与 V3.0（6 相供电）不可互刷，请核对 PCB 版本与供电规格。');
