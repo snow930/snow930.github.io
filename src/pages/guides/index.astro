@@ -2,6 +2,7 @@
 import { getCollection } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import BiosMenuPreview from '../../components/BiosMenuPreview.astro';
+import { SITE } from '../../config/site';
 
 const guides = (await getCollection('guides')).sort((a, b) => a.data.order - b.data.order);
 ---
@@ -97,11 +98,21 @@ const guides = (await getCollection('guides')).sort((a, b) => a.data.order - b.d
         <p class="font-mono text-xs uppercase tracking-wider text-[var(--accent-amber)]">03 / Continue</p>
         <h2 id="continue-title" class="mt-2 text-2xl font-bold tracking-tight text-[var(--text-primary)]">找到固件，也把经验留给下一位玩家</h2>
       </div>
-      <div class="grid grid-cols-1 gap-4 md:grid-cols-2">
+      <div class="grid grid-cols-1 gap-4 md:grid-cols-3">
         <a href="/boards/" class="surface-card surface-card-interactive group p-6">
           <div class="font-mono text-xs text-[var(--accent-cyan)]">BOARD CATALOG</div>
           <h3 class="mt-2 text-lg font-bold text-[var(--text-primary)] group-hover:text-[var(--accent-cyan)] transition-colors">主板与固件目录 →</h3>
           <p class="mt-2 text-sm leading-relaxed text-[var(--text-secondary)]">按品牌、型号和硬件版本找到匹配基底，核对验证状态、镜像容量和下载入口。</p>
+        </a>
+        <a
+          href={SITE.safeFlasherReleasesUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="surface-card surface-card-interactive group p-6"
+        >
+          <div class="font-mono text-xs text-[var(--accent-amber)]">GUI SAFE FLASHER · BETA</div>
+          <h3 class="mt-2 text-lg font-bold text-[var(--text-primary)] group-hover:text-[var(--accent-cyan)] transition-colors">SnowMod 助手 ↗</h3>
+          <p class="mt-2 text-sm leading-relaxed text-[var(--text-secondary)]">独立 Windows 桌面工具，内置只读体检、自动匹配校验、双读备份、7 项护栏与回读校验（测试版）。</p>
         </a>
         <a href="/community/" class="surface-card surface-card-interactive group p-6">
           <div class="font-mono text-xs text-[var(--accent-cyan)]">COMMUNITY</div>

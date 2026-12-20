@@ -39,6 +39,25 @@ export const CURATED_PROJECTS: CuratedProject[] = [
     tags: ['X99-TF', 'BIOS Mod', 'Resizable BAR', '全动态鸡血'],
   },
   {
+    id: 'snowmod-x99-safe-flasher',
+    name: 'SnowMod-X99-Safe-Flasher',
+    title: 'SnowMod 助手（X99 GUI 安全刷写工具 · Beta）',
+    category: 'x99',
+    summary:
+      '面向 Intel X99 主板玩家的轻量级 Windows 桌面工具，将只读体检、固件匹配与 SHA-256 校验、双读备份、7 项安全护栏与写后回读校验做成不可绕过的安全流水线。',
+    highlights: [
+      '内置 01 → 05 安全刷写流水线，自动识别 $FID、ME 锁、单双路与 DDR3/DDR4 规格',
+      '支持在线固件库多线路测速、甜点/老卡快捷预设与全量菜单树调优',
+      '支持 SnowModGopLogoDxe 高分自适应 Logo 与 AMI 静态 Logo 预览替换',
+    ],
+    repo: 'SnowMod-X99-Safe-Flasher',
+    docsUrl: '/guides/02-flashing-guide/',
+    status: '探索中',
+    featured: false,
+    fallbackLanguage: 'TypeScript / Rust (Tauri)',
+    tags: ['GUI 刷写', 'Tauri', '安全校验', 'Beta'],
+  },
+  {
     id: 'tvboxng',
     name: 'TVBoxNG',
     title: 'TVBoxNG 影音播放折腾与实践',
