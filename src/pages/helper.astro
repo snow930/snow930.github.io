@@ -15,7 +15,7 @@ const secondaryAssets = latest.assets.filter((asset) => asset.name !== primaryAs
 
 const pipelineSteps = [
   { step: '01', title: '只读硬件与鸡血自检', desc: '读取主板型号、$FID、ME/Descriptor 锁、SPI 容量、单双路与内存代际，支持 2 秒全核实测与 Win11 微码旁路。' },
-  { step: '02', title: '在线固件匹配与校验', desc: '内置多线路并发测速，按 $FID 自动匹配目标主板，也支持导入本地 .bin / .rom 校验 SHA-256。' },
+  { step: '02', title: '助手内直下与校验固件', desc: '无需手动去网页找包，直接在助手内按 $FID 自动匹配并多线加速下载对应 BIOS 固件，也支持导入本地 .bin / .rom 校验 SHA-256。' },
   { step: '03', title: '当前 BIOS 双向备份', desc: '连续两次只读抓取并比对 SHA-256，确认非空白后自动生成紧急回滚脚本 restore_*.bat。' },
   { step: '04', title: '7 项安全护栏与回读', desc: '严格拦截跨结构（8M/16M）、错内存、ME 锁定与无备份写入，刷后自动执行 FPTW64 -D 回读校验。' },
   { step: '05', title: '核验清单与诊断导出', desc: '刷后提供逐项核验清单，支持一键复制脱敏摘要或导出完整 .txt 诊断报告方便发帖排查。' },
@@ -47,7 +47,7 @@ const pipelineSteps = [
           SnowMod 助手 · 安全刷写工具
         </h1>
         <p class="max-w-2xl text-sm leading-7 text-[var(--text-secondary)] sm:text-base">
-          面向 Intel X99 主板玩家的轻量级 Windows 桌面工具，将「只读体检 → 匹配校验 → 双读备份 → 7 项护栏 → 回读校验」做成了不可绕过的安全流水线，并支持菜单预设与开机 Logo 修改。
+          面向 Intel X99 主板玩家的轻量级 Windows 桌面工具：<strong class="text-[var(--text-primary)]">无需提前在网页下载 BIOS，打开助手即可按主板自动匹配并直接下载对应固件</strong>，完整串联「只读体检 → 匹配校验 → 双读备份 → 7 项护栏 → 回读校验」安全流水线，并支持菜单预设与开机 Logo 修改。
         </p>
       </div>
       <div class="surface-card flex flex-col gap-2.5 p-4 lg:min-w-56">
