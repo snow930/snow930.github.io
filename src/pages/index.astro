@@ -9,8 +9,10 @@ import GitHubIcon from '../components/GitHubIcon.astro';
 import { SITE } from '../config/site';
 import { getEnrichedCuratedProjects } from '../lib/github';
 import { getSnowModPortalData } from '../lib/snowmod';
+import { getHelperReleases } from '../lib/helper';
 
 const { boards, releases, stats } = await getSnowModPortalData();
+const [latestHelper] = await getHelperReleases();
 const untestedBoards = boards.filter((board) => board.status === 'untested');
 const INITIAL_RECRUIT_COUNT = 9;
 
@@ -271,6 +273,80 @@ const snowModRepoUrl = SITE.snowmodUrl;
     </section>
 
     <div class="space-y-16 pb-16 sm:space-y-20 sm:pb-20">
+      <section
+        class="surface-card relative overflow-hidden p-5 sm:p-7"
+        aria-labelledby="home-helper-title"
+      >
+        <div
+          class="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-[var(--accent-cyan)] to-transparent opacity-70"
+          aria-hidden="true"
+        ></div>
+        <div class="flex flex-col gap-5 lg:flex-row lg:items-center lg:justify-between">
+          <div class="min-w-0 space-y-2.5">
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="font-mono text-xs font-semibold uppercase tracking-[0.16em] text-[var(--accent-cyan)]">
+                New Tool · SnowMod Helper
+              </span>
+              {latestHelper && (
+                <span class="theme-pill border border-[var(--accent-amber)]/40 bg-[var(--accent-amber-soft)] px-2 py-0.5 font-mono text-[11px] font-semibold text-[var(--accent-amber)]">
+                  {latestHelper.tagName}{latestHelper.isPrerelease ? ' · Beta' : ''}
+                </span>
+              )}
+              <span class="theme-pill border border-[var(--border-subtle)] bg-[var(--bg-elevated)] px-2 py-0.5 text-[11px] text-[var(--text-muted)]">
+                Windows 10/11 x64
+              </span>
+            </div>
+            <h2
+              id="home-helper-title"
+              class="text-xl font-bold tracking-tight text-[var(--text-primary)] sm:text-2xl"
+            >
+              SnowMod 助手 — 图形化安全刷写与定制工具
+            </h2>
+            <p class="max-w-2xl text-sm leading-relaxed text-[var(--text-secondary)]">
+              不想手敲批处理？把专业刷机流程做成不可绕过的五步安全流水线：先只读体检、自动匹配固件与校验哈希，强制双读备份并通过 7 项安全护栏后才放行写入，刷后自动回读校验。
+            </p>
+          </div>
+          <div class="flex flex-wrap shrink-0 items-center gap-2.5">
+            <a
+              href="/helper/"
+              class="btn-primary inline-flex items-center justify-center px-5 py-2.5 text-sm font-semibold"
+            >
+              国内加速下载 →
+            </a>
+            <a
+              href={SITE.safeFlasherUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn-secondary inline-flex items-center justify-center gap-1.5 px-4 py-2.5 text-sm"
+            >
+              <GitHubIcon class="h-4 w-4" />
+              <span>工具仓库 ↗</span>
+            </a>
+          </div>
+        </div>
+
+        <div class="mt-5 grid grid-cols-1 gap-3 border-t border-[var(--border-subtle)] pt-5 sm:grid-cols-3">
+          <div class="theme-control border border-[var(--border-subtle)] bg-[var(--bg-elevated)]/60 px-3.5 py-3">
+            <div class="text-xs font-semibold text-[var(--text-primary)]">🛡️ 不可绕过安全流水线</div>
+            <p class="mt-1 text-xs leading-5 text-[var(--text-secondary)]">
+              识别 $FID / ME 锁 / 内存与单双路，强制双读备份、拦截误刷并自动回读校验。
+            </p>
+          </div>
+          <div class="theme-control border border-[var(--border-subtle)] bg-[var(--bg-elevated)]/60 px-3.5 py-3">
+            <div class="text-xs font-semibold text-[var(--text-primary)]">🎛️ 菜单预设与 Logo 定制</div>
+            <p class="mt-1 text-xs leading-5 text-[var(--text-secondary)]">
+              支持甜点/老卡预设、全量菜单树精调、配置迁移与高清开机 Logo 预览替换。
+            </p>
+          </div>
+          <div class="theme-control border border-[var(--border-subtle)] bg-[var(--bg-elevated)]/60 px-3.5 py-3">
+            <div class="text-xs font-semibold text-[var(--text-primary)]">⚡ 鸡血自检与多线加速</div>
+            <p class="mt-1 text-xs leading-5 text-[var(--text-secondary)]">
+              一键 2 秒全核实测、Win11 微码旁路开关，固件库多节点自动测速择优下载。
+            </p>
+          </div>
+        </div>
+      </section>
+
       {
         untestedBoards.length > 0 && (
           <section
