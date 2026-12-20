@@ -7,7 +7,7 @@ const year = new Date().getFullYear();
 const firmwareLinks = [
   { label: '固件库', href: '/boards/' },
   { label: '刷写教程', href: '/guides/' },
-  { label: 'SnowMod 助手 (Beta)', href: SITE.safeFlasherReleasesUrl, external: true },
+  { label: 'SnowMod 助手 (Beta)', href: '/helper/' },
   { label: '更新公告', href: '/changelog/' },
   { label: '社区实测', href: '/community/' },
 ];
@@ -53,8 +53,6 @@ const portalLinks = [
           {firmwareLinks.map((link) => (
             <a
               href={link.href}
-              target={link.external ? '_blank' : undefined}
-              rel={link.external ? 'noopener noreferrer' : undefined}
               class="hover:text-[var(--accent-cyan)] transition-colors"
             >
               {link.label}

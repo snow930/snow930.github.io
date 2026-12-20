@@ -51,7 +51,7 @@ export const CURATED_PROJECTS: CuratedProject[] = [
       '支持 SnowModGopLogoDxe 高分自适应 Logo 与 AMI 静态 Logo 预览替换',
     ],
     repo: 'SnowMod-X99-Safe-Flasher',
-    docsUrl: '/guides/02-flashing-guide/',
+    docsUrl: '/helper/',
     status: '探索中',
     featured: false,
     fallbackLanguage: 'TypeScript / Rust (Tauri)',
