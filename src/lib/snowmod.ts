@@ -107,7 +107,6 @@ interface GitHubRepository {
 
 const README_URL = 'https://raw.githubusercontent.com/snow930/SnowMod-X99BIOS/main/README.md';
 const REPOSITORY_API = 'https://api.github.com/repos/snow930/SnowMod-X99BIOS';
-const RELEASES_API = `${REPOSITORY_API}/releases?per_page=100`;
 const fallbackBoards = fallbackBoardsJson as BoardEntry[];
 let cachedPortalData: Promise<SnowModPortalData> | null = null;
 
@@ -135,6 +134,26 @@ async function fetchWithFallback<T>(url: string, token: string, fallback: T): Pr
 
 function countDistinctBoards(entries: readonly BoardEntry[]): number {
   return new Set(entries.map((board) => board.dir.replace(/-ReBAR-Native$/i, ''))).size;
+}
+
+async function fetchAllReleases(token: string): Promise<GitHubRelease[]> {
+  const allReleases: GitHubRelease[] = [];
+  for (let page = 1; page <= 5; page += 1) {
+    try {
+      const response = await fetch(`${REPOSITORY_API}/releases?per_page=100&page=${page}`, {
+        headers: getHeaders(token),
+        signal: AbortSignal.timeout(15_000),
+      });
+      if (!response.ok) break;
+      const batch = (await response.json()) as GitHubRelease[] | { message?: string };
+      if (!Array.isArray(batch)) break;
+      allReleases.push(...batch);
+      if (batch.length < 100) break;
+    } catch {
+      break;
+    }
+  }
+  return allReleases;
 }
 
 async function fetchLiveBoards(token: string): Promise<BoardEntry[]> {
@@ -203,7 +222,7 @@ async function buildPortalData(): Promise<SnowModPortalData> {
   const [sourceBoards, repository, releaseResponse] = await Promise.all([
     fetchLiveBoards(token),
     fetchWithFallback<GitHubRepository>(REPOSITORY_API, token, {}),
-    fetchWithFallback<GitHubRelease[] | { message?: string }>(RELEASES_API, token, []),
+    fetchAllReleases(token),
   ]);
   const rawReleases = normalizeReleases(releaseResponse);
   const boardByTag = new Map(sourceBoards.map((board) => [board.releaseTag, board]));

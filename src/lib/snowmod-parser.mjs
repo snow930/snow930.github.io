@@ -24,10 +24,11 @@ const DUAL_SOCKET_DIRS = new Set([
   'Huananzhi-X99-T8D-V2.4',
   'Jingyue-X99-8D4-2.5G-V1.41',
   // 2026-12-19 新增批次：昂迅 X99-2D3 V1.0 为双路 C612 主板
+  'Angxun-X99-2D3',
   'Angxun-X99-2D3-V1.0',
 ]);
 
-const EIGHT_MB_ONLY_DIRS = new Set(['Kingbox-X99-Ultra-D4', 'Kingbox-X99-D3']);
+const EIGHT_MB_ONLY_DIRS = new Set(['Kingbox-X99-Ultra-D4', 'Kingbox-X99-Ultra-D3', 'Kingbox-X99-D3']);
 
 function slugify(dir) {
   return dir.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
@@ -71,17 +72,26 @@ const MEMORY_TYPE_OVERRIDES = new Map([
   // 2026-12-19 新增批次：TF V7.0 为 DDR3/DDR4 双槽兼容；CH8 V3.0 为 DDR4
   ['Huananzhi-X99-TF-V7.0', 'DDR3/DDR4'],
   ['Huananzhi-X99-CH8-V3.0', 'DDR4'],
+  // 2026-12-22 同步修复：补齐新增主板的精确内存类型映射
+  ['Jingyue-X99I-SERVER', 'DDR3/DDR4'],
+  ['Jingyue-X99-GAMING9', 'DDR3/DDR4'],
+  ['HSGM-X99-PF4', 'DDR4'],
+  ['Juxieshi-X99-MR9D-PLUS-V2.1', 'DDR4'],
+  ['Koenao-X99Z-V102', 'DDR4'],
+  ['Koenao-X99-KLX99115', 'DDR3/DDR4'],
 ]);
 
 function inferMemoryType(dir, model, details) {
   const override = MEMORY_TYPE_OVERRIDES.get(dir);
   if (override) return override;
   const source = `${dir} ${model}`;
-  if (/(?:^|[- ])D4|DD41|CD4|QD4|D4M4|Ultra-D4|F-X9D|X99-K9|X99-F8|XD4/i.test(source)) return 'DDR4';
-  if (/D3|DD31|XD3|2D3|8D3|AD3|BD3|P8D3|D8I|DM3|EV3|D3MAX/i.test(source)) return 'DDR3';
+  if (/DDR3\s*\/\s*DDR4|DDR4\s*\/\s*DDR3/i.test(`${source}\n${details}`)) return 'DDR3/DDR4';
+  if (/(?:^|[- ])D4|DD41|CD4|QD4|D4M4|Ultra-D4|F-X9D|X99-K9|X99-F8|XD4|PF4|CF4|MR9D/i.test(source)) return 'DDR4';
+  if (/D3|DD31|XD3|2D3|8D3|AD3|BD3|P8D3|D8I|DM3|EV3|D3MAX|X99E3/i.test(source)) return 'DDR3';
   if (/Jingsha-X99-V1\.0/i.test(dir) || /DDR3/i.test(details)) return 'DDR3';
   if (/DDR4/i.test(details)) return 'DDR4';
-  throw new Error(`无法推断内存类型：${dir}`);
+  console.warn(`[snowmod-parser] 无法精确推断内存类型，默认归类为 DDR3/DDR4：${dir}`);
+  return 'DDR3/DDR4';
 }
 
 function extractFid(subtitle, details) {
@@ -89,7 +99,7 @@ function extractFid(subtitle, details) {
   if (explicit) return explicit[1].toUpperCase();
   const combined = `${subtitle}\n${details}`;
   const code = combined.match(
-    /(?<![A-Z0-9])(G3X9\d+|KLX9\d+|H81X9\d+|A9EV\d+|XP8D3\d+|FX9D\d+|AGX\d+|HN\d{6,}|J\d{6,}|FLX\d{5,}|G\d{3}[A-Z]\d{3}|X9[A-Z0-9-]*\d{3,}[A-Z0-9-]*)(?![A-Z0-9-])/i
+    /(?<![A-Z0-9])(G3X9\d+|KLX9\d+|H81X9\d+|A9EV\d+|XP8D3\d+|FX9D\d+|AGX\d+|C612[A-Z0-9]{3,}|99[A-Z0-9]{4,}|JX9[A-Z0-9]{4,}|GHX9\d+|9D3M[A-Z0-9]{3,}|HN\d{6,}|J\d{6,}|FLX\d{5,}|G\d{3}[A-Z]\d{3}|X9[A-Z0-9-]*\d{3,}[A-Z0-9-]*)(?![A-Z0-9-])/i
   );
   return code ? code[1].toUpperCase() : '';
 }
@@ -196,7 +206,7 @@ function buildBoardEntry({ brand, brandEn, model, subtitle, dir, rebarCell, stat
     subtitle: cleanedSubtitle,
     fid: extractFid(cleanedSubtitle, detailContext),
     memoryType: inferMemoryType(dir, cleanInline(model), detailContext),
-    socketType: DUAL_SOCKET_DIRS.has(dir) ? '双路' : '单路',
+    socketType: DUAL_SOCKET_DIRS.has(dir) || /双路/i.test(cleanedSubtitle) ? '双路' : '单路',
     rebarType,
     status,
     statusLabel,
