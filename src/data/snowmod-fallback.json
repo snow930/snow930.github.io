@@ -1,11 +1,11 @@
 [
   {
-    "slug": "huananzhi-x99-tf-v3-0-rebar-native",
-    "dir": "Huananzhi-X99-TF-V3.0-ReBAR-Native",
+    "slug": "huananzhi-x99-tf-v3-0",
+    "dir": "Huananzhi-X99-TF-V3.0",
     "brand": "华南金牌",
     "brandEn": "Huananzhi",
     "model": "X99-TF V3.0",
-    "subtitle": "⭐V3R 原生版 · 实测兼容 TF V1.0/V1.1/V2.0/V3.0 · 移植 V6.0 原生 ReBAR",
+    "subtitle": "⭐V3.0 原生版 · 实测兼容 TF V1.0/V1.1/V2.0/V3.0 · 移植 V6.0 原生 ReBAR",
     "fid": "",
     "memoryType": "DDR3/DDR4",
     "socketType": "单路",
@@ -16,16 +16,16 @@
     "only8MB": false,
     "hasDefCompanion": true,
     "warning": "华南 X99-TF V1/V2/V3 与 V6.0/V7.0 硬件设计不同，严禁互刷；请按 PCB 版本选择专用方案。",
-    "releaseTag": "X99-TF-V3R-ReBAR-Native",
-    "kitUrl": "https://github.com/snow930/SnowMod-X99BIOS/releases/download/X99-TF-V3R-ReBAR-Native/X99-TF-V3R-flash-kit.zip",
-    "rom8mUrl": "https://github.com/snow930/SnowMod-X99BIOS/releases/download/X99-TF-V3R-ReBAR-Native/TFZH_V3R_8M.bin",
-    "rom16mUrl": "https://github.com/snow930/SnowMod-X99BIOS/releases/download/X99-TF-V3R-ReBAR-Native/TFZH_V3R.ROM",
-    "readmeUrl": "https://github.com/snow930/SnowMod-X99BIOS/blob/main/Huananzhi-X99-TF-V3.0-ReBAR-Native/README.md",
-    "treeUrl": "https://github.com/snow930/SnowMod-X99BIOS/tree/main/Huananzhi-X99-TF-V3.0-ReBAR-Native",
-    "imagesText": "TFZH_V3R.ROM / TFZH_V3R_8M.bin",
+    "releaseTag": "X99-TF-V3.0",
+    "kitUrl": "https://github.com/snow930/SnowMod-X99BIOS/releases/download/X99-TF-V3.0/X99-TF-V3.0-flash-kit.zip",
+    "rom8mUrl": "https://github.com/snow930/SnowMod-X99BIOS/releases/download/X99-TF-V3.0/TFZH_V30_8M.bin",
+    "rom16mUrl": "https://github.com/snow930/SnowMod-X99BIOS/releases/download/X99-TF-V3.0/TFZH_V30.ROM",
+    "readmeUrl": "https://github.com/snow930/SnowMod-X99BIOS/blob/main/Huananzhi-X99-TF-V3.0/README.md",
+    "treeUrl": "https://github.com/snow930/SnowMod-X99BIOS/tree/main/Huananzhi-X99-TF-V3.0",
+    "imagesText": "TFZH_V30.ROM / TFZH_V30_8M.bin",
     "baseBios": "TFV30JX.bin + 移植官方 TFV60 的 PciBus；E5 v4 微码保留 0x0B000038",
     "rebarDetail": "原生引擎，开机自动生效；高级 → PCI 子系统设置 内有独立开关，免 ReBarState.exe",
-    "highlights": "完整保留 V3.0 网卡 / NVMe / NCT5532D 风扇温度监控，已升级 SnowMod v5（A134C001 v5 IA/CLR/SA 三路 5–110 mV 负压、默认 [-] 符号、IFR PL1/PL2 + PCU CSR 0x0A0040E8/EC 同步、PpmInitialize 3 点防锁、解锁 Form 0x3C0/CPU C State，实机诊断 TFV3RA134Dg = 0x000013BE）并同步 V6.0 PCIe L1/ASPM 与内存稳定性默认项"
+    "highlights": "完整保留 V3.0 网卡 / NVMe / NCT5532D 风扇温度监控，已升级 SnowMod v5.4（A134C001 v5.4 + A134S3Pei v5.4，XE / 16xx v3 放行、MSR 0x601 PP0 电流限制直控、解除 -110 mV 负压上限、默认 [-] 符号、IFR PL1/PL2 + PCU CSR 0x0A0040E8/EC 同步、PpmInitialize 3 点防锁、解锁 Form 0x3C0/CPU C State）并同步 V6.0 PCIe L1/ASPM 与内存稳定性默认项"
   },
   {
     "slug": "huananzhi-x99-8m-t-v1-3",
@@ -332,7 +332,7 @@
     "treeUrl": "https://github.com/snow930/SnowMod-X99BIOS/tree/main/Huananzhi-X99-QD4",
     "imagesText": "QD4ZH.ROM / QD4ZH_8M.bin（SnowMod-QD4-12，✅ 社区已实测）",
     "baseBios": "官网 X99-QD4V1.022-10-10.rar 内 QD4V10.bin（2022-10-10）；移除 0x306F2 并维护 FIT/MPDT，E5 v4 微码保留 0x0B000038",
-    "rebarDetail": "移植同源原生 PciBus（TF V3R 同源；该板原厂 PciBus 与 TF V3.0/PF7 逐字节相同且不含 ExtCap 0x15，故走路径 B），直接绑定至 大于 4G 地址解码 / Above 4G Decoding 单开关联动：BIOS 菜单中“大于 4G 地址解码”下方无独立 ReBAR 选项属正常设计，默认已开启且禁用 CSM，进系统看 GPU-Z 即可验证，免 ReBarState.exe",
+    "rebarDetail": "移植同源原生 PciBus（TF V3.0 同源；该板原厂 PciBus 与 TF V3.0/PF7 逐字节相同且不含 ExtCap 0x15，故走路径 B），直接绑定至 大于 4G 地址解码 / Above 4G Decoding 单开关联动：BIOS 菜单中“大于 4G 地址解码”下方无独立 ReBAR 选项属正常设计，默认已开启且禁用 CSM，进系统看 GPU-Z 即可验证，免 ReBarState.exe",
     "highlights": "中英对照与批注菜单 + SimSun 16px 点阵字库（918 字形）+ 经典 A134C001 动态鸡血/IA·CLR 负压 + 原厂 PpmInitialize 完整保留（规避 1.2 GHz 锁频）+ 解锁隐藏超频菜单（原厂已开放 0x0081 内存时序，$SPF 零改动）+ 四重默认同步"
   },
   {
@@ -360,7 +360,7 @@
     "treeUrl": "https://github.com/snow930/SnowMod-X99BIOS/tree/main/Huananzhi-X99-F8-V5.0",
     "imagesText": "F8ZH_V50.ROM / F8ZH_V50_8M.bin",
     "baseBios": "原厂 99F8V50.bin（G3X99916，SMBIOS HUANANZHI / X99-F8 GAMING）；移除 0x306F2 并维护 FIT/MPDT，E5 v4 微码保留 0x0B000038",
-    "rebarDetail": "移植同源 TF V3R 原生 PciBus 并重定位 Setup[0x1E]（绑定 Above 4G Decoding，默认开启且禁用 CSM，免 ReBarState.exe）",
+    "rebarDetail": "移植同源 TF V3.0 原生 PciBus 并重定位 Setup[0x1E]（绑定 Above 4G Decoding，默认开启且禁用 CSM，免 ReBarState.exe）",
     "highlights": "中英对照与批注菜单 + SimSun 16px 点阵字库（906 字形）+ A134C001 v5（IntelSetup=0x17CB，IA/CLR/SA 三路 [-] 负压 + PCU CSR 0x0A0040E8/EC + PpmInitialize 3 补丁）+ SnowMod 三层品牌印记 + 解锁隐藏超频菜单与四重默认同步"
   },
   {
@@ -1480,7 +1480,7 @@
     "treeUrl": "https://github.com/snow930/SnowMod-X99BIOS/tree/main/Koenao-X99-EV3",
     "imagesText": "EV3ZH.ROM / EV3ZH_8M.bin",
     "baseBios": "原厂 ZX-99EV3_V1.51.rom（2023-03-31）；清理 0x306F2 rev 0x43 微码（保留 MPDT），保留 0x406F1 rev 0x0B000036",
-    "rebarDetail": "移植 TF_V3R 原生 PciBus（直接绑定至 大于 4G 地址解码 / Above 4G Decoding 单开关联动：BIOS 菜单中“大于 4G 地址解码”下方无独立 ReBAR 选项属正常设计，默认已开启且禁用 CSM，进系统看 GPU-Z 即可验证，免 ReBarState.exe）",
+    "rebarDetail": "移植 TF_V3.0 原生 PciBus（直接绑定至 大于 4G 地址解码 / Above 4G Decoding 单开关联动：BIOS 菜单中“大于 4G 地址解码”下方无独立 ReBAR 选项属正常设计，默认已开启且禁用 CSM，进系统看 GPU-Z 即可验证，免 ReBarState.exe）",
     "highlights": "中英对照与批注菜单 + SimSun 16px 点阵字库 + A134C001 v5（IntelSetup=0x17CA，IA/CLR/SA 三路 [-] 负压 + PCU CSR 0x0A0040E8/EC，保留原厂 PpmInitialize）+ 解锁 OverClocking Feature/Page Policy/Memory Training/XE Ratio Limit 及 Memory Timings & Voltage Override"
   },
   {
@@ -1789,7 +1789,7 @@
     "imagesText": "PF7ZH.ROM / PF7ZH_8M.bin（ReBarDxe 版）及 PF7ZH_NATIVE.ROM / PF7ZH_NATIVE_8M.bin（原生 PciBus 版）",
     "baseBios": "汉化底包 火神革命X99_PF7_ZH_16M.rom（2021-06-28）；E5 v4 微码保留 0x0B000038",
     "rebarDetail": "PF7ZH_NATIVE 版已移植同源原生 PciBus 并绑定 Above 4G（免 ReBarState.exe，⚠️ 暂未实机测试）；原 PF7ZH 版保留 ReBarDxe + ReBarState.exe（清 CMOS 后需重新运行工具）",
-    "highlights": "按 TF V3.0 / V3R 体系集成经典 A134C001（IntelSetup=0x17CB，IA/CLR 独立调压）+ 双方案 ReBAR（主镜像保留已实测设置）；另附可选 PF7ZH_V5* / PF7ZH_NATIVE_V5*（v5 IA/CLR/SA 三路负压 + PCU CSR 0x0A0040E8/EC，保留原厂 PpmInitialize，⚠️ 暂未实机测试）"
+    "highlights": "按 TF V3.0 体系集成经典 A134C001（IntelSetup=0x17CB，IA/CLR 独立调压）+ 双方案 ReBAR（主镜像保留已实测设置）；另附可选 PF7ZH_V5* / PF7ZH_NATIVE_V5*（v5 IA/CLR/SA 三路负压 + PCU CSR 0x0A0040E8/EC，保留原厂 PpmInitialize，⚠️ 暂未实机测试）"
   },
   {
     "slug": "hsgm-x99-yf3",

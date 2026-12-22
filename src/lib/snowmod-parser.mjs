@@ -1,7 +1,7 @@
 const REPOSITORY_URL = 'https://github.com/snow930/SnowMod-X99BIOS';
 
 const RECOMMENDED_DIRS = new Set([
-  'Huananzhi-X99-TF-V3.0-ReBAR-Native',
+  'Huananzhi-X99-TF-V3.0',
   'Huananzhi-X99-AD3',
   'Huananzhi-X99-QD4',
   'Jingyue-X99M-PLUS-D3-V4.1',
@@ -52,7 +52,7 @@ function cleanInline(value = '') {
 // - 科脑 X99-D3M4：DDR3（D4M4 才是 DDR4 版）；火神革命 X99-YF3：DDR3（商品规格 4×DDR3 RECC）
 // - 精粤 X99-TI D3 PLUS / TI D4 PLUS 共用一套固件：DDR3/DDR4
 const MEMORY_TYPE_OVERRIDES = new Map([
-  ['Huananzhi-X99-TF-V3.0-ReBAR-Native', 'DDR3/DDR4'],
+  ['Huananzhi-X99-TF-V3.0', 'DDR3/DDR4'],
   ['Huananzhi-X99-TF-V6.0', 'DDR3/DDR4'],
   ['HSGM-X99-PF7', 'DDR3/DDR4'],
   ['Jingyue-X99-TI-D3-PLUS-TI-D4-PLUS', 'DDR3/DDR4'],
@@ -97,7 +97,6 @@ function extractFid(subtitle, details) {
 function buildWarning(dir, status, only8MB) {
   const warnings = [];
   if (
-    dir === 'Huananzhi-X99-TF-V3.0-ReBAR-Native' ||
     dir === 'Huananzhi-X99-TF-V3.0' ||
     dir === 'Huananzhi-X99-TF-V6.0' ||
     dir === 'Huananzhi-X99-TF-V7.0' ||
