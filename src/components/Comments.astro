@@ -42,7 +42,47 @@ const newThreadHref = discussionUrlObj.toString();
 
   {
     serverUrl ? (
-      <div class="surface-card p-4 sm:p-6">
+      <div class="surface-card p-4 sm:p-6 space-y-4">
+        <div
+          id="waline-fallback-banner"
+          hidden
+          role="status"
+          aria-live="polite"
+          class="rounded-xl border border-amber-500/35 bg-amber-500/10 p-4 text-sm text-[var(--text-secondary)] space-y-3"
+        >
+          <div class="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
+            <div class="space-y-1">
+              <p class="font-semibold text-[var(--text-primary)]">
+                当前网络直连免登录评论服务超时或受限
+              </p>
+              <p class="leading-relaxed">
+                国内直连环境下，免登录评论后端可能无法访问（提交时会出现 <code>Failed to fetch</code>）。如刚才已点击「📋 免登录一键打卡」，打卡模板已自动复制到剪贴板，可直接粘贴到
+                <strong class="text-[var(--text-primary)]"> GitHub Discussions </strong>
+                或
+                <strong class="text-[var(--text-primary)]"> QQ 交流群（<span class="font-mono">{SITE.qqGroupNumber}</span>）</strong>
+                反馈；开启代理后也可点击右侧按钮重新检测。
+              </p>
+            </div>
+            <div class="flex flex-wrap shrink-0 gap-2">
+              <a
+                href={newThreadHref}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn-primary inline-flex items-center justify-center gap-1.5 px-3.5 py-2 text-xs font-semibold"
+              >
+                <GitHubIcon class="h-3.5 w-3.5" />
+                <span>前往 Discussions 打卡 ↗</span>
+              </a>
+              <button
+                id="waline-retry-probe-btn"
+                type="button"
+                class="btn-secondary inline-flex items-center justify-center px-3.5 py-2 text-xs font-semibold cursor-pointer"
+              >
+                重新检测连通性
+              </button>
+            </div>
+          </div>
+        </div>
         <div
           id="waline-root"
           data-server-url={serverUrl}
@@ -88,15 +128,41 @@ const newThreadHref = discussionUrlObj.toString();
       import { init } from '@waline/client';
       import '@waline/client/style';
 
+      const PROBE_TIMEOUT_MS = 5000;
+
+      async function probeWalineServer(baseUrl: string, targetPath: string): Promise<boolean> {
+        const controller = new AbortController();
+        const timer = window.setTimeout(() => controller.abort(), PROBE_TIMEOUT_MS);
+        try {
+          const cleanBase = baseUrl.replace(/\/+$/, '');
+          const probeUrl = `${cleanBase}/api/comment?path=${encodeURIComponent(targetPath || '/')}&pageSize=1`;
+          const res = await fetch(probeUrl, {
+            method: 'GET',
+            mode: 'cors',
+            cache: 'no-store',
+            signal: controller.signal,
+          });
+          return res.ok;
+        } catch {
+          return false;
+        } finally {
+          window.clearTimeout(timer);
+        }
+      }
+
       const el = document.getElementById('waline-root');
+      const banner = document.getElementById('waline-fallback-banner');
+      const retryBtn = document.getElementById('waline-retry-probe-btn') as HTMLButtonElement | null;
+
       if (el) {
         const serverURL = el.dataset.serverUrl;
-        const path = el.dataset.path;
+        const path = el.dataset.path || window.location.pathname;
         const placeholder =
           el.dataset.placeholder ||
           '欢迎交流经验、提问或直接粘贴/拖拽上传截图（支持 Markdown）...';
+
         if (serverURL) {
-          init({
+          const walineInstance = init({
             el: '#waline-root',
             serverURL,
             path,
@@ -109,6 +175,40 @@ const newThreadHref = discussionUrlObj.toString();
             locale: {
               placeholder,
             },
+          });
+
+          const checkConnectivity = async (isManualRetry = false) => {
+            if (isManualRetry && retryBtn) {
+              retryBtn.disabled = true;
+              retryBtn.textContent = '检测中...';
+            }
+
+            const reachable = await probeWalineServer(serverURL, path);
+
+            if (reachable) {
+              banner?.setAttribute('hidden', '');
+              if (isManualRetry) {
+                walineInstance?.update();
+              }
+              if (retryBtn) {
+                retryBtn.disabled = false;
+                retryBtn.textContent = '重新检测连通性';
+              }
+            } else {
+              banner?.removeAttribute('hidden');
+              if (isManualRetry && retryBtn) {
+                retryBtn.textContent = '仍无法直连';
+                window.setTimeout(() => {
+                  retryBtn.disabled = false;
+                  retryBtn.textContent = '重新检测连通性';
+                }, 2200);
+              }
+            }
+          };
+
+          void checkConnectivity(false);
+          retryBtn?.addEventListener('click', () => {
+            void checkConnectivity(true);
           });
         }
       }
