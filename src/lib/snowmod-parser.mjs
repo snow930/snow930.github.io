@@ -4,6 +4,7 @@ const RECOMMENDED_DIRS = new Set([
   'Huananzhi-X99-TF-V3.0',
   'Huananzhi-X99-AD3',
   'Huananzhi-X99-QD4',
+  'Huananzhi-X99-QD4-V1.0',
   'Jingyue-X99M-PLUS-D3-V4.1',
   'Jingyue-X99-TI-D3-PLUS-TI-D4-PLUS',
   'Angxun-X99-XD3',
@@ -79,6 +80,8 @@ const MEMORY_TYPE_OVERRIDES = new Map([
   ['Juxieshi-X99-MR9D-PLUS-V2.1', 'DDR4'],
   ['Koenao-X99Z-V102', 'DDR4'],
   ['Koenao-X99-KLX99115', 'DDR3/DDR4'],
+  ['EVGA-X99-FTW-K', 'DDR4'],
+  ['ASRock-X99-Extreme3', 'DDR4'],
 ]);
 
 function inferMemoryType(dir, model, details) {
@@ -99,7 +102,7 @@ function extractFid(subtitle, details) {
   if (explicit) return explicit[1].toUpperCase();
   const combined = `${subtitle}\n${details}`;
   const code = combined.match(
-    /(?<![A-Z0-9])(G3X9\d+|KLX9\d+|H81X9\d+|A9EV\d+|XP8D3\d+|FX9D\d+|AGX\d+|C612[A-Z0-9]{3,}|99[A-Z0-9]{4,}|JX9[A-Z0-9]{4,}|GHX9\d+|9D3M[A-Z0-9]{3,}|HN\d{6,}|J\d{6,}|FLX\d{5,}|G\d{3}[A-Z]\d{3}|X9[A-Z0-9-]*\d{3,}[A-Z0-9-]*)(?![A-Z0-9-])/i
+    /(?<![A-Z0-9])(G3X9\d+|KLX9\d+|H81X9\d+|A9EV\d+|XP8D3\d+|FX9D\d+|AGX\d+|C612[A-Z0-9]{3,}|99[A-Z0-9]{4,}|JX9[A-Z0-9]{4,}|GHX9\d+|9D3M[A-Z0-9]{3,}|HN\d{6,}|J\d{6,}|FLX\d{5,}|G\d{3}[A-Z]\d{3}|X9[A-Z0-9-]*\d{3,}[A-Z0-9-]*|DU\d{6}|1ASUX\d+|A\d{4})(?![A-Z0-9-])/i
   );
   return code ? code[1].toUpperCase() : '';
 }
@@ -161,9 +164,18 @@ function parseDetails(markdown) {
 
 function parseKitUrl(kitCell, references) {
   const htmlLink = kitCell.match(/<a\s+href="([^"]+)"[^>]*>[\s\S]*?刷写套件[\s\S]*?<\/a>/i)?.[1];
-  if (htmlLink) return htmlLink.replace(/&amp;/gi, '&').trim();
+  if (htmlLink) return resolveKitUrl(htmlLink);
   const kitReference = kitCell.match(/\[刷写套件\]\[([^\]]+)\]/)?.[1];
-  return kitReference ? references.get(kitReference) : undefined;
+  if (kitReference) return references.get(kitReference);
+  const fallbackLink = kitCell.match(/<a\s+href="([^"]+)"[^>]*>[\s\S]*?<\/a>/i)?.[1];
+  if (fallbackLink) return resolveKitUrl(fallbackLink);
+  return undefined;
+}
+
+function resolveKitUrl(rawUrl) {
+  const cleaned = rawUrl.replace(/&amp;/gi, '&').trim();
+  if (/^https?:\/\//i.test(cleaned)) return cleaned;
+  return `${REPOSITORY_URL}/blob/main/${cleaned.replace(/^\.?\//, '')}`;
 }
 
 function buildBoardEntry({ brand, brandEn, model, subtitle, dir, rebarCell, statusCell, kitUrl, detailMap, references }) {
@@ -238,11 +250,22 @@ export function parseSnowModReadme(markdown) {
   let brand = '';
   let brandEn = '';
 
-  const blockPattern = /^####\s+(.+?)\s+\(([^)]+)\)(?:（\d+）|\s*\(\d+\))?\s*$|<tbody[^>]*>([\s\S]*?)<\/tbody>|^\|(.+)\|\s*$/gm;
+  const blockPattern = /^####\s+(.+?)(?:\s+\(([^)]+)\))?(?:（\d+）|\s*\(\d+\))?\s*$|<tbody[^>]*>([\s\S]*?)<\/tbody>|^\|(.+)\|\s*$/gm;
   for (const block of tableSection.matchAll(blockPattern)) {
-    if (block[1] && block[2]) {
-      brand = block[1].trim();
-      brandEn = block[2].trim();
+    if (block[1]) {
+      const rawBrand = block[1].trim();
+      const rawBrandEn = block[2]?.trim();
+      if (rawBrandEn) {
+        brand = rawBrand;
+        brandEn = rawBrandEn;
+      } else if (rawBrand.includes('/')) {
+        const [cn, en] = rawBrand.split('/').map((part) => part.trim());
+        brand = cn;
+        brandEn = en || cn;
+      } else {
+        brand = rawBrand;
+        brandEn = rawBrand;
+      }
       continue;
     }
 
